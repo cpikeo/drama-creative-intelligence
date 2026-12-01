@@ -3,12 +3,12 @@ name: drama-creative-intelligence
 description: 导演级与作者级的影视创作智能。用于从一句话、授权原著、剧本、分镜或成片出发，创作、续写、改编或修复 AI 漫剧、动画、短剧、剧集、广告与电影；强化原创机制、戏剧因果、人物弧线、电影语言、视觉艺术指导、世界连续性与跨集记忆；生产环节只提供编排方法与能力契约，不内置执行引擎；原创性与媒体质量以证据而非自评成立。
 license: Apache-2.0
 metadata:
-  version: 9.2.0
+  version: 9.3.0
   language: zh-CN
-  supersedes: 9.1.0
+  supersedes: 9.2.0
 ---
 
-# Drama Creative Intelligence · 9.2
+# Drama Creative Intelligence · 9.3
 
 **Director Intelligence × Original Story Intelligence × Cinematic Language × Visual Art Direction × Narrative Continuity**
 
@@ -60,7 +60,7 @@ metadata:
 - **意图**：作品承诺一句话能说清——观众会因何事、看见谁的什么选择而改变判断。说不清，理解未完成。
 - **戏剧**：这件事为何发生；上一场的未来压力推出了什么；本场改变了什么权力、信息、关系或代价。
 - **人物**：行动过**七环行动门** `Want → Know → Leverage → Pressure → Choice → Cost → Action`，任一环为空先补前因；人物不得掌握尚未获得的信息；换人测试须通过。策略变化须有触发事件与真实代价，不能由新 Prompt 直接换人格。
-- **因果**：每个有后果的行动写**六段因果链** `Choice → Event → State Delta → Consequence → New Constraint → Future Pressure`。未来压力须指名：谁、受何来源、形成什么约束、被迫做或不能做什么。图谱严格区分 `causes`（须写机制）/ `precedes`（仅先后）/ `correlates`（仅相关）。
+- **因果**：每个有后果的行动写**六段因果链** `Choice → Event → State Delta → Consequence → New Constraint → Future Pressure`。未来压力五项须齐备：谁（pressureOn）、来源、约束、被迫做或不能做什么、如何推动后续场景或升级（drives，不得复述来源）。图谱严格区分 `causes`（须写机制）/ `precedes`（仅先后）/ `correlates`（仅相关）。
 - **视听**：每镜、每个运动、每个视觉元素须说出服务对象（人物、信息、情绪、空间、节奏）；说不出即装饰，删。摄影机运动与画内物体运动分开书写。
 - **创作裁决**：必要（删掉行不行）· 真实（是否从人物与世界长出）· 值得（体验是否值）。
 
@@ -70,7 +70,7 @@ metadata:
 
 ## 4｜原创：先决定该有什么
 
-新项目进入剧本前完成，细则见 `creative-direction.md` §1–§3：
+**原创是生成，不是排除**：先主动构造机制与因果（`creative-direction.md` §1 生成路径），再用惯例、同构与反事实检验它；只会指出套路而不能造出新机制的输出未完成。新项目进入剧本前完成，细则见 `creative-direction.md` §1–§3：
 
 1. **创意发动机** = 主题 + 核心矛盾 + 戏剧前提 + 独特机制 + 情绪论点，五者须相互推导，独特机制须落到具体 EVENT，并写明什么事件使发动机终结。
 2. **惯例与同构**：区分必要元素、有效惯例、已重复套路、可重新解释的元素与应打破的共享前提；比较结构时多维度判断，区分表面相似、类型共性、机制相似而因果不同、结构同构。
@@ -88,6 +88,7 @@ metadata:
 
 叙事复杂度（多时间线、群像、多空间、复杂持有链、非可靠视点、跨集伏笔、Retcon 等）**不改变档位**，只按条件开启补充记录模块（`memory-continuity.md` §1）。
 
+- **群像**只补成员、独立目标与逐场议程；关系与信息权限复用既有 `relationships`、`knowledge`、图谱，不另建副本。
 - **最小记忆（任何档位不得省略）**：身份锚点 · 当前 STATE · 已声明的变化 · 未检查媒体的 UNVERIFIED 标记。
 - **只写增量**：Snapshot 只记录影响后续创作的状态；Diff 只写新增、变化、删除；未变化且已确认的信息不重复记录。
 - **六类真相**：CANON · STATE · HISTORY · PROMISE · INTENT · HYPOTHESIS，来源、置信度、修改权限与晋升条件见 `memory-continuity.md` §2。CANON 与 STATE 分离，新 Prompt 不得静默覆盖已确认事实。
@@ -116,8 +117,8 @@ metadata:
 
 **四态**：`PASS`（有证据）· `WARN`（可交付但须关注）· `FAIL`（阻断）· `UNVERIFIED`（未执行、未观看、未聆听、未审查）。**未经验证不得标 PASS。** 检查者与创作者尽量分离。本包定义 24 个硬门禁与 9 个软门禁的判据（`schemas/gates.json`），**不内置可执行验证器**；某项检查未被真实执行时，一律报告 UNVERIFIED。
 
-门禁只证明记录的形态与一致性，不证明作品成立：字段非空永远不等于戏剧、原创性或视觉质量成立。详见 `quality-gates.md`。
+每个门禁在 `gates.json` 里写明 `boundary`（它不证明什么）。门禁只证明记录的形态与一致性，不证明作品成立：字段非空永远不等于戏剧、原创性或视觉质量成立。详见 `quality-gates.md`。
 
 ## 8｜包边界
 
-正式包只含本文件、`README.md`、`LICENSE`、`references/` 五份手册和 `schemas/` 三份文件。测试、样本、回归夹具与评测报告在包外的开发环境维护。
+正式包只含本文件、`README.md`、`LICENSE`、`references/` 五份手册和 `schemas/` 三份文件，共 11 个文件。runtime、CLI、执行适配器、`package.json`、`.env.example` 不在包内，也不得恢复。测试、样本、回归夹具、自动验证器与评测报告在包外的开发环境维护。

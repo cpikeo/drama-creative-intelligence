@@ -1,1149 +1,131 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/cpikeo/drama-creative-intelligence/main/schemas/dci.schema.json",
-  "title": "DCI Project Data Model v9.2.0",
-  "$comment": "项目数据模型的唯一事实来源，标准 JSON Schema Draft 2020-12。本 Schema 只表达结构约束与条件必填。跨对象规则（ID 唯一、引用存在、状态转换、因果图无环、时长算术、镜头接缝）由宿主或开发侧验证器执行，见 gates.json；语义质量由独立审查，媒体质量由真实媒体检查。",
+  "$id": "https://raw.githubusercontent.com/cpikeo/drama-creative-intelligence/v9.3.0/schemas/dci.schema.json",
+  "title": "DCI Project Data Model v9.3.0",
+  "$comment": "项目数据模型的唯一事实来源，标准 JSON Schema Draft 2020-12，版本 9.3.0，数据版本 dci/9.3。$id 指向 Git tag v9.3.0 下的版本化路径；该 tag 发布前，此地址不应被视为已可访问。本 Schema 只验证字段、格式与条件必填，不证明真实性、因果成立、原创性或媒体质量。跨对象规则（ID 唯一、引用存在、状态转换、因果图、时长算术、镜头接缝、验证者独立）由宿主或开发侧确定性验证器执行，见 gates.json；语义质量由独立审查，媒体质量由真实媒体检查。",
   "type": "object",
-  "required": ["dci", "project"],
+  "required": ["dci","project"],
   "additionalProperties": false,
   "properties": {
-    "dci": { "const": "dci/9.2" },
-    "project": { "$ref": "#/$defs/project" },
-    "characters": { "type": "array", "items": { "$ref": "#/$defs/character" } },
-    "locations": { "type": "array", "items": { "$ref": "#/$defs/location" } },
-    "props": { "type": "array", "items": { "$ref": "#/$defs/prop" } },
-    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
-    "locks": { "type": "array", "items": { "$ref": "#/$defs/lock" } },
-    "episodes": { "type": "array", "items": { "$ref": "#/$defs/episode" } },
-    "scenes": { "type": "array", "items": { "$ref": "#/$defs/scene" } },
-    "beats": { "type": "array", "items": { "$ref": "#/$defs/beat" } },
-    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
-    "shots": { "type": "array", "items": { "$ref": "#/$defs/shot" } },
-    "dialogues": { "type": "array", "items": { "$ref": "#/$defs/dialogue" } },
-    "knowledge": { "type": "array", "items": { "$ref": "#/$defs/knowledgeItem" } },
-    "graph": { "$ref": "#/$defs/graph" },
-    "snapshots": { "type": "array", "items": { "$ref": "#/$defs/snapshot" } },
-    "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } },
-    "promises": { "type": "array", "items": { "$ref": "#/$defs/promise" } },
-    "facts": { "type": "array", "items": { "$ref": "#/$defs/fact" } },
-    "decisions": { "type": "array", "items": { "$ref": "#/$defs/decision" } },
-    "visualDirection": { "$ref": "#/$defs/visualDirection" },
-    "originality": { "$ref": "#/$defs/originality" },
-    "capabilities": { "type": "array", "items": { "$ref": "#/$defs/capability" } },
-    "tasks": { "type": "array", "items": { "$ref": "#/$defs/task" } },
-    "media": { "type": "array", "items": { "$ref": "#/$defs/media" } },
-    "mediaQA": { "type": "array", "items": { "$ref": "#/$defs/mediaQA" } },
-    "reviews": { "type": "array", "items": { "$ref": "#/$defs/review" } },
-    "timelines": { "type": "array", "items": { "$ref": "#/$defs/timeline" } },
-    "holdings": { "type": "array", "items": { "$ref": "#/$defs/holding" } },
-    "perspectives": { "type": "array", "items": { "$ref": "#/$defs/perspective" } },
-    "resume": { "$ref": "#/$defs/resume" }
+    "dci": {"const":"dci/9.3"},
+    "project": {"$ref":"#/$defs/project"},
+    "characters": {"type":"array","items":{"$ref":"#/$defs/character"}},
+    "locations": {"type":"array","items":{"$ref":"#/$defs/location"}},
+    "props": {"type":"array","items":{"$ref":"#/$defs/prop"}},
+    "assets": {"type":"array","items":{"$ref":"#/$defs/asset"}},
+    "locks": {"type":"array","items":{"$ref":"#/$defs/lock"}},
+    "episodes": {"type":"array","items":{"$ref":"#/$defs/episode"}},
+    "scenes": {"type":"array","items":{"$ref":"#/$defs/scene"}},
+    "beats": {"type":"array","items":{"$ref":"#/$defs/beat"}},
+    "events": {"type":"array","items":{"$ref":"#/$defs/event"}},
+    "shots": {"type":"array","items":{"$ref":"#/$defs/shot"}},
+    "dialogues": {"type":"array","items":{"$ref":"#/$defs/dialogue"}},
+    "knowledge": {"type":"array","items":{"$ref":"#/$defs/knowledgeItem"}},
+    "graph": {"$ref":"#/$defs/graph"},
+    "snapshots": {"type":"array","items":{"$ref":"#/$defs/snapshot"}},
+    "changes": {"type":"array","items":{"$ref":"#/$defs/change"}},
+    "promises": {"type":"array","items":{"$ref":"#/$defs/promise"}},
+    "facts": {"type":"array","items":{"$ref":"#/$defs/fact"}},
+    "decisions": {"type":"array","items":{"$ref":"#/$defs/decision"}},
+    "visualDirection": {"$ref":"#/$defs/visualDirection"},
+    "originality": {"$ref":"#/$defs/originality"},
+    "capabilities": {"type":"array","items":{"$ref":"#/$defs/capability"}},
+    "tasks": {"type":"array","items":{"$ref":"#/$defs/task"}},
+    "media": {"type":"array","items":{"$ref":"#/$defs/media"}},
+    "mediaQA": {"type":"array","items":{"$ref":"#/$defs/mediaQA"}},
+    "reviews": {"type":"array","items":{"$ref":"#/$defs/review"}},
+    "timelines": {"type":"array","items":{"$ref":"#/$defs/timeline"}},
+    "holdings": {"type":"array","items":{"$ref":"#/$defs/holding"}},
+    "perspectives": {"type":"array","items":{"$ref":"#/$defs/perspective"}},
+    "resume": {"$ref":"#/$defs/resume"},
+    "ensemble": {"$ref":"#/$defs/ensemble"}
   },
   "allOf": [
-    {
-      "if": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["tier"], "properties": { "tier": { "enum": ["T1", "T2"] } } } } },
-      "then": { "type": "object", "required": ["episodes", "events", "visualDirection", "originality"] }
-    },
-    {
-      "if": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["tier"], "properties": { "tier": { "const": "T2" } } } } },
-      "then": { "type": "object", "required": ["snapshots", "graph", "facts"] }
-    },
-    { "if": { "$ref": "#/$defs/has_multiTimeline" }, "then": { "type": "object", "required": ["timelines"] } },
-    { "if": { "$ref": "#/$defs/has_multiSpace" }, "then": { "type": "object", "required": ["locations"], "properties": { "locations": { "type": "array", "minItems": 2 } } } },
-    { "if": { "$ref": "#/$defs/has_propChain" }, "then": { "type": "object", "required": ["holdings"] } },
-    { "if": { "$ref": "#/$defs/has_unreliablePOV" }, "then": { "type": "object", "required": ["perspectives"] } },
-    { "if": { "$ref": "#/$defs/has_crossEpisodePromise" }, "then": { "type": "object", "required": ["promises"] } },
-    { "if": { "$ref": "#/$defs/has_retcon" }, "then": { "type": "object", "required": ["changes", "decisions"] } },
-    { "if": { "$ref": "#/$defs/has_multiMedium" }, "then": { "type": "object", "required": ["capabilities"] } },
-    { "if": { "$ref": "#/$defs/has_resumeRecord" }, "then": { "type": "object", "required": ["resume"] } }
+    {"if":{"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["tier"],"properties":{"tier":{"enum":["T1","T2"]}}}}},"then":{"type":"object","required":["episodes","events","visualDirection","originality"]}},
+    {"if":{"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["tier"],"properties":{"tier":{"const":"T2"}}}}},"then":{"type":"object","required":["snapshots","graph","facts"]}},
+    {"if":{"$ref":"#/$defs/has_multiTimeline"},"then":{"type":"object","required":["timelines"]}},
+    {"if":{"$ref":"#/$defs/has_multiSpace"},"then":{"type":"object","required":["locations"],"properties":{"locations":{"type":"array","minItems":2}}}},
+    {"if":{"$ref":"#/$defs/has_propChain"},"then":{"type":"object","required":["holdings"]}},
+    {"if":{"$ref":"#/$defs/has_unreliablePOV"},"then":{"type":"object","required":["perspectives"]}},
+    {"if":{"$ref":"#/$defs/has_crossEpisodePromise"},"then":{"type":"object","required":["promises"]}},
+    {"if":{"$ref":"#/$defs/has_retcon"},"then":{"type":"object","required":["changes","decisions"]}},
+    {"if":{"$ref":"#/$defs/has_multiMedium"},"then":{"type":"object","required":["capabilities"]}},
+    {"if":{"$ref":"#/$defs/has_resumeRecord"},"then":{"type":"object","required":["resume"]}},
+    {"if":{"$ref":"#/$defs/has_ensemble"},"then":{"type":"object","required":["ensemble","characters","knowledge"],"properties":{"characters":{"minItems":3,"type":"array"}}}},
+    {"if":{"type":"object","required":["visualDirection"],"properties":{"visualDirection":{"type":"object","required":["lookdevMode"],"properties":{"lookdevMode":{"const":"lite"}}}}},"then":{"type":"object","properties":{"project":{"type":"object","properties":{"tier":{"const":"T0"}}}}}}
   ],
   "$defs": {
-    "has_multiTimeline": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "multiTimeline" } } } } } },
-    "has_multiSpace": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "multiSpace" } } } } } },
-    "has_propChain": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "propChain" } } } } } },
-    "has_unreliablePOV": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "unreliablePOV" } } } } } },
-    "has_crossEpisodePromise": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "crossEpisodePromise" } } } } } },
-    "has_retcon": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "retcon" } } } } } },
-    "has_multiMedium": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "multiMedium" } } } } } },
-    "has_resumeRecord": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "resumeRecord" } } } } } },
-
-    "text": { "type": "string", "minLength": 1 },
-    "textList": { "type": "array", "items": { "$ref": "#/$defs/text" } },
-    "anyId": { "type": "string", "pattern": "^(PRJ|CHAR|LOC|PROP|AST|LOCK|EP|SC|BT|EV|SH|DLG|SNAP|CHG|PROM|FACT|DEC|CAP|TASK|MED|QA|REV|VM|TL)-[A-Za-z0-9_-]+$" },
-    "idList": { "type": "array", "items": { "$ref": "#/$defs/anyId" } },
-    "charId": { "type": "string", "pattern": "^CHAR-[A-Za-z0-9_-]+$" },
-    "locId": { "type": "string", "pattern": "^LOC-[A-Za-z0-9_-]+$" },
-    "propId": { "type": "string", "pattern": "^PROP-[A-Za-z0-9_-]+$" },
-    "epId": { "type": "string", "pattern": "^EP-[A-Za-z0-9_-]+$" },
-    "scId": { "type": "string", "pattern": "^SC-[A-Za-z0-9_-]+$" },
-    "evId": { "type": "string", "pattern": "^EV-[A-Za-z0-9_-]+$" },
-    "evIdList": { "type": "array", "items": { "$ref": "#/$defs/evId" } },
-    "shId": { "type": "string", "pattern": "^SH-[A-Za-z0-9_-]+$" },
-    "promId": { "type": "string", "pattern": "^PROM-[A-Za-z0-9_-]+$" },
-    "chgId": { "type": "string", "pattern": "^CHG-[A-Za-z0-9_-]+$" },
-    "medId": { "type": "string", "pattern": "^MED-[A-Za-z0-9_-]+$" },
-    "capId": { "type": "string", "pattern": "^CAP-[A-Za-z0-9_-]+$" },
-    "taskId": { "type": "string", "pattern": "^TASK-[A-Za-z0-9_-]+$" },
-    "gateId": { "type": "string", "pattern": "^[HS][0-9]{2}$" },
-    "tier": { "enum": ["T0", "T1", "T2"] },
-    "checkState": { "enum": ["PASS", "WARN", "FAIL", "UNVERIFIED"] },
-    "confidence": { "enum": ["Confirmed", "Observed", "Inferred", "Unverified"] },
-    "modality": { "enum": ["text", "image", "video", "audio", "tts", "music", "edit"] },
-    "source": {
-      "type": "object",
-      "required": ["kind", "ref"],
-      "additionalProperties": false,
-      "properties": {
-        "kind": { "enum": ["user", "text", "media", "inference", "decision"] },
-        "ref": { "$ref": "#/$defs/text" }
-      }
-    },
-    "pressure": {
-      "type": "object",
-      "required": ["pressureOn", "source", "constraint", "forcedAction"],
-      "additionalProperties": false,
-      "properties": {
-        "pressureOn": { "$ref": "#/$defs/charId" },
-        "source": { "$ref": "#/$defs/text" },
-        "constraint": { "$ref": "#/$defs/text" },
-        "forcedAction": { "$ref": "#/$defs/text" },
-        "drives": { "$ref": "#/$defs/text" }
-      }
-    },
-
-    "project": {
-      "type": "object",
-      "required": ["id", "title", "tier", "tierBasis", "audiencePromise", "medium"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^PRJ-[A-Za-z0-9_-]+$" },
-        "title": { "$ref": "#/$defs/text" },
-        "tier": { "$ref": "#/$defs/tier" },
-        "tierBasis": {
-          "type": "object",
-          "required": ["episodes", "scenes", "totalSeconds"],
-          "additionalProperties": false,
-          "properties": {
-            "episodes": { "type": "integer", "minimum": 1 },
-            "scenes": { "type": "integer", "minimum": 1 },
-            "totalSeconds": { "type": "number", "exclusiveMinimum": 0 }
-          }
-        },
-        "complexity": {
-          "type": "array",
-          "uniqueItems": true,
-          "items": { "enum": ["multiTimeline", "ensemble", "multiSpace", "propChain", "unreliablePOV", "crossEpisodePromise", "retcon", "multiMedium", "resumeRecord"] }
-        },
-        "audiencePromise": { "$ref": "#/$defs/text" },
-        "medium": { "$ref": "#/$defs/text" },
-        "aspect": { "$ref": "#/$defs/text" },
-        "deliverable": { "$ref": "#/$defs/text" },
-        "redLines": { "$ref": "#/$defs/textList" }
-      }
-    },
-
-    "character": {
-      "type": "object",
-      "required": ["id", "name", "rank"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/charId" },
-        "name": { "$ref": "#/$defs/text" },
-        "rank": { "enum": ["A", "B", "C"] },
-        "identity": {
-          "type": "object",
-          "required": ["role", "uniqueness"],
-          "additionalProperties": false,
-          "properties": {
-            "role": { "$ref": "#/$defs/text" },
-            "uniqueness": { "$ref": "#/$defs/text" },
-            "abilities": { "$ref": "#/$defs/textList" },
-            "irreplaceableBecause": { "$ref": "#/$defs/text" }
-          }
-        },
-        "psychology": {
-          "type": "object",
-          "required": ["want", "fear", "belief", "secret", "contradiction", "blindSpot"],
-          "additionalProperties": false,
-          "properties": {
-            "want": { "$ref": "#/$defs/text" },
-            "fear": { "$ref": "#/$defs/text" },
-            "belief": { "$ref": "#/$defs/text" },
-            "secret": { "$ref": "#/$defs/text" },
-            "contradiction": { "$ref": "#/$defs/text" },
-            "blindSpot": { "$ref": "#/$defs/text" }
-          }
-        },
-        "psychologyLine": { "$ref": "#/$defs/text" },
-        "visual": {
-          "type": "object",
-          "required": ["anchors"],
-          "additionalProperties": false,
-          "properties": {
-            "anchors": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
-            "face": { "$ref": "#/$defs/text" },
-            "build": { "$ref": "#/$defs/text" },
-            "costume": { "$ref": "#/$defs/text" },
-            "scars": { "$ref": "#/$defs/text" },
-            "props": { "$ref": "#/$defs/textList" }
-          }
-        },
-        "voice": {
-          "type": "object",
-          "required": ["voiceId", "timbre"],
-          "additionalProperties": false,
-          "properties": {
-            "voiceId": { "$ref": "#/$defs/text" },
-            "timbre": { "$ref": "#/$defs/text" },
-            "pace": { "$ref": "#/$defs/text" },
-            "diction": { "$ref": "#/$defs/text" },
-            "breath": { "$ref": "#/$defs/text" },
-            "emotionShift": { "$ref": "#/$defs/text" }
-          }
-        },
-        "relationships": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["toId", "kind", "note"],
-            "additionalProperties": false,
-            "properties": {
-              "toId": { "$ref": "#/$defs/charId" },
-              "kind": { "enum": ["power", "debt", "trust", "interest", "affection", "information"] },
-              "note": { "$ref": "#/$defs/text" },
-              "nextChoiceEffect": { "$ref": "#/$defs/text" }
-            }
-          }
-        },
-        "strategy": {
-          "type": "object",
-          "required": ["current", "changeCondition"],
-          "additionalProperties": false,
-          "properties": {
-            "current": { "$ref": "#/$defs/text" },
-            "changeCondition": { "$ref": "#/$defs/text" }
-          }
-        },
-        "arcStates": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["basisEventId", "changeType", "decisionBasis", "cost", "observableChange", "strategyFrom", "strategyTo", "aftermath"],
-            "additionalProperties": false,
-            "properties": {
-              "basisEventId": { "$ref": "#/$defs/evId" },
-              "changeType": { "enum": ["emotion", "strategy", "belief", "identity"] },
-              "decisionBasis": { "$ref": "#/$defs/text" },
-              "cost": { "$ref": "#/$defs/text" },
-              "observableChange": { "$ref": "#/$defs/text" },
-              "strategyFrom": { "$ref": "#/$defs/text" },
-              "strategyTo": { "$ref": "#/$defs/text" },
-              "aftermath": { "$ref": "#/$defs/text" }
-            }
-          }
-        }
-      },
-      "allOf": [
-        { "if": { "type": "object", "required": ["rank"], "properties": { "rank": { "const": "A" } } }, "then": { "type": "object", "required": ["identity", "psychology", "visual", "voice", "strategy", "arcStates"] } },
-        { "if": { "type": "object", "required": ["rank"], "properties": { "rank": { "const": "B" } } }, "then": { "type": "object", "required": ["identity", "visual", "voice", "psychologyLine"] } }
-      ]
-    },
-
-    "location": {
-      "type": "object",
-      "required": ["id", "name"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/locId" },
-        "name": { "$ref": "#/$defs/text" },
-        "entries": { "$ref": "#/$defs/textList" },
-        "exits": { "$ref": "#/$defs/textList" },
-        "adjacentTo": { "type": "array", "items": { "$ref": "#/$defs/locId" } },
-        "regions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["name", "status"],
-            "additionalProperties": false,
-            "properties": {
-              "name": { "$ref": "#/$defs/text" },
-              "status": { "enum": ["visible", "inferred", "unknown"] },
-              "note": { "$ref": "#/$defs/text" }
-            }
-          }
-        }
-      }
-    },
-
-    "prop": {
-      "type": "object",
-      "required": ["id", "name", "anchors"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/propId" },
-        "name": { "$ref": "#/$defs/text" },
-        "anchors": { "$ref": "#/$defs/textList" },
-        "dramaticFunction": { "$ref": "#/$defs/text" }
-      }
-    },
-
-    "asset": {
-      "type": "object",
-      "required": ["id", "kind", "targetId", "files"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^AST-[A-Za-z0-9_-]+$" },
-        "kind": { "enum": ["character", "location", "prop", "product", "audio", "other"] },
-        "targetId": { "$ref": "#/$defs/anyId" },
-        "files": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "required": ["uri", "form", "role"],
-            "additionalProperties": false,
-            "properties": {
-              "uri": { "$ref": "#/$defs/text" },
-              "form": { "enum": ["image", "video", "audio", "text"] },
-              "role": { "$ref": "#/$defs/text" }
-            }
-          }
-        }
-      }
-    },
-
-    "lock": {
-      "type": "object",
-      "required": ["id", "kind", "targetId", "value", "source"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^LOCK-[A-Za-z0-9_-]+$" },
-        "kind": { "enum": ["face", "voice", "prop", "costume", "space"] },
-        "targetId": { "$ref": "#/$defs/anyId" },
-        "value": { "$ref": "#/$defs/text" },
-        "source": { "$ref": "#/$defs/source" }
-      }
-    },
-
-    "episode": {
-      "type": "object",
-      "required": ["id", "index", "title", "promise", "coreEventIds", "payoff", "nextPressure"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/epId" },
-        "index": { "type": "integer", "minimum": 1 },
-        "title": { "$ref": "#/$defs/text" },
-        "promise": { "$ref": "#/$defs/text" },
-        "coreEventIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evId" } },
-        "payoff": { "$ref": "#/$defs/text" },
-        "nextPressure": { "$ref": "#/$defs/pressure" },
-        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 }
-      }
-    },
-
-    "scene": {
-      "type": "object",
-      "required": ["id", "episodeId", "agenda", "tactics", "turn", "exitState"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/scId" },
-        "episodeId": { "$ref": "#/$defs/epId" },
-        "locationId": { "$ref": "#/$defs/locId" },
-        "timelineId": { "type": "string", "pattern": "^TL-[A-Za-z0-9_-]+$" },
-        "agenda": { "$ref": "#/$defs/text" },
-        "tactics": { "$ref": "#/$defs/text" },
-        "turn": { "$ref": "#/$defs/text" },
-        "exitState": { "$ref": "#/$defs/text" },
-        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 }
-      }
-    },
-
-    "beat": {
-      "type": "object",
-      "required": ["id", "sceneId", "choice", "action", "feedback", "cost"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^BT-[A-Za-z0-9_-]+$" },
-        "sceneId": { "$ref": "#/$defs/scId" },
-        "choice": { "$ref": "#/$defs/text" },
-        "action": { "$ref": "#/$defs/text" },
-        "feedback": { "$ref": "#/$defs/text" },
-        "cost": { "$ref": "#/$defs/text" },
-        "infoDelta": { "$ref": "#/$defs/text" },
-        "eventId": { "$ref": "#/$defs/evId" }
-      }
-    },
-
-    "event": {
-      "type": "object",
-      "required": ["id", "summary", "importance"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/evId" },
-        "sceneId": { "$ref": "#/$defs/scId" },
-        "summary": { "$ref": "#/$defs/text" },
-        "importance": { "enum": ["minor", "key"] },
-        "order": { "type": "integer", "minimum": 0 },
-        "chain": {
-          "type": "object",
-          "required": ["choice", "event", "stateDelta", "consequence", "newConstraint", "futurePressure"],
-          "additionalProperties": false,
-          "properties": {
-            "choice": {
-              "type": "object",
-              "required": ["by", "what"],
-              "additionalProperties": false,
-              "properties": {
-                "by": { "$ref": "#/$defs/charId" },
-                "what": { "$ref": "#/$defs/text" }
-              }
-            },
-            "event": { "$ref": "#/$defs/text" },
-            "stateDelta": { "$ref": "#/$defs/text" },
-            "consequence": { "$ref": "#/$defs/text" },
-            "newConstraint": { "$ref": "#/$defs/text" },
-            "futurePressure": { "$ref": "#/$defs/pressure" }
-          }
-        },
-        "actionGate": {
-          "type": "object",
-          "required": ["want", "know", "leverage", "pressure", "choice", "cost", "action"],
-          "additionalProperties": false,
-          "properties": {
-            "want": { "$ref": "#/$defs/text" },
-            "know": { "$ref": "#/$defs/text" },
-            "leverage": { "$ref": "#/$defs/text" },
-            "pressure": { "$ref": "#/$defs/text" },
-            "choice": { "$ref": "#/$defs/text" },
-            "cost": { "$ref": "#/$defs/text" },
-            "action": { "$ref": "#/$defs/text" }
-          }
-        }
-      },
-      "if": { "type": "object", "required": ["importance"], "properties": { "importance": { "const": "key" } } },
-      "then": { "type": "object", "required": ["chain", "actionGate"] }
-    },
-
-    "seamDim": {
-      "type": "object",
-      "required": ["status"],
-      "additionalProperties": false,
-      "properties": {
-        "status": { "enum": ["declared", "changed", "unverified"] },
-        "value": { "$ref": "#/$defs/text" },
-        "explains": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/anyId" } }
-      },
-      "if": { "type": "object", "required": ["status"], "properties": { "status": { "const": "changed" } } },
-      "then": { "type": "object", "required": ["explains"] }
-    },
-    "seam": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "identity": { "$ref": "#/$defs/seamDim" },
-        "posture": { "$ref": "#/$defs/seamDim" },
-        "gaze": { "$ref": "#/$defs/seamDim" },
-        "direction": { "$ref": "#/$defs/seamDim" },
-        "holding": { "$ref": "#/$defs/seamDim" },
-        "actionPhase": { "$ref": "#/$defs/seamDim" },
-        "spatial": { "$ref": "#/$defs/seamDim" },
-        "framing": { "$ref": "#/$defs/seamDim" },
-        "light": { "$ref": "#/$defs/seamDim" },
-        "scale": { "$ref": "#/$defs/seamDim" }
-      }
-    },
-
-    "shot": {
-      "type": "object",
-      "required": ["id", "sceneId", "function", "purpose", "camera"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/shId" },
-        "sceneId": { "$ref": "#/$defs/scId" },
-        "function": { "enum": ["establish", "discover", "relation", "power", "action", "reaction", "info", "transition"] },
-        "purpose": { "$ref": "#/$defs/text" },
-        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
-        "eventIds": { "$ref": "#/$defs/evIdList" },
-        "camera": {
-          "type": "object",
-          "required": ["size", "height", "lens", "movement"],
-          "additionalProperties": false,
-          "properties": {
-            "size": { "enum": ["ECU", "CU", "MCU", "MS", "MLS", "LS", "ELS"] },
-            "height": { "$ref": "#/$defs/text" },
-            "lens": { "$ref": "#/$defs/text" },
-            "dof": { "$ref": "#/$defs/text" },
-            "exposure": { "$ref": "#/$defs/text" },
-            "composition": { "$ref": "#/$defs/text" },
-            "pov": { "$ref": "#/$defs/text" },
-            "movement": {
-              "oneOf": [
-                { "const": "static" },
-                {
-                  "type": "object",
-                  "required": ["subject", "motive", "start", "path", "end"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "subject": { "$ref": "#/$defs/text" },
-                    "motive": { "$ref": "#/$defs/text" },
-                    "start": { "$ref": "#/$defs/text" },
-                    "path": { "$ref": "#/$defs/text" },
-                    "end": { "$ref": "#/$defs/text" }
-                  }
-                }
-              ]
-            }
-          }
-        },
-        "objectMotion": { "$ref": "#/$defs/text" },
-        "infoValue": { "$ref": "#/$defs/text" },
-        "spatial": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "axis": { "$ref": "#/$defs/text" },
-            "positions": { "$ref": "#/$defs/text" },
-            "sightlines": { "$ref": "#/$defs/text" },
-            "occlusion": { "$ref": "#/$defs/text" },
-            "path": { "$ref": "#/$defs/text" }
-          }
-        },
-        "action": {
-          "type": "object",
-          "required": ["start", "trigger", "process", "result", "exitState"],
-          "additionalProperties": false,
-          "properties": {
-            "start": { "$ref": "#/$defs/text" },
-            "trigger": { "$ref": "#/$defs/text" },
-            "process": { "$ref": "#/$defs/text" },
-            "contact": { "$ref": "#/$defs/text" },
-            "result": { "$ref": "#/$defs/text" },
-            "reaction": { "$ref": "#/$defs/text" },
-            "exitState": { "$ref": "#/$defs/text" }
-          }
-        },
-        "seamIn": { "$ref": "#/$defs/seam" },
-        "seamOut": { "$ref": "#/$defs/seam" },
-        "intentionalBreak": {
-          "type": "object",
-          "required": ["intent", "narrativeFunction"],
-          "additionalProperties": false,
-          "properties": {
-            "intent": { "$ref": "#/$defs/text" },
-            "narrativeFunction": { "$ref": "#/$defs/text" },
-            "endsAt": { "$ref": "#/$defs/text" }
-          }
-        }
-      },
-      "if": { "type": "object", "properties": { "camera": { "type": "object", "required": ["size"], "properties": { "size": { "enum": ["ECU", "CU"] } } } }, "required": ["camera"] },
-      "then": { "type": "object", "required": ["infoValue"] }
-    },
-
-    "dialogue": {
-      "type": "object",
-      "required": ["id", "shotId", "speakerId", "voiceId", "text", "basisEventId"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^DLG-[A-Za-z0-9_-]+$" },
-        "shotId": { "$ref": "#/$defs/shId" },
-        "speakerId": { "$ref": "#/$defs/charId" },
-        "voiceId": { "$ref": "#/$defs/text" },
-        "text": { "$ref": "#/$defs/text" },
-        "basisEventId": { "$ref": "#/$defs/evId" }
-      }
-    },
-
-    "knowledgeItem": {
-      "type": "object",
-      "required": ["characterId", "kind", "statement", "sinceEventId"],
-      "additionalProperties": false,
-      "properties": {
-        "characterId": { "$ref": "#/$defs/charId" },
-        "kind": { "enum": ["knows", "believes"] },
-        "statement": { "$ref": "#/$defs/text" },
-        "sinceEventId": { "$ref": "#/$defs/evId" },
-        "isTrue": { "enum": ["true", "false", "unknown"] }
-      }
-    },
-
-    "graph": {
-      "type": "object",
-      "required": ["edges"],
-      "additionalProperties": false,
-      "properties": {
-        "edges": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["from", "to", "rel", "source", "scope"],
-            "additionalProperties": false,
-            "properties": {
-              "from": { "$ref": "#/$defs/anyId" },
-              "to": { "$ref": "#/$defs/anyId" },
-              "rel": { "enum": ["causes", "precedes", "correlates", "changes", "limits", "enables", "knows", "believes", "holds", "owes", "promises", "fulfills", "contradicts", "locatedIn", "appearsIn", "shownIn", "dependsOn", "foreshadows"] },
-              "mechanism": { "$ref": "#/$defs/text" },
-              "source": { "$ref": "#/$defs/source" },
-              "scope": { "$ref": "#/$defs/text" }
-            },
-            "if": { "type": "object", "required": ["rel"], "properties": { "rel": { "const": "causes" } } },
-            "then": { "type": "object", "required": ["mechanism"] }
-          }
-        }
-      }
-    },
-
-    "snapshot": {
-      "type": "object",
-      "required": ["id", "episodeId", "state", "diff"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^SNAP-[A-Za-z0-9_-]+$" },
-        "episodeId": { "$ref": "#/$defs/epId" },
-        "previousId": { "type": "string", "pattern": "^SNAP-[A-Za-z0-9_-]+$" },
-        "state": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["targetId", "key", "value"],
-            "additionalProperties": false,
-            "properties": {
-              "targetId": { "$ref": "#/$defs/anyId" },
-              "key": { "$ref": "#/$defs/text" },
-              "value": { "$ref": "#/$defs/text" }
-            }
-          }
-        },
-        "diff": {
-          "type": "object",
-          "required": ["added", "changed", "removed"],
-          "additionalProperties": false,
-          "properties": {
-            "added": { "type": "array", "items": { "$ref": "#/$defs/diffEntry" } },
-            "changed": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "required": ["targetId", "key", "from", "to", "causeEventId"],
-                "additionalProperties": false,
-                "properties": {
-                  "targetId": { "$ref": "#/$defs/anyId" },
-                  "key": { "$ref": "#/$defs/text" },
-                  "from": { "$ref": "#/$defs/text" },
-                  "to": { "$ref": "#/$defs/text" },
-                  "causeEventId": { "$ref": "#/$defs/evId" }
-                }
-              }
-            },
-            "removed": { "type": "array", "items": { "$ref": "#/$defs/diffEntry" } }
-          }
-        }
-      }
-    },
-    "diffEntry": {
-      "type": "object",
-      "required": ["targetId", "key"],
-      "additionalProperties": false,
-      "properties": {
-        "targetId": { "$ref": "#/$defs/anyId" },
-        "key": { "$ref": "#/$defs/text" },
-        "value": { "$ref": "#/$defs/text" },
-        "causeEventId": { "$ref": "#/$defs/evId" }
-      }
-    },
-
-    "change": {
-      "type": "object",
-      "required": ["id", "kind", "targetId", "before", "after", "triggerEventId", "scope", "affectedIds"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/chgId" },
-        "kind": { "enum": ["state", "canon", "retcon", "visual", "promise"] },
-        "targetId": { "$ref": "#/$defs/anyId" },
-        "before": { "$ref": "#/$defs/text" },
-        "after": { "$ref": "#/$defs/text" },
-        "triggerEventId": { "$ref": "#/$defs/evId" },
-        "scope": { "$ref": "#/$defs/text" },
-        "affectedIds": { "$ref": "#/$defs/idList" },
-        "decisionId": { "type": "string", "pattern": "^DEC-[A-Za-z0-9_-]+$" }
-      },
-      "if": { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "retcon" } } },
-      "then": { "type": "object", "required": ["decisionId"] }
-    },
-
-    "promise": {
-      "type": "object",
-      "required": ["id", "statement", "state", "history"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/promId" },
-        "statement": { "$ref": "#/$defs/text" },
-        "state": { "enum": ["Seeded", "Activated", "Pressured", "Narrowed", "Redefined", "Fulfilled", "Abandoned"] },
-        "history": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "required": ["state", "eventId"],
-            "additionalProperties": false,
-            "properties": {
-              "state": { "enum": ["Seeded", "Activated", "Pressured", "Narrowed", "Redefined", "Fulfilled", "Abandoned"] },
-              "eventId": { "$ref": "#/$defs/evId" },
-              "intermediate": { "$ref": "#/$defs/text" }
-            }
-          }
-        },
-        "abandonedReason": { "$ref": "#/$defs/text" },
-        "affectedPromiseIds": { "type": "array", "items": { "$ref": "#/$defs/promId" } }
-      },
-      "if": { "type": "object", "required": ["state"], "properties": { "state": { "const": "Abandoned" } } },
-      "then": { "type": "object", "required": ["abandonedReason", "affectedPromiseIds"] }
-    },
-
-    "fact": {
-      "type": "object",
-      "required": ["id", "truth", "statement", "source", "confidence"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^FACT-[A-Za-z0-9_-]+$" },
-        "truth": { "enum": ["CANON", "STATE", "HISTORY", "INTENT", "HYPOTHESIS"] },
-        "statement": { "$ref": "#/$defs/text" },
-        "source": { "$ref": "#/$defs/source" },
-        "confidence": { "$ref": "#/$defs/confidence" },
-        "promotedByDecisionId": { "type": "string", "pattern": "^DEC-[A-Za-z0-9_-]+$" },
-        "verifyAt": { "$ref": "#/$defs/text" },
-        "expires": { "$ref": "#/$defs/text" }
-      },
-      "if": { "type": "object", "required": ["truth"], "properties": { "truth": { "const": "HYPOTHESIS" } } },
-      "then": { "type": "object", "required": ["verifyAt"] }
-    },
-
-    "decision": {
-      "type": "object",
-      "required": ["id", "decision", "basis", "alternatives", "consequence", "futurePressure", "verifyAt"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^DEC-[A-Za-z0-9_-]+$" },
-        "decision": { "$ref": "#/$defs/text" },
-        "basis": { "$ref": "#/$defs/text" },
-        "alternatives": { "$ref": "#/$defs/textList" },
-        "consequence": { "$ref": "#/$defs/text" },
-        "futurePressure": { "$ref": "#/$defs/text" },
-        "verifyAt": { "$ref": "#/$defs/text" }
-      }
-    },
-
-    "timeline": {
-      "type": "object",
-      "required": ["id", "label", "order"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^TL-[A-Za-z0-9_-]+$" },
-        "label": { "$ref": "#/$defs/text" },
-        "order": { "type": "integer", "minimum": 0 },
-        "anchor": { "$ref": "#/$defs/text" }
-      }
-    },
-    "holding": {
-      "type": "object",
-      "required": ["propId", "holderId", "sinceEventId"],
-      "additionalProperties": false,
-      "properties": {
-        "propId": { "$ref": "#/$defs/propId" },
-        "holderId": { "$ref": "#/$defs/charId" },
-        "sinceEventId": { "$ref": "#/$defs/evId" },
-        "untilEventId": { "$ref": "#/$defs/evId" }
-      }
-    },
-    "perspective": {
-      "type": "object",
-      "required": ["sceneId", "narratorId", "audienceKnows", "reveal"],
-      "additionalProperties": false,
-      "properties": {
-        "sceneId": { "$ref": "#/$defs/scId" },
-        "narratorId": { "$ref": "#/$defs/charId" },
-        "audienceKnows": { "$ref": "#/$defs/text" },
-        "reveal": {
-          "type": "object",
-          "required": ["eventId", "what"],
-          "additionalProperties": false,
-          "properties": {
-            "eventId": { "$ref": "#/$defs/evId" },
-            "what": { "$ref": "#/$defs/text" }
-          }
-        }
-      }
-    },
-    "resume": {
-      "type": "object",
-      "required": ["checkpointAt", "lastCompletedStep", "pendingTaskIds"],
-      "additionalProperties": false,
-      "properties": {
-        "checkpointAt": { "type": "string", "format": "date-time" },
-        "lastCompletedStep": { "$ref": "#/$defs/text" },
-        "pendingTaskIds": { "type": "array", "items": { "$ref": "#/$defs/taskId" } }
-      }
-    },
-
-    "visualDirection": {
-      "type": "object",
-      "required": ["derivedFrom", "concept", "claim", "rejected", "grammar", "lookdev", "motifs", "checks"],
-      "additionalProperties": false,
-      "properties": {
-        "derivedFrom": {
-          "type": "object",
-          "required": ["theme", "world", "emotionThesis"],
-          "additionalProperties": false,
-          "properties": {
-            "theme": { "$ref": "#/$defs/text" },
-            "world": { "$ref": "#/$defs/text" },
-            "character": { "$ref": "#/$defs/text" },
-            "emotionThesis": { "$ref": "#/$defs/text" }
-          }
-        },
-        "concept": { "$ref": "#/$defs/text" },
-        "claim": { "$ref": "#/$defs/text" },
-        "rejected": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
-        "grammar": {
-          "type": "object",
-          "required": ["color", "form", "scale", "material", "light", "space", "composition", "movement"],
-          "additionalProperties": false,
-          "properties": {
-            "color": { "$ref": "#/$defs/text" },
-            "form": { "$ref": "#/$defs/text" },
-            "scale": { "$ref": "#/$defs/text" },
-            "material": { "$ref": "#/$defs/text" },
-            "light": { "$ref": "#/$defs/text" },
-            "space": { "$ref": "#/$defs/text" },
-            "composition": { "$ref": "#/$defs/text" },
-            "movement": { "$ref": "#/$defs/text" }
-          }
-        },
-        "lookdev": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "required": ["anchor", "purpose", "source", "scope"],
-            "additionalProperties": false,
-            "properties": {
-              "anchor": { "$ref": "#/$defs/text" },
-              "purpose": { "$ref": "#/$defs/text" },
-              "source": { "$ref": "#/$defs/source" },
-              "scope": { "$ref": "#/$defs/text" }
-            }
-          }
-        },
-        "motifs": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["id", "meaning", "dramaticFunction"],
-            "additionalProperties": false,
-            "properties": {
-              "id": { "type": "string", "pattern": "^VM-[A-Za-z0-9_-]+$" },
-              "meaning": { "$ref": "#/$defs/text" },
-              "dramaticFunction": { "$ref": "#/$defs/text" },
-              "evolution": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "required": ["eventId", "change", "keeps"],
-                  "additionalProperties": false,
-                  "properties": {
-                    "eventId": { "$ref": "#/$defs/evId" },
-                    "change": { "$ref": "#/$defs/text" },
-                    "keeps": { "$ref": "#/$defs/text" }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "checks": {
-          "type": "object",
-          "required": ["design", "media"],
-          "additionalProperties": false,
-          "properties": {
-            "design": { "$ref": "#/$defs/checkState" },
-            "media": { "$ref": "#/$defs/checkState" }
-          }
-        }
-      }
-    },
-
-    "originality": {
-      "type": "object",
-      "required": ["engine", "conventions", "comparisons", "counterfactuals", "claims"],
-      "additionalProperties": false,
-      "properties": {
-        "engine": {
-          "type": "object",
-          "required": ["theme", "conflict", "premise", "mechanism", "thesis", "derivations", "mechanismEventIds"],
-          "additionalProperties": false,
-          "properties": {
-            "theme": { "$ref": "#/$defs/text" },
-            "conflict": { "$ref": "#/$defs/text" },
-            "premise": { "$ref": "#/$defs/text" },
-            "mechanism": { "$ref": "#/$defs/text" },
-            "thesis": { "$ref": "#/$defs/text" },
-            "derivations": {
-              "type": "object",
-              "required": ["themeToConflict", "conflictToPremise", "mechanismEffect", "thesisByCost", "endingEvent"],
-              "additionalProperties": false,
-              "properties": {
-                "themeToConflict": { "$ref": "#/$defs/text" },
-                "conflictToPremise": { "$ref": "#/$defs/text" },
-                "mechanismEffect": { "$ref": "#/$defs/text" },
-                "thesisByCost": { "$ref": "#/$defs/text" },
-                "endingEvent": { "$ref": "#/$defs/text" }
-              }
-            },
-            "mechanismEventIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evId" } }
-          }
-        },
-        "conventions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["kind", "element", "class", "decision"],
-            "additionalProperties": false,
-            "properties": {
-              "kind": { "enum": ["genre", "relationship", "conflict", "twist", "reveal", "visual"] },
-              "element": { "$ref": "#/$defs/text" },
-              "class": { "enum": ["required", "keep", "cliche", "reinterpret", "break"] },
-              "decision": { "$ref": "#/$defs/text" }
-            }
-          }
-        },
-        "comparisons": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["workRef", "dimensions", "verdict", "similarities", "differences", "addedCausality", "dramaticImpact"],
-            "additionalProperties": false,
-            "properties": {
-              "workRef": { "$ref": "#/$defs/text" },
-              "dimensions": {
-                "type": "object",
-                "required": ["mechanism", "relationship", "conflictDynamics", "infoAccess", "revealPath", "causality", "emotion"],
-                "additionalProperties": false,
-                "properties": {
-                  "mechanism": { "$ref": "#/$defs/text" },
-                  "relationship": { "$ref": "#/$defs/text" },
-                  "conflictDynamics": { "$ref": "#/$defs/text" },
-                  "infoAccess": { "$ref": "#/$defs/text" },
-                  "revealPath": { "$ref": "#/$defs/text" },
-                  "causality": { "$ref": "#/$defs/text" },
-                  "emotion": { "$ref": "#/$defs/text" }
-                }
-              },
-              "verdict": { "enum": ["surface", "genre", "mechanismSimilar", "isomorphic"] },
-              "similarities": { "$ref": "#/$defs/text" },
-              "differences": { "$ref": "#/$defs/text" },
-              "addedCausality": { "$ref": "#/$defs/text" },
-              "dramaticImpact": { "$ref": "#/$defs/text" }
-            }
-          }
-        },
-        "counterfactuals": {
-          "type": "array",
-          "allOf": [
-            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "removeMechanism" } } } },
-            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "replaceProtagonist" } } } },
-            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "changeWorldRule" } } } },
-            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "removeKeyRelation" } } } },
-            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "removeChoiceAndCost" } } } }
-          ],
-          "items": {
-            "type": "object",
-            "required": ["test", "result", "storyStillHolds"],
-            "additionalProperties": false,
-            "properties": {
-              "test": { "enum": ["removeMechanism", "replaceProtagonist", "changeWorldRule", "removeKeyRelation", "removeChoiceAndCost"] },
-              "result": { "$ref": "#/$defs/text" },
-              "storyStillHolds": { "type": "boolean" }
-            }
-          }
-        },
-        "options": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["id", "summary", "decisionBasis", "mechanism", "causality", "infoGap", "thesisExpression", "audienceExperience"],
-            "additionalProperties": false,
-            "properties": {
-              "id": { "enum": ["A", "B", "C"] },
-              "summary": { "$ref": "#/$defs/text" },
-              "decisionBasis": { "$ref": "#/$defs/text" },
-              "mechanism": { "$ref": "#/$defs/text" },
-              "causality": { "$ref": "#/$defs/text" },
-              "infoGap": { "$ref": "#/$defs/text" },
-              "thesisExpression": { "$ref": "#/$defs/text" },
-              "audienceExperience": { "$ref": "#/$defs/text" },
-              "sharedPremiseBroken": { "$ref": "#/$defs/text" }
-            }
-          }
-        },
-        "claims": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["statement", "level"],
-            "additionalProperties": false,
-            "properties": {
-              "statement": { "$ref": "#/$defs/text" },
-              "level": { "enum": ["verified", "inferred", "unverified"] },
-              "basis": { "$ref": "#/$defs/text" },
-              "evidence": {
-                "type": "object",
-                "required": ["sourceUri", "locator", "verifiedBy"],
-                "additionalProperties": false,
-                "properties": {
-                  "sourceUri": { "type": "string", "format": "uri" },
-                  "locator": { "$ref": "#/$defs/text" },
-                  "verifiedBy": { "$ref": "#/$defs/text" },
-                  "searchedScope": { "$ref": "#/$defs/text" }
-                }
-              }
-            },
-            "allOf": [
-              { "if": { "type": "object", "required": ["level"], "properties": { "level": { "const": "verified" } } }, "then": { "type": "object", "required": ["evidence"] } },
-              { "if": { "type": "object", "required": ["level"], "properties": { "level": { "const": "inferred" } } }, "then": { "type": "object", "required": ["basis"] } }
-            ]
-          }
-        }
-      }
-    },
-
-    "capability": {
-      "type": "object",
-      "required": ["id", "modality", "design", "execute", "verify", "verifiedAt", "source"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/capId" },
-        "modality": { "$ref": "#/$defs/modality" },
-        "design": { "enum": ["available", "unavailable", "unverified"] },
-        "execute": { "enum": ["available", "unavailable", "unverified"] },
-        "verify": { "enum": ["available", "unavailable", "unverified"] },
-        "connector": { "$ref": "#/$defs/text" },
-        "verifiedAt": { "type": "string", "format": "date" },
-        "source": { "$ref": "#/$defs/text" },
-        "limits": { "type": "object" }
-      },
-      "if": { "type": "object", "required": ["execute"], "properties": { "execute": { "const": "available" } } },
-      "then": { "type": "object", "required": ["connector"] }
-    },
-
-    "task": {
-      "type": "object",
-      "required": ["id", "modality", "status", "spec", "idempotencyKey"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/taskId" },
-        "modality": { "$ref": "#/$defs/modality" },
-        "capabilityId": { "$ref": "#/$defs/capId" },
-        "status": { "enum": ["draft", "preflighted", "previewed", "authorized", "submitted", "collected", "inspected", "blocked", "failed"] },
-        "spec": { "type": "object" },
-        "specHash": { "$ref": "#/$defs/text" },
-        "idempotencyKey": { "$ref": "#/$defs/text" },
-        "targetIds": { "$ref": "#/$defs/idList" },
-        "acceptance": { "$ref": "#/$defs/textList" },
-        "cost": {
-          "type": "object",
-          "required": ["known"],
-          "additionalProperties": false,
-          "properties": {
-            "known": { "type": "boolean" },
-            "estimate": { "type": "number", "minimum": 0 },
-            "currency": { "$ref": "#/$defs/text" }
-          }
-        },
-        "authorization": {
-          "type": "object",
-          "required": ["by", "costCap", "specHash"],
-          "additionalProperties": false,
-          "properties": {
-            "by": { "$ref": "#/$defs/text" },
-            "costCap": { "type": "number", "minimum": 0 },
-            "acceptUnknownCost": { "type": "boolean" },
-            "specHash": { "$ref": "#/$defs/text" }
-          }
-        },
-        "externalTaskId": { "$ref": "#/$defs/text" },
-        "reason": { "$ref": "#/$defs/text" },
-        "handoffSpec": { "type": "object" }
-      },
-      "allOf": [
-        { "if": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["authorized", "submitted", "collected", "inspected"] } } }, "then": { "type": "object", "required": ["authorization", "specHash"] } },
-        { "if": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["submitted", "collected", "inspected"] } } }, "then": { "type": "object", "required": ["externalTaskId"] } },
-        { "if": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["blocked", "failed"] } } }, "then": { "type": "object", "required": ["reason"] } }
-      ]
-    },
-
-    "media": {
-      "type": "object",
-      "required": ["id", "kind", "uri", "origin"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "$ref": "#/$defs/medId" },
-        "taskId": { "$ref": "#/$defs/taskId" },
-        "kind": { "enum": ["image", "video", "audio", "text"] },
-        "uri": { "$ref": "#/$defs/text" },
-        "origin": { "enum": ["generated", "captured", "supplied"] },
-        "targetIds": { "$ref": "#/$defs/idList" },
-        "createdAt": { "type": "string", "format": "date-time" }
-      },
-      "if": { "type": "object", "required": ["origin"], "properties": { "origin": { "const": "generated" } } },
-      "then": { "type": "object", "required": ["taskId"] }
-    },
-
-    "mediaQA": {
-      "type": "object",
-      "required": ["id", "mediaId", "result", "method", "inspector"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^QA-[A-Za-z0-9_-]+$" },
-        "mediaId": { "$ref": "#/$defs/medId" },
-        "result": { "$ref": "#/$defs/checkState" },
-        "method": { "enum": ["watched", "listened", "measured", "designCheck", "dryRun", "none"] },
-        "inspector": { "$ref": "#/$defs/text" },
-        "evidence": { "$ref": "#/$defs/text" },
-        "checks": { "$ref": "#/$defs/textList" }
-      },
-      "if": { "type": "object", "required": ["result"], "properties": { "result": { "const": "PASS" } } },
-      "then": { "type": "object", "required": ["evidence"], "properties": { "method": { "enum": ["watched", "listened", "measured"] } } }
-    },
-
-    "review": {
-      "type": "object",
-      "required": ["id", "gateId", "author", "reviewer", "result"],
-      "additionalProperties": false,
-      "properties": {
-        "id": { "type": "string", "pattern": "^REV-[A-Za-z0-9_-]+$" },
-        "gateId": { "$ref": "#/$defs/gateId" },
-        "author": { "$ref": "#/$defs/text" },
-        "reviewer": { "$ref": "#/$defs/text" },
-        "result": { "$ref": "#/$defs/checkState" },
-        "evidence": { "$ref": "#/$defs/text" },
-        "issues": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "required": ["location", "evidence", "impact", "minimalFix", "layer"],
-            "additionalProperties": false,
-            "properties": {
-              "location": { "$ref": "#/$defs/text" },
-              "evidence": { "$ref": "#/$defs/text" },
-              "impact": { "$ref": "#/$defs/text" },
-              "minimalFix": { "$ref": "#/$defs/text" },
-              "layer": { "$ref": "#/$defs/text" },
-              "keep": { "$ref": "#/$defs/text" }
-            }
-          }
-        }
-      },
-      "if": { "type": "object", "required": ["result"], "properties": { "result": { "const": "PASS" } } },
-      "then": { "type": "object", "required": ["evidence"] }
-    }
+    "has_multiTimeline": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"multiTimeline"}}}}}},
+    "has_multiSpace": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"multiSpace"}}}}}},
+    "has_propChain": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"propChain"}}}}}},
+    "has_unreliablePOV": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"unreliablePOV"}}}}}},
+    "has_crossEpisodePromise": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"crossEpisodePromise"}}}}}},
+    "has_retcon": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"retcon"}}}}}},
+    "has_multiMedium": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"multiMedium"}}}}}},
+    "has_resumeRecord": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"resumeRecord"}}}}}},
+    "text": {"type":"string","minLength":1,"pattern":"\\S"},
+    "textList": {"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/text"}},
+    "anyId": {"type":"string","pattern":"^(PRJ|CHAR|LOC|PROP|AST|LOCK|EP|SC|BT|EV|SH|DLG|SNAP|CHG|PROM|FACT|DEC|CAP|TASK|MED|QA|REV|VM|TL)-[A-Za-z0-9_-]+$"},
+    "idList": {"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/anyId"}},
+    "charId": {"type":"string","pattern":"^CHAR-[A-Za-z0-9_-]+$"},
+    "locId": {"type":"string","pattern":"^LOC-[A-Za-z0-9_-]+$"},
+    "propId": {"type":"string","pattern":"^PROP-[A-Za-z0-9_-]+$"},
+    "epId": {"type":"string","pattern":"^EP-[A-Za-z0-9_-]+$"},
+    "scId": {"type":"string","pattern":"^SC-[A-Za-z0-9_-]+$"},
+    "evId": {"type":"string","pattern":"^EV-[A-Za-z0-9_-]+$"},
+    "evIdList": {"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/evId"}},
+    "shId": {"type":"string","pattern":"^SH-[A-Za-z0-9_-]+$"},
+    "promId": {"type":"string","pattern":"^PROM-[A-Za-z0-9_-]+$"},
+    "chgId": {"type":"string","pattern":"^CHG-[A-Za-z0-9_-]+$"},
+    "medId": {"type":"string","pattern":"^MED-[A-Za-z0-9_-]+$"},
+    "capId": {"type":"string","pattern":"^CAP-[A-Za-z0-9_-]+$"},
+    "taskId": {"type":"string","pattern":"^TASK-[A-Za-z0-9_-]+$"},
+    "gateId": {"type":"string","pattern":"^[HS][0-9]{2}$"},
+    "tier": {"enum":["T0","T1","T2"]},
+    "checkState": {"enum":["PASS","WARN","FAIL","UNVERIFIED"]},
+    "confidence": {"enum":["Confirmed","Observed","Inferred","Unverified"]},
+    "modality": {"enum":["text","image","video","audio","tts","music","edit"]},
+    "source": {"type":"object","required":["kind","ref"],"additionalProperties":false,"properties":{"kind":{"enum":["user","text","media","inference","decision"]},"ref":{"$ref":"#/$defs/text"}}},
+    "pressure": {"type":"object","required":["pressureOn","source","constraint","forcedAction","drives"],"additionalProperties":false,"properties":{"pressureOn":{"$ref":"#/$defs/charId","description":"受到压力的人物"},"source":{"$ref":"#/$defs/text","description":"压力来源（什么事件或事实造成）"},"constraint":{"$ref":"#/$defs/text","description":"形成的约束，须实际限制下一步行动"},"forcedAction":{"$ref":"#/$defs/text","description":"被迫采取或不能采取的行动"},"drives":{"$ref":"#/$defs/text","description":"它如何推动后续场景或冲突升级；不得重复 source"}}},
+    "project": {"type":"object","required":["id","title","tier","tierBasis","audiencePromise","medium"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^PRJ-[A-Za-z0-9_-]+$"},"title":{"$ref":"#/$defs/text"},"tier":{"$ref":"#/$defs/tier"},"tierBasis":{"type":"object","required":["episodes","scenes","totalSeconds"],"additionalProperties":false,"properties":{"episodes":{"type":"integer","minimum":1},"scenes":{"type":"integer","minimum":1},"totalSeconds":{"type":"number","exclusiveMinimum":0}}},"complexity":{"type":"array","uniqueItems":true,"items":{"enum":["multiTimeline","ensemble","multiSpace","propChain","unreliablePOV","crossEpisodePromise","retcon","multiMedium","resumeRecord"]}},"audiencePromise":{"$ref":"#/$defs/text"},"medium":{"$ref":"#/$defs/text"},"aspect":{"$ref":"#/$defs/text"},"deliverable":{"$ref":"#/$defs/text"},"redLines":{"$ref":"#/$defs/textList"}}},
+    "character": {"type":"object","required":["id","name","rank"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/charId"},"name":{"$ref":"#/$defs/text"},"rank":{"enum":["A","B","C"]},"identity":{"type":"object","required":["role","uniqueness"],"additionalProperties":false,"properties":{"role":{"$ref":"#/$defs/text"},"uniqueness":{"$ref":"#/$defs/text"},"abilities":{"$ref":"#/$defs/textList"},"irreplaceableBecause":{"$ref":"#/$defs/text"}}},"psychology":{"type":"object","required":["want","fear","belief","secret","contradiction","blindSpot"],"additionalProperties":false,"properties":{"want":{"$ref":"#/$defs/text"},"fear":{"$ref":"#/$defs/text"},"belief":{"$ref":"#/$defs/text"},"secret":{"$ref":"#/$defs/text"},"contradiction":{"$ref":"#/$defs/text"},"blindSpot":{"$ref":"#/$defs/text"}}},"psychologyLine":{"$ref":"#/$defs/text"},"visual":{"type":"object","required":["anchors"],"additionalProperties":false,"properties":{"anchors":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/text"}},"face":{"$ref":"#/$defs/text"},"build":{"$ref":"#/$defs/text"},"costume":{"$ref":"#/$defs/text"},"scars":{"$ref":"#/$defs/text"},"props":{"$ref":"#/$defs/textList"}}},"voice":{"type":"object","required":["voiceId","timbre"],"additionalProperties":false,"properties":{"voiceId":{"$ref":"#/$defs/text"},"timbre":{"$ref":"#/$defs/text"},"pace":{"$ref":"#/$defs/text"},"diction":{"$ref":"#/$defs/text"},"breath":{"$ref":"#/$defs/text"},"emotionShift":{"$ref":"#/$defs/text"}}},"relationships":{"type":"array","minItems":1,"items":{"oneOf":[{"type":"object","required":["toId","kind","note","nextChoiceEffect"],"additionalProperties":false,"properties":{"toId":{"$ref":"#/$defs/charId"},"kind":{"enum":["power","debt","trust","interest","affection","information"]},"note":{"$ref":"#/$defs/text"},"nextChoiceEffect":{"$ref":"#/$defs/text"}}},{"type":"object","required":["kind","note","dramaticMeaning"],"additionalProperties":false,"$comment":"确实不存在直接关系时的显式孤立记录；只能单独出现，且须写明其戏剧意义。","properties":{"kind":{"const":"isolated"},"note":{"$ref":"#/$defs/text"},"dramaticMeaning":{"$ref":"#/$defs/text"}}}]},"if":{"contains":{"type":"object","required":["kind"],"properties":{"kind":{"const":"isolated"}}},"type":"array"},"then":{"maxItems":1,"type":"array"}},"strategy":{"type":"object","required":["current","changeCondition"],"additionalProperties":false,"properties":{"current":{"$ref":"#/$defs/text"},"changeCondition":{"$ref":"#/$defs/text"}}},"arcStates":{"type":"array","items":{"type":"object","required":["basisEventId","changeType","decisionBasis","cost","observableChange","strategyFrom","strategyTo","aftermath"],"additionalProperties":false,"properties":{"basisEventId":{"$ref":"#/$defs/evId"},"changeType":{"enum":["emotion","strategy","belief","identity"]},"decisionBasis":{"$ref":"#/$defs/text"},"cost":{"$ref":"#/$defs/text"},"observableChange":{"$ref":"#/$defs/text"},"strategyFrom":{"$ref":"#/$defs/text"},"strategyTo":{"$ref":"#/$defs/text"},"aftermath":{"$ref":"#/$defs/text"}}},"minItems":1}},"allOf":[{"if":{"type":"object","required":["rank"],"properties":{"rank":{"const":"A"}}},"then":{"type":"object","required":["identity","psychology","visual","voice","relationships","strategy","arcStates"],"properties":{"identity":{"type":"object","required":["irreplaceableBecause"]}}}},{"if":{"type":"object","required":["rank"],"properties":{"rank":{"const":"B"}}},"then":{"type":"object","required":["identity","visual","voice","psychologyLine"]}}]},
+    "location": {"type":"object","required":["id","name"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/locId"},"name":{"$ref":"#/$defs/text"},"entries":{"$ref":"#/$defs/textList"},"exits":{"$ref":"#/$defs/textList"},"adjacentTo":{"type":"array","items":{"$ref":"#/$defs/locId"}},"regions":{"type":"array","items":{"type":"object","required":["name","status"],"additionalProperties":false,"properties":{"name":{"$ref":"#/$defs/text"},"status":{"enum":["visible","inferred","unknown"]},"note":{"$ref":"#/$defs/text"}}}}}},
+    "prop": {"type":"object","required":["id","name","anchors"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/propId"},"name":{"$ref":"#/$defs/text"},"anchors":{"$ref":"#/$defs/textList"},"dramaticFunction":{"$ref":"#/$defs/text"}}},
+    "asset": {"type":"object","required":["id","kind","targetId","files"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^AST-[A-Za-z0-9_-]+$"},"kind":{"enum":["character","location","prop","product","audio","other"]},"targetId":{"$ref":"#/$defs/anyId"},"files":{"type":"array","minItems":1,"items":{"type":"object","required":["uri","form","role"],"additionalProperties":false,"properties":{"uri":{"$ref":"#/$defs/text"},"form":{"enum":["image","video","audio","text"]},"role":{"$ref":"#/$defs/text"}}}}}},
+    "lock": {"type":"object","required":["id","kind","targetId","value","source"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^LOCK-[A-Za-z0-9_-]+$"},"kind":{"enum":["face","voice","prop","costume","space"]},"targetId":{"$ref":"#/$defs/anyId"},"value":{"$ref":"#/$defs/text"},"source":{"$ref":"#/$defs/source"}}},
+    "episode": {"type":"object","required":["id","index","title","promise","coreEventIds","payoff","nextPressure"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/epId"},"index":{"type":"integer","minimum":1},"title":{"$ref":"#/$defs/text"},"promise":{"$ref":"#/$defs/text"},"coreEventIds":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/evId"}},"payoff":{"$ref":"#/$defs/text"},"nextPressure":{"$ref":"#/$defs/pressure"},"durationSeconds":{"type":"number","exclusiveMinimum":0}}},
+    "scene": {"type":"object","required":["id","episodeId","agenda","tactics","turn","exitState"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/scId"},"episodeId":{"$ref":"#/$defs/epId"},"locationId":{"$ref":"#/$defs/locId"},"timelineId":{"type":"string","pattern":"^TL-[A-Za-z0-9_-]+$"},"agenda":{"$ref":"#/$defs/text"},"tactics":{"$ref":"#/$defs/text"},"turn":{"$ref":"#/$defs/text"},"exitState":{"$ref":"#/$defs/text"},"durationSeconds":{"type":"number","exclusiveMinimum":0}}},
+    "beat": {"type":"object","required":["id","sceneId","choice","action","feedback","cost"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^BT-[A-Za-z0-9_-]+$"},"sceneId":{"$ref":"#/$defs/scId"},"choice":{"$ref":"#/$defs/text"},"action":{"$ref":"#/$defs/text"},"feedback":{"$ref":"#/$defs/text"},"cost":{"$ref":"#/$defs/text"},"infoDelta":{"$ref":"#/$defs/text"},"eventId":{"$ref":"#/$defs/evId"}}},
+    "event": {"type":"object","required":["id","summary","importance","order"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/evId"},"sceneId":{"$ref":"#/$defs/scId"},"summary":{"$ref":"#/$defs/text"},"importance":{"enum":["minor","key"]},"order":{"type":"integer","minimum":0},"chain":{"type":"object","required":["choice","event","stateDelta","consequence","newConstraint","futurePressure"],"additionalProperties":false,"properties":{"choice":{"type":"object","required":["by","what"],"additionalProperties":false,"properties":{"by":{"$ref":"#/$defs/charId"},"what":{"$ref":"#/$defs/text"}}},"event":{"$ref":"#/$defs/text"},"stateDelta":{"$ref":"#/$defs/text"},"consequence":{"$ref":"#/$defs/text"},"newConstraint":{"$ref":"#/$defs/text"},"futurePressure":{"$ref":"#/$defs/pressure"}}},"actionGate":{"type":"object","required":["want","know","leverage","pressure","choice","cost","action"],"additionalProperties":false,"properties":{"want":{"$ref":"#/$defs/text"},"know":{"$ref":"#/$defs/text"},"leverage":{"$ref":"#/$defs/text"},"pressure":{"$ref":"#/$defs/text"},"choice":{"$ref":"#/$defs/text"},"cost":{"$ref":"#/$defs/text"},"action":{"$ref":"#/$defs/text"}}}},"if":{"type":"object","required":["importance"],"properties":{"importance":{"const":"key"}}},"then":{"type":"object","required":["chain","actionGate"]}},
+    "seamDim": {"type":"object","required":["status"],"additionalProperties":false,"properties":{"status":{"enum":["declared","changed","unverified"]},"value":{"$ref":"#/$defs/text"},"explains":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/anyId"}}},"allOf":[{"if":{"type":"object","required":["status"],"properties":{"status":{"const":"declared"}}},"then":{"type":"object","required":["value"]}},{"if":{"type":"object","required":["status"],"properties":{"status":{"const":"changed"}}},"then":{"type":"object","required":["value","explains"]}}]},
+    "seam": {"type":"object","additionalProperties":false,"properties":{"identity":{"$ref":"#/$defs/seamDim"},"posture":{"$ref":"#/$defs/seamDim"},"gaze":{"$ref":"#/$defs/seamDim"},"direction":{"$ref":"#/$defs/seamDim"},"holding":{"$ref":"#/$defs/seamDim"},"actionPhase":{"$ref":"#/$defs/seamDim"},"spatial":{"$ref":"#/$defs/seamDim"},"framing":{"$ref":"#/$defs/seamDim"},"light":{"$ref":"#/$defs/seamDim"},"scale":{"$ref":"#/$defs/seamDim"},"peerShotId":{"$ref":"#/$defs/shId"}},"minProperties":1},
+    "shot": {"type":"object","required":["id","sceneId","function","purpose","camera"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/shId"},"sceneId":{"$ref":"#/$defs/scId"},"function":{"enum":["establish","discover","relation","power","action","reaction","info","transition"]},"purpose":{"$ref":"#/$defs/text"},"durationSeconds":{"type":"number","exclusiveMinimum":0},"eventIds":{"$ref":"#/$defs/evIdList"},"camera":{"type":"object","required":["size","height","lens","movement"],"additionalProperties":false,"properties":{"size":{"enum":["ECU","CU","MCU","MS","MLS","LS","ELS"]},"height":{"$ref":"#/$defs/text"},"lens":{"$ref":"#/$defs/text"},"dof":{"$ref":"#/$defs/text"},"exposure":{"$ref":"#/$defs/text"},"composition":{"$ref":"#/$defs/text"},"pov":{"$ref":"#/$defs/text"},"movement":{"oneOf":[{"const":"static"},{"type":"object","required":["subject","motive","start","path","end"],"additionalProperties":false,"properties":{"subject":{"$ref":"#/$defs/text"},"motive":{"$ref":"#/$defs/text"},"start":{"$ref":"#/$defs/text"},"path":{"$ref":"#/$defs/text"},"end":{"$ref":"#/$defs/text"}}}]}}},"objectMotion":{"$ref":"#/$defs/text"},"infoValue":{"$ref":"#/$defs/text"},"spatial":{"type":"object","additionalProperties":false,"properties":{"axis":{"$ref":"#/$defs/text"},"positions":{"$ref":"#/$defs/text"},"sightlines":{"$ref":"#/$defs/text"},"occlusion":{"$ref":"#/$defs/text"},"path":{"$ref":"#/$defs/text"}}},"action":{"type":"object","required":["start","trigger","process","result","exitState","contactApplicable","reactionApplicable"],"additionalProperties":false,"$comment":"七阶段：必要阶段 start/trigger/process/result/exitState；条件阶段 contact（有接触、碰撞、交接时）与 reaction（有他者或本人反应时）。不适用时声明 false 并不得填写，禁止为凑齐字段虚构动作。","properties":{"start":{"$ref":"#/$defs/text"},"trigger":{"$ref":"#/$defs/text"},"process":{"$ref":"#/$defs/text"},"result":{"$ref":"#/$defs/text"},"exitState":{"$ref":"#/$defs/text"},"contactApplicable":{"type":"boolean"},"reactionApplicable":{"type":"boolean"},"contact":{"$ref":"#/$defs/text"},"reaction":{"$ref":"#/$defs/text"}},"allOf":[{"if":{"type":"object","required":["contactApplicable"],"properties":{"contactApplicable":{"const":true}}},"then":{"type":"object","required":["contact"]},"else":{"not":{"type":"object","required":["contact"]}}},{"if":{"type":"object","required":["reactionApplicable"],"properties":{"reactionApplicable":{"const":true}}},"then":{"type":"object","required":["reaction"]},"else":{"not":{"type":"object","required":["reaction"]}}}]},"seamIn":{"$ref":"#/$defs/seam"},"seamOut":{"$ref":"#/$defs/seam"},"intentionalBreak":{"type":"object","required":["intent","narrativeFunction","returnAnchor"],"additionalProperties":false,"properties":{"intent":{"$ref":"#/$defs/text"},"narrativeFunction":{"$ref":"#/$defs/text"},"returnAnchor":{"$ref":"#/$defs/text"}}}},"allOf":[{"if":{"type":"object","required":["camera"],"properties":{"camera":{"type":"object","required":["size"],"properties":{"size":{"enum":["ECU","CU"]}}}}},"then":{"type":"object","required":["infoValue"]}},{"if":{"type":"object","required":["function"],"properties":{"function":{"const":"action"}}},"then":{"type":"object","required":["action"]}}]},
+    "dialogue": {"type":"object","required":["id","shotId","speakerId","voiceId","text","basisEventId"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^DLG-[A-Za-z0-9_-]+$"},"shotId":{"$ref":"#/$defs/shId"},"speakerId":{"$ref":"#/$defs/charId"},"voiceId":{"$ref":"#/$defs/text"},"text":{"$ref":"#/$defs/text"},"basisEventId":{"$ref":"#/$defs/evId"}}},
+    "knowledgeItem": {"type":"object","required":["characterId","kind","statement","sinceEventId"],"additionalProperties":false,"properties":{"characterId":{"$ref":"#/$defs/charId"},"kind":{"enum":["knows","believes"]},"statement":{"$ref":"#/$defs/text"},"sinceEventId":{"$ref":"#/$defs/evId"},"isTrue":{"enum":["true","false","unknown"]}}},
+    "graph": {"type":"object","required":["edges"],"additionalProperties":false,"properties":{"edges":{"type":"array","items":{"type":"object","required":["from","to","rel","source","scope"],"additionalProperties":false,"properties":{"from":{"$ref":"#/$defs/anyId"},"to":{"$ref":"#/$defs/anyId"},"rel":{"enum":["causes","precedes","correlates","changes","limits","enables","knows","believes","holds","owes","promises","fulfills","contradicts","locatedIn","appearsIn","shownIn","dependsOn","foreshadows"]},"mechanism":{"$ref":"#/$defs/text"},"source":{"$ref":"#/$defs/source"},"scope":{"$ref":"#/$defs/text"}},"allOf":[{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"causes"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV|CHG)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(EV|CHG)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"precedes"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV|CHG)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(EV|CHG)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"changes"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV|CHG)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(CHAR|LOC|PROP|AST|PROM|FACT|LOCK|VM)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"limits"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV|CHG|FACT|LOC|PROP)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(CHAR|EV|SC|SH)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"enables"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV|CHG|FACT|LOC|PROP)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(CHAR|EV|SC|SH)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"knows"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(CHAR)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(EV|FACT)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"believes"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(CHAR)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(EV|FACT)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"holds"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(CHAR)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(PROP|AST)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"owes"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(CHAR)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(CHAR)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"promises"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV|SC|CHAR)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(PROM)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"fulfills"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(PROM)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"contradicts"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(FACT|EV|CHG)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(FACT|EV|CHG)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"locatedIn"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(CHAR|PROP|AST|SC|SH)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(LOC)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"appearsIn"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(CHAR|PROP|LOC|VM|AST)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(SC|SH|EP)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"shownIn"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(CHAR|PROP|LOC|EV|VM|AST)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(SH|MED)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"foreshadows"}}},"then":{"type":"object","properties":{"from":{"pattern":"^(EV|PROM|VM)-[A-Za-z0-9_-]+$","type":"string"},"to":{"pattern":"^(EV|PROM)-[A-Za-z0-9_-]+$","type":"string"}}}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"const":"causes"}}},"then":{"type":"object","required":["mechanism"]}},{"if":{"type":"object","required":["rel"],"properties":{"rel":{"enum":["precedes","correlates"]}}},"then":{"not":{"type":"object","required":["mechanism"]}}}]}}}},
+    "snapshot": {"type":"object","required":["id","episodeId","state","diff"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^SNAP-[A-Za-z0-9_-]+$"},"episodeId":{"$ref":"#/$defs/epId"},"previousId":{"type":"string","pattern":"^SNAP-[A-Za-z0-9_-]+$"},"state":{"type":"array","items":{"type":"object","required":["targetId","key","value"],"additionalProperties":false,"properties":{"targetId":{"$ref":"#/$defs/anyId"},"key":{"$ref":"#/$defs/text"},"value":{"$ref":"#/$defs/text"}}},"minItems":1},"diff":{"type":"object","required":["added","changed","removed"],"additionalProperties":false,"properties":{"added":{"type":"array","items":{"$ref":"#/$defs/diffAdded"}},"changed":{"type":"array","items":{"$ref":"#/$defs/diffChanged"}},"removed":{"type":"array","items":{"$ref":"#/$defs/diffRemoved"}}},"anyOf":[{"type":"object","required":["added"],"properties":{"added":{"minItems":1,"type":"array"}}},{"type":"object","required":["changed"],"properties":{"changed":{"minItems":1,"type":"array"}}},{"type":"object","required":["removed"],"properties":{"removed":{"minItems":1,"type":"array"}}}]}}},
+    "change": {"type":"object","required":["id","kind","targetId","before","after","triggerEventId","scope","affectedIds"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/chgId"},"kind":{"enum":["state","canon","retcon","visual","promise"]},"targetId":{"$ref":"#/$defs/anyId"},"before":{"$ref":"#/$defs/text"},"after":{"$ref":"#/$defs/text"},"triggerEventId":{"$ref":"#/$defs/evId"},"scope":{"$ref":"#/$defs/text"},"affectedIds":{"$ref":"#/$defs/idList"},"decisionId":{"type":"string","pattern":"^DEC-[A-Za-z0-9_-]+$"}},"if":{"type":"object","required":["kind"],"properties":{"kind":{"const":"retcon"}}},"then":{"type":"object","required":["decisionId"]}},
+    "promise": {"type":"object","required":["id","statement","state","history"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/promId"},"statement":{"$ref":"#/$defs/text"},"state":{"enum":["Seeded","Activated","Pressured","Narrowed","Redefined","Fulfilled","Abandoned"]},"history":{"type":"array","minItems":1,"contains":{"type":"object","required":["state"],"properties":{"state":{"const":"Seeded"}}},"minContains":1,"maxContains":1,"items":{"$ref":"#/$defs/promiseStep"}},"abandonedReason":{"$ref":"#/$defs/text"},"affectedPromiseIds":{"type":"array","items":{"$ref":"#/$defs/promId"}},"affectedNote":{"$ref":"#/$defs/text"}},"allOf":[{"if":{"type":"object","required":["state"],"properties":{"state":{"const":"Abandoned"}}},"then":{"type":"object","required":["abandonedReason","affectedPromiseIds","affectedNote"]}}]},
+    "fact": {"type":"object","required":["id","truth","statement","source","confidence"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^FACT-[A-Za-z0-9_-]+$"},"truth":{"enum":["CANON","STATE","HISTORY","INTENT","HYPOTHESIS"]},"statement":{"$ref":"#/$defs/text"},"source":{"$ref":"#/$defs/source"},"confidence":{"$ref":"#/$defs/confidence"},"promotedByDecisionId":{"type":"string","pattern":"^DEC-[A-Za-z0-9_-]+$"},"verifyAt":{"$ref":"#/$defs/text"},"expires":{"$ref":"#/$defs/text"}},"if":{"type":"object","required":["truth"],"properties":{"truth":{"const":"HYPOTHESIS"}}},"then":{"type":"object","required":["verifyAt"]}},
+    "decision": {"type":"object","required":["id","decision","basis","alternatives","consequence","futurePressure","verifyAt"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^DEC-[A-Za-z0-9_-]+$"},"decision":{"$ref":"#/$defs/text"},"basis":{"$ref":"#/$defs/text"},"alternatives":{"$ref":"#/$defs/textList"},"consequence":{"$ref":"#/$defs/text"},"futurePressure":{"$ref":"#/$defs/text"},"verifyAt":{"$ref":"#/$defs/text"}}},
+    "timeline": {"type":"object","required":["id","label","order"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^TL-[A-Za-z0-9_-]+$"},"label":{"$ref":"#/$defs/text"},"order":{"type":"integer","minimum":0},"anchor":{"$ref":"#/$defs/text"}}},
+    "holding": {"type":"object","required":["propId","holderId","sinceEventId"],"additionalProperties":false,"properties":{"propId":{"$ref":"#/$defs/propId"},"holderId":{"$ref":"#/$defs/charId"},"sinceEventId":{"$ref":"#/$defs/evId"},"untilEventId":{"$ref":"#/$defs/evId"}}},
+    "perspective": {"type":"object","required":["sceneId","narratorId","audienceKnows","reveal"],"additionalProperties":false,"properties":{"sceneId":{"$ref":"#/$defs/scId"},"narratorId":{"$ref":"#/$defs/charId"},"audienceKnows":{"$ref":"#/$defs/text"},"reveal":{"type":"object","required":["eventId","what"],"additionalProperties":false,"properties":{"eventId":{"$ref":"#/$defs/evId"},"what":{"$ref":"#/$defs/text"}}}}},
+    "resume": {"type":"object","required":["checkpointAt","lastCompletedStep","pendingTaskIds"],"additionalProperties":false,"properties":{"checkpointAt":{"type":"string","format":"date-time"},"lastCompletedStep":{"$ref":"#/$defs/text"},"pendingTaskIds":{"type":"array","items":{"$ref":"#/$defs/taskId"}}}},
+    "visualDirection": {"type":"object","required":["derivedFrom","concept","claim","rejected","grammar","lookdevMode","lookdev","motifs","checks"],"additionalProperties":false,"properties":{"derivedFrom":{"type":"object","required":["theme","world","emotionThesis"],"additionalProperties":false,"properties":{"theme":{"$ref":"#/$defs/text"},"world":{"$ref":"#/$defs/text"},"character":{"$ref":"#/$defs/text"},"emotionThesis":{"$ref":"#/$defs/text"}}},"concept":{"$ref":"#/$defs/text"},"claim":{"$ref":"#/$defs/text"},"rejected":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/text"}},"grammar":{"type":"object","required":["color","form","scale","material","light","space","composition","movement"],"additionalProperties":false,"properties":{"color":{"$ref":"#/$defs/text"},"form":{"$ref":"#/$defs/text"},"scale":{"$ref":"#/$defs/text"},"material":{"$ref":"#/$defs/text"},"light":{"$ref":"#/$defs/text"},"space":{"$ref":"#/$defs/text"},"composition":{"$ref":"#/$defs/text"},"movement":{"$ref":"#/$defs/text"}}},"lookdev":{"type":"array","minItems":1,"items":{"type":"object","required":["anchor","dimension","purpose","source","scope"],"additionalProperties":false,"properties":{"anchor":{"$ref":"#/$defs/text"},"purpose":{"$ref":"#/$defs/text"},"source":{"$ref":"#/$defs/source"},"scope":{"$ref":"#/$defs/text"},"dimension":{"enum":["grade","texture","lightLogic","composition","medium"]}}},"maxItems":6},"motifs":{"type":"array","items":{"type":"object","required":["id","meaning","dramaticFunction"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^VM-[A-Za-z0-9_-]+$"},"meaning":{"$ref":"#/$defs/text"},"dramaticFunction":{"$ref":"#/$defs/text"},"evolution":{"type":"array","items":{"type":"object","required":["eventId","change","keeps"],"additionalProperties":false,"properties":{"eventId":{"$ref":"#/$defs/evId"},"change":{"$ref":"#/$defs/text"},"keeps":{"$ref":"#/$defs/text"}}}}}}},"checks":{"type":"object","required":["design","media"],"additionalProperties":false,"properties":{"design":{"$ref":"#/$defs/checkState"},"media":{"$ref":"#/$defs/checkState"}}},"lookdevMode":{"enum":["full","lite"]},"liteBasis":{"type":"object","required":["reason","upgradeWhen"],"additionalProperties":false,"properties":{"reason":{"$ref":"#/$defs/text"},"upgradeWhen":{"$ref":"#/$defs/text"}}}},"allOf":[{"if":{"type":"object","required":["lookdevMode"],"properties":{"lookdevMode":{"const":"full"}}},"then":{"type":"object","properties":{"lookdev":{"minItems":3,"maxItems":6,"type":"array"}}}},{"if":{"type":"object","required":["lookdevMode"],"properties":{"lookdevMode":{"const":"lite"}}},"then":{"type":"object","required":["liteBasis"],"properties":{"lookdev":{"minItems":1,"maxItems":2,"type":"array"}}}}]},
+    "originality": {"type":"object","required":["engine","conventions","comparisonState","counterfactuals","claims"],"additionalProperties":false,"properties":{"engine":{"type":"object","required":["theme","conflict","premise","mechanism","thesis","derivations","mechanismEventIds"],"additionalProperties":false,"properties":{"theme":{"$ref":"#/$defs/text"},"conflict":{"$ref":"#/$defs/text"},"premise":{"$ref":"#/$defs/text"},"mechanism":{"$ref":"#/$defs/text"},"thesis":{"$ref":"#/$defs/text"},"derivations":{"type":"object","required":["themeToConflict","conflictToPremise","mechanismEffect","thesisByCost","endingEvent"],"additionalProperties":false,"properties":{"themeToConflict":{"$ref":"#/$defs/text"},"conflictToPremise":{"$ref":"#/$defs/text"},"mechanismEffect":{"$ref":"#/$defs/text"},"thesisByCost":{"$ref":"#/$defs/text"},"endingEvent":{"$ref":"#/$defs/text"}}},"mechanismEventIds":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/evId"}}}},"conventions":{"type":"array","items":{"type":"object","required":["kind","element","class","decision"],"additionalProperties":false,"properties":{"kind":{"enum":["genre","relationship","conflict","twist","reveal","visual"]},"element":{"$ref":"#/$defs/text"},"class":{"enum":["required","keep","cliche","reinterpret","break"]},"decision":{"$ref":"#/$defs/text"}}},"minItems":1},"comparisons":{"type":"array","items":{"type":"object","required":["workRef","level","dimensions","verdict","similarities","differences","addedCausality","dramaticImpact"],"additionalProperties":false,"properties":{"workRef":{"$ref":"#/$defs/text"},"dimensions":{"type":"object","required":["mechanism","relationship","conflictDynamics","infoAccess","revealPath","causality","emotion"],"additionalProperties":false,"properties":{"mechanism":{"$ref":"#/$defs/text"},"relationship":{"$ref":"#/$defs/text"},"conflictDynamics":{"$ref":"#/$defs/text"},"infoAccess":{"$ref":"#/$defs/text"},"revealPath":{"$ref":"#/$defs/text"},"causality":{"$ref":"#/$defs/text"},"emotion":{"$ref":"#/$defs/text"}}},"verdict":{"enum":["surface","genre","mechanismSimilar","isomorphic"]},"similarities":{"$ref":"#/$defs/text"},"differences":{"$ref":"#/$defs/text"},"addedCausality":{"$ref":"#/$defs/text"},"dramaticImpact":{"$ref":"#/$defs/text"},"level":{"enum":["verified","unverified"]},"evidence":{"$ref":"#/$defs/evidence"}},"allOf":[{"if":{"type":"object","required":["level"],"properties":{"level":{"const":"verified"}}},"then":{"type":"object","required":["evidence"]}},{"if":{"type":"object","required":["level"],"properties":{"level":{"const":"unverified"}}},"then":{"not":{"type":"object","required":["evidence"]}}}]},"minItems":1},"counterfactuals":{"type":"object","required":["removeMechanism","replaceProtagonist","changeWorldRule","removeKeyRelation","removeChoiceAndCost"],"additionalProperties":false,"$comment":"五项检验各占一个具名字段：不能以重复同一种检验凑数。","properties":{"removeMechanism":{"type":"object","required":["storyStillHolds","reasoning","exposedFlaw","eventIds"],"additionalProperties":false,"properties":{"storyStillHolds":{"type":"boolean","description":"true = 去除/替换/改变后故事仍成立，说明该要素并非必要，属于创意缺陷"},"reasoning":{"$ref":"#/$defs/text","description":"为什么成立或为什么不成立，指向具体因果"},"exposedFlaw":{"$ref":"#/$defs/text","description":"暴露的创意缺陷；确无缺陷须写明依据"},"eventIds":{"$ref":"#/$defs/evIdList","description":"检验落点：受影响的具体 EVENT"},"rebuild":{"type":"object","required":["missing","reconstruction"],"additionalProperties":false,"properties":{"missing":{"enum":["mechanism","character","relationship","causality"]},"reconstruction":{"$ref":"#/$defs/text"}}}},"if":{"type":"object","required":["storyStillHolds"],"properties":{"storyStillHolds":{"const":true}}},"then":{"type":"object","required":["rebuild"]}},"replaceProtagonist":{"type":"object","required":["storyStillHolds","reasoning","exposedFlaw","eventIds"],"additionalProperties":false,"properties":{"storyStillHolds":{"type":"boolean","description":"true = 去除/替换/改变后故事仍成立，说明该要素并非必要，属于创意缺陷"},"reasoning":{"$ref":"#/$defs/text","description":"为什么成立或为什么不成立，指向具体因果"},"exposedFlaw":{"$ref":"#/$defs/text","description":"暴露的创意缺陷；确无缺陷须写明依据"},"eventIds":{"$ref":"#/$defs/evIdList","description":"检验落点：受影响的具体 EVENT"},"rebuild":{"type":"object","required":["missing","reconstruction"],"additionalProperties":false,"properties":{"missing":{"enum":["mechanism","character","relationship","causality"]},"reconstruction":{"$ref":"#/$defs/text"}}}},"if":{"type":"object","required":["storyStillHolds"],"properties":{"storyStillHolds":{"const":true}}},"then":{"type":"object","required":["rebuild"]}},"changeWorldRule":{"type":"object","required":["storyStillHolds","reasoning","exposedFlaw","eventIds"],"additionalProperties":false,"properties":{"storyStillHolds":{"type":"boolean","description":"true = 去除/替换/改变后故事仍成立，说明该要素并非必要，属于创意缺陷"},"reasoning":{"$ref":"#/$defs/text","description":"为什么成立或为什么不成立，指向具体因果"},"exposedFlaw":{"$ref":"#/$defs/text","description":"暴露的创意缺陷；确无缺陷须写明依据"},"eventIds":{"$ref":"#/$defs/evIdList","description":"检验落点：受影响的具体 EVENT"},"rebuild":{"type":"object","required":["missing","reconstruction"],"additionalProperties":false,"properties":{"missing":{"enum":["mechanism","character","relationship","causality"]},"reconstruction":{"$ref":"#/$defs/text"}}}},"if":{"type":"object","required":["storyStillHolds"],"properties":{"storyStillHolds":{"const":true}}},"then":{"type":"object","required":["rebuild"]}},"removeKeyRelation":{"type":"object","required":["storyStillHolds","reasoning","exposedFlaw","eventIds"],"additionalProperties":false,"properties":{"storyStillHolds":{"type":"boolean","description":"true = 去除/替换/改变后故事仍成立，说明该要素并非必要，属于创意缺陷"},"reasoning":{"$ref":"#/$defs/text","description":"为什么成立或为什么不成立，指向具体因果"},"exposedFlaw":{"$ref":"#/$defs/text","description":"暴露的创意缺陷；确无缺陷须写明依据"},"eventIds":{"$ref":"#/$defs/evIdList","description":"检验落点：受影响的具体 EVENT"},"rebuild":{"type":"object","required":["missing","reconstruction"],"additionalProperties":false,"properties":{"missing":{"enum":["mechanism","character","relationship","causality"]},"reconstruction":{"$ref":"#/$defs/text"}}}},"if":{"type":"object","required":["storyStillHolds"],"properties":{"storyStillHolds":{"const":true}}},"then":{"type":"object","required":["rebuild"]}},"removeChoiceAndCost":{"type":"object","required":["storyStillHolds","reasoning","exposedFlaw","eventIds"],"additionalProperties":false,"properties":{"storyStillHolds":{"type":"boolean","description":"true = 去除/替换/改变后故事仍成立，说明该要素并非必要，属于创意缺陷"},"reasoning":{"$ref":"#/$defs/text","description":"为什么成立或为什么不成立，指向具体因果"},"exposedFlaw":{"$ref":"#/$defs/text","description":"暴露的创意缺陷；确无缺陷须写明依据"},"eventIds":{"$ref":"#/$defs/evIdList","description":"检验落点：受影响的具体 EVENT"},"rebuild":{"type":"object","required":["missing","reconstruction"],"additionalProperties":false,"properties":{"missing":{"enum":["mechanism","character","relationship","causality"]},"reconstruction":{"$ref":"#/$defs/text"}}}},"if":{"type":"object","required":["storyStillHolds"],"properties":{"storyStillHolds":{"const":true}}},"then":{"type":"object","required":["rebuild"]}}}},"options":{"type":"object","required":["A","B","realDifferences","premiseCheck"],"additionalProperties":false,"$comment":"仅在确需创意分叉时填写，普通任务不要求三套方案。","properties":{"A":{"type":"object","required":["summary","decisionBasis","mechanism","causality","infoGap","thesisExpression","audienceExperience"],"additionalProperties":false,"properties":{"summary":{"$ref":"#/$defs/text"},"decisionBasis":{"$ref":"#/$defs/text"},"mechanism":{"$ref":"#/$defs/text"},"causality":{"$ref":"#/$defs/text"},"infoGap":{"$ref":"#/$defs/text"},"thesisExpression":{"$ref":"#/$defs/text"},"audienceExperience":{"$ref":"#/$defs/text"}}},"B":{"type":"object","required":["summary","decisionBasis","mechanism","causality","infoGap","thesisExpression","audienceExperience"],"additionalProperties":false,"properties":{"summary":{"$ref":"#/$defs/text"},"decisionBasis":{"$ref":"#/$defs/text"},"mechanism":{"$ref":"#/$defs/text"},"causality":{"$ref":"#/$defs/text"},"infoGap":{"$ref":"#/$defs/text"},"thesisExpression":{"$ref":"#/$defs/text"},"audienceExperience":{"$ref":"#/$defs/text"}}},"realDifferences":{"type":"array","minItems":1,"uniqueItems":true,"items":{"enum":["decision","mechanism","causality","infoGap","thesisExpression","audienceExperience"]}},"differenceNote":{"$ref":"#/$defs/text"},"premiseCheck":{"type":"object","required":["shared"],"additionalProperties":false,"properties":{"shared":{"type":"boolean"},"sharedPremise":{"$ref":"#/$defs/text"},"whyLimits":{"$ref":"#/$defs/text"}},"if":{"type":"object","required":["shared"],"properties":{"shared":{"const":true}}},"then":{"type":"object","required":["sharedPremise","whyLimits"]}},"C":{"type":"object","required":["summary","decisionBasis","mechanism","causality","infoGap","thesisExpression","audienceExperience","breakthrough"],"additionalProperties":false,"properties":{"summary":{"$ref":"#/$defs/text"},"decisionBasis":{"$ref":"#/$defs/text"},"mechanism":{"$ref":"#/$defs/text"},"causality":{"$ref":"#/$defs/text"},"infoGap":{"$ref":"#/$defs/text"},"thesisExpression":{"$ref":"#/$defs/text"},"audienceExperience":{"$ref":"#/$defs/text"},"breakthrough":{"type":"object","required":["breaksPremise","growsFromEngine","complexityCheck"],"additionalProperties":false,"properties":{"breaksPremise":{"$ref":"#/$defs/text"},"growsFromEngine":{"$ref":"#/$defs/text"},"complexityCheck":{"$ref":"#/$defs/text"}}}}}},"allOf":[{"if":{"type":"object","required":["premiseCheck"],"properties":{"premiseCheck":{"type":"object","required":["shared"],"properties":{"shared":{"const":true}}}}},"then":{"type":"object","required":["C"]}}]},"claims":{"type":"array","items":{"type":"object","required":["statement","level"],"additionalProperties":false,"properties":{"statement":{"$ref":"#/$defs/text"},"level":{"enum":["verified","inferred","unverified"]},"basis":{"$ref":"#/$defs/text"},"evidence":{"$ref":"#/$defs/evidence"}},"allOf":[{"if":{"type":"object","required":["level"],"properties":{"level":{"const":"verified"}}},"then":{"type":"object","required":["evidence"]}},{"if":{"type":"object","required":["level"],"properties":{"level":{"const":"inferred"}}},"then":{"type":"object","required":["basis"]}},{"if":{"type":"object","required":["level"],"properties":{"level":{"const":"unverified"}}},"then":{"not":{"type":"object","required":["evidence"]}}}]}},"comparisonState":{"enum":["compared","noBaseline"]},"comparisonGap":{"$ref":"#/$defs/text"}},"allOf":[{"if":{"type":"object","required":["comparisonState"],"properties":{"comparisonState":{"const":"compared"}}},"then":{"type":"object","required":["comparisons"]}},{"if":{"type":"object","required":["comparisonState"],"properties":{"comparisonState":{"const":"noBaseline"}}},"then":{"type":"object","required":["comparisonGap"],"not":{"required":["comparisons"],"type":"object"}}}]},
+    "capability": {"type":"object","required":["id","modality","design","execute","verify","verifiedAt","source"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/capId"},"modality":{"$ref":"#/$defs/modality"},"design":{"enum":["available","unavailable","unverified"]},"execute":{"enum":["available","unavailable","unverified"]},"verify":{"enum":["available","unavailable","unverified"]},"connector":{"$ref":"#/$defs/text"},"verifiedAt":{"type":"string","format":"date"},"source":{"$ref":"#/$defs/text"},"limits":{"type":"object"}},"if":{"type":"object","required":["execute"],"properties":{"execute":{"const":"available"}}},"then":{"type":"object","required":["connector"]}},
+    "task": {"type":"object","required":["id","modality","status","spec","idempotencyKey"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/taskId"},"modality":{"$ref":"#/$defs/modality"},"capabilityId":{"$ref":"#/$defs/capId"},"status":{"enum":["draft","preflighted","previewed","authorized","submitted","collected","inspected","blocked","failed"]},"spec":{"type":"object"},"specHash":{"$ref":"#/$defs/text"},"idempotencyKey":{"$ref":"#/$defs/text"},"targetIds":{"$ref":"#/$defs/idList"},"acceptance":{"$ref":"#/$defs/textList"},"cost":{"type":"object","required":["known"],"additionalProperties":false,"properties":{"known":{"type":"boolean"},"estimate":{"type":"number","minimum":0},"currency":{"$ref":"#/$defs/text"}}},"authorization":{"type":"object","required":["by","costCap","specHash"],"additionalProperties":false,"properties":{"by":{"$ref":"#/$defs/text"},"costCap":{"type":"number","minimum":0},"acceptUnknownCost":{"type":"boolean"},"specHash":{"$ref":"#/$defs/text"}}},"externalTaskId":{"$ref":"#/$defs/text"},"reason":{"$ref":"#/$defs/text"},"handoffSpec":{"type":"object"}},"allOf":[{"if":{"type":"object","required":["status"],"properties":{"status":{"enum":["authorized","submitted","collected","inspected"]}}},"then":{"type":"object","required":["authorization","specHash"]}},{"if":{"type":"object","required":["status"],"properties":{"status":{"enum":["submitted","collected","inspected"]}}},"then":{"type":"object","required":["externalTaskId"]}},{"if":{"type":"object","required":["status"],"properties":{"status":{"enum":["blocked","failed"]}}},"then":{"type":"object","required":["reason"]}}]},
+    "media": {"type":"object","required":["id","kind","uri","origin"],"additionalProperties":false,"properties":{"id":{"$ref":"#/$defs/medId"},"taskId":{"$ref":"#/$defs/taskId"},"kind":{"enum":["image","video","audio","text"]},"uri":{"$ref":"#/$defs/text"},"origin":{"enum":["generated","captured","supplied"]},"targetIds":{"$ref":"#/$defs/idList"},"createdAt":{"type":"string","format":"date-time"}},"if":{"type":"object","required":["origin"],"properties":{"origin":{"const":"generated"}}},"then":{"type":"object","required":["taskId"]}},
+    "mediaQA": {"type":"object","required":["id","mediaId","result","method","inspector"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^QA-[A-Za-z0-9_-]+$"},"mediaId":{"$ref":"#/$defs/medId"},"result":{"$ref":"#/$defs/checkState"},"method":{"enum":["watched","listened","measured","designCheck","dryRun","none"]},"inspector":{"$ref":"#/$defs/text"},"evidence":{"$ref":"#/$defs/text"},"checks":{"$ref":"#/$defs/textList"}},"allOf":[{"if":{"type":"object","required":["result"],"properties":{"result":{"const":"PASS"}}},"then":{"type":"object","required":["evidence","checks"],"properties":{"method":{"enum":["watched","listened","measured"]}}}},{"if":{"type":"object","required":["method"],"properties":{"method":{"enum":["designCheck","dryRun","none"]}}},"then":{"type":"object","properties":{"result":{"const":"UNVERIFIED"}}}}]},
+    "review": {"type":"object","required":["id","gateId","method","author","reviewer","independence","result"],"additionalProperties":false,"properties":{"id":{"type":"string","pattern":"^REV-[A-Za-z0-9_-]+$"},"gateId":{"$ref":"#/$defs/gateId"},"author":{"$ref":"#/$defs/text"},"reviewer":{"$ref":"#/$defs/text"},"result":{"$ref":"#/$defs/checkState"},"evidence":{"$ref":"#/$defs/text"},"issues":{"type":"array","items":{"type":"object","required":["location","evidence","impact","minimalFix","layer"],"additionalProperties":false,"properties":{"location":{"$ref":"#/$defs/text"},"evidence":{"$ref":"#/$defs/text"},"impact":{"$ref":"#/$defs/text"},"minimalFix":{"$ref":"#/$defs/text"},"layer":{"$ref":"#/$defs/text"},"keep":{"$ref":"#/$defs/text"}}}},"method":{"enum":["schema","deterministic","semantic","media"]},"independence":{"enum":["independent","sameModelSelfCheck"]},"mediaQaIds":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/qaId"}}},"allOf":[{"if":{"type":"object","required":["result"],"properties":{"result":{"const":"PASS"}}},"then":{"type":"object","required":["evidence"],"properties":{"independence":{"const":"independent"}}}},{"if":{"type":"object","required":["result","method"],"properties":{"result":{"const":"PASS"},"method":{"const":"media"}}},"then":{"type":"object","required":["mediaQaIds"]}}]},
+    "qaId": {"type":"string","pattern":"^QA-[A-Za-z0-9_-]+$"},
+    "evidence": {"type":"object","required":["sourceUri","locator","retrievedAt","searchedScope","author","verifiedBy"],"additionalProperties":false,"$comment":"verified 证据的唯一形态。Schema 只验证字段与格式；来源是否真实、定位是否准确、verifiedBy 是否独立于 author，由确定性检查与独立审查负责。","properties":{"sourceUri":{"type":"string","format":"uri","pattern":"^https?://\\S+$"},"locator":{"$ref":"#/$defs/text"},"retrievedAt":{"type":"string","format":"date","pattern":"^\\d{4}-\\d{2}-\\d{2}$"},"searchedScope":{"$ref":"#/$defs/text"},"author":{"$ref":"#/$defs/text"},"verifiedBy":{"$ref":"#/$defs/text"}}},
+    "has_ensemble": {"type":"object","required":["project"],"properties":{"project":{"type":"object","required":["complexity"],"properties":{"complexity":{"type":"array","contains":{"const":"ensemble"}}}}}},
+    "ensemble": {"type":"object","required":["members"],"additionalProperties":false,"$comment":"群像只保存成员、独立目标与逐场议程。关系权威来源是 characters[].relationships（及 graph.edges[]），信息权限权威来源是 knowledge[]；此处只引用成员 ID，不得复制关系或知识。","properties":{"members":{"type":"array","minItems":3,"items":{"type":"object","required":["characterId","independentGoal","sceneAgendas"],"additionalProperties":false,"properties":{"characterId":{"$ref":"#/$defs/charId"},"independentGoal":{"$ref":"#/$defs/text","description":"该人物在群像冲突中的独立目标；不重复其 psychology.want"},"sceneAgendas":{"type":"array","minItems":1,"items":{"type":"object","required":["sceneId","agenda"],"additionalProperties":false,"properties":{"sceneId":{"$ref":"#/$defs/scId"},"agenda":{"$ref":"#/$defs/text"}}}}}}}}},
+    "promiseStep": {"type":"object","required":["state","eventId"],"additionalProperties":false,"properties":{"state":{"enum":["Seeded","Activated","Pressured","Narrowed","Redefined","Fulfilled","Abandoned"]},"eventId":{"$ref":"#/$defs/evId"},"intermediate":{"$ref":"#/$defs/text"}}},
+    "diffAdded": {"type":"object","required":["targetId","key","value","causeEventId"],"additionalProperties":false,"properties":{"targetId":{"$ref":"#/$defs/anyId"},"key":{"$ref":"#/$defs/text"},"value":{"$ref":"#/$defs/text"},"causeEventId":{"$ref":"#/$defs/evId"}}},
+    "diffRemoved": {"type":"object","required":["targetId","key","lastValue","causeEventId"],"additionalProperties":false,"properties":{"targetId":{"$ref":"#/$defs/anyId"},"key":{"$ref":"#/$defs/text"},"lastValue":{"$ref":"#/$defs/text"},"causeEventId":{"$ref":"#/$defs/evId"}}},
+    "diffChanged": {"type":"object","required":["targetId","key","from","to","causeEventId"],"additionalProperties":false,"properties":{"targetId":{"$ref":"#/$defs/anyId"},"key":{"$ref":"#/$defs/text"},"from":{"$ref":"#/$defs/text"},"to":{"$ref":"#/$defs/text"},"causeEventId":{"$ref":"#/$defs/evId"}}}
   }
 }

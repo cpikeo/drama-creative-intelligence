@@ -1,4 +1,4 @@
-# 记忆与连续性手册 · 9.2
+# 记忆与连续性手册 · 9.3
 
 记忆服务后续决策，不是存档。**只写增量，不重复记录已确认且未变化的信息。** 字段结构见 `schemas/dci.schema.json`，档位判据见 `schemas/tier-rule.json`。
 
@@ -23,7 +23,7 @@
 | 情况 | 补充 |
 |---|---|
 | 多时间线 | 时间线表，场景标注所属时间线 |
-| 群像 | 人物关系与信息权限矩阵，各自独立目标 |
+| 群像 | `ensemble`：成员、独立目标、逐场议程；关系复用 `characters[].relationships` 与 `graph.edges[]`，信息权限复用 `knowledge[]`，不另建矩阵 |
 | 多空间 | 空间拓扑与出入口、可见区域 |
 | 复杂道具持有链 | 持有链记录（谁在何时起持有） |
 | 非可靠视点 | 视点记录：谁叙述、观众知道什么、何时揭示 |
@@ -32,7 +32,7 @@
 | 多媒介交付 | 能力声明与分模态任务追踪 |
 | 跨会话恢复 | 恢复点：读任务追踪，不重投已提交任务 |
 
-一部复杂的 T0 单集可以只开"多时间线"一个模块；一个简单的 T2 漫剧不必开任何模块。
+模块与字段的映射以 `tier-rule.json` 的 `modules[].schemaFields` 为准，Schema 根级条件在模块触发后强制这些字段必填。一部复杂的 T0 单集可以只开"多时间线"一个模块；一个简单的 T2 漫剧不必开任何模块。
 
 ## 2｜六类真相
 
@@ -43,7 +43,7 @@
 | CANON | 已确认事实、规则、身份锚点 | 创作者确认或显式 retcon | 须有来源证据；由媒体导出的新事实须过媒体晋升门 |
 | STATE | 此刻有效、会被事件改变的事实 | 事件驱动 | 每次变化有触发事件、前后状态、生效范围 |
 | HISTORY | 已发生事件与后果 | 只追加 | 不得悄悄消失，只能 retcon |
-| PROMISE | 伏笔与承诺 | 只前进 | `Seeded → Activated → Pressured → Narrowed → Redefined → Fulfilled / Abandoned`；跨阶写 `中间：…`；Abandoned 须写理由与受影响的其他 PROMISE |
+| PROMISE | 伏笔与承诺 | 只前进；起点必为 Seeded，终态后不再变化 | `Seeded → Activated → Pressured → Narrowed → Redefined → Fulfilled / Abandoned`；跨阶写 `中间：…`；Abandoned 须写理由与受影响的其他 PROMISE |
 | INTENT | 观看承诺、情绪温度、信息权限、视听策略、禁区 | 导演可改 | 不得伪装成故事事实 |
 | HYPOTHESIS | 临时推断 | 任何人可提出 | 带依据、置信与验证点；未验证不进 CANON；过期不得被引用 |
 
@@ -54,7 +54,7 @@
 ## 3｜Snapshot 与 Diff
 
 - **Snapshot** 只记录对后续创作有影响的状态：位置、持物、知识、关系、光态、未兑现伏笔，不抄录全部设定。
-- **Diff** 只写**新增、变化、删除**三类；变化写前值、后值与触发事件。
+- **Diff** 只写**新增、变化、删除**三类；每一条（含新增与删除）都写触发事件 `causeEventId`，变化另写前值与后值。
 - 新集开始时继承上一 Snapshot，只读相关切片，不补造全局分析。
 
 ## 4｜世界、空间、知识与持有
@@ -75,7 +75,7 @@
 
 - **关系词汇**：`causes · precedes · correlates · changes · limits · enables · knows · believes · holds · owes · promises · fulfills · contradicts · locatedIn · appearsIn · shownIn · dependsOn · foreshadows`。端点类型须匹配关系（如 `knows` 起点为人物，`owes` 两端为人物，`holds` 终点为道具或资产）。
 - **可反查**：镜头→资产、任务→镜头、媒体→任务、QA→媒体均可由 ID 反查；ID 指同一实体，润色不换 ID，拆并时记录替代关系。
-- `causes` 必须写机制，且图中无环；`precedes` 与 `correlates` 不得被当作因果。
+- `causes` 必须写机制，原因不得晚于结果（按 `events[].order`），且图中无环；`precedes` 与 `correlates` 不得被当作因果。
 - 只记录对后续决策有用的边，不追求全连接。
 
 ## 6｜变化传播与 Retcon

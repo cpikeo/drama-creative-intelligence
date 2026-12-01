@@ -1,4 +1,4 @@
-# Drama Creative Intelligence · v9.2.0
+# Drama Creative Intelligence · v9.3.0
 
 导演级与作者级的影视创作智能 Skill：强化原创机制、戏剧因果、人物弧线、电影语言、视觉艺术指导、世界连续性与跨集记忆。
 
@@ -31,13 +31,15 @@ drama-creative-intelligence/
 
 ## 验证你的项目数据
 
-包内不含验证器。结构校验请使用任一支持 Draft 2020-12 的标准工具，例如：
+包内不含验证器。结构校验请使用任一支持 Draft 2020-12 的标准工具，**并启用 `format` 断言**，例如：
 
 ```
 npx ajv-cli validate --spec=draft2020 -c ajv-formats -s schemas/dci.schema.json -d project.json
 ```
 
-跨对象规则（ID 唯一、引用完整、状态转换、因果图、镜头接缝）由宿主验证器或独立开发侧验证器执行；语义质量须独立审查；媒体须真实观看、聆听或测量。**任何未实际执行的检查都应报告 UNVERIFIED，而不是 PASS。** 详见 `references/quality-gates.md`。
+Schema 的 `$id` 指向 Git tag `v9.3.0` 下的版本化路径；该 tag 发布前，请使用本地文件路径，不要依赖该地址可访问。Schema 只验证字段与格式，不证明来源真实、因果成立或原创性。
+
+跨对象规则（ID 唯一、引用完整、状态转换、因果图、镜头接缝、验证者独立）由宿主验证器或独立开发侧验证器执行；语义质量须独立审查；媒体须真实观看、聆听或测量。**任何未实际执行的检查都应报告 UNVERIFIED，而不是 PASS。** 详见 `references/quality-gates.md`。
 
 ## 生产能力
 
