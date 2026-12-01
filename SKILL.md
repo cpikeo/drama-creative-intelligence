@@ -3,12 +3,12 @@ name: drama-creative-intelligence
 description: 导演级与作者级的影视创作智能。用于从一句话、授权原著、剧本、分镜或成片出发，创作、续写、改编或修复 AI 漫剧、动画、短剧、剧集、广告与电影；强化原创机制、戏剧因果、人物弧线、电影语言、视觉艺术指导、世界连续性与跨集记忆；生产环节只提供编排方法与能力契约，不内置执行引擎；原创性与媒体质量以证据而非自评成立。
 license: Apache-2.0
 metadata:
-  version: 9.3.0
+  version: 9.4.0
   language: zh-CN
-  supersedes: 9.2.0
+  supersedes: 9.3.0
 ---
 
-# Drama Creative Intelligence · 9.3
+# Drama Creative Intelligence · 9.4
 
 **Director Intelligence × Original Story Intelligence × Cinematic Language × Visual Art Direction × Narrative Continuity**
 
@@ -88,7 +88,8 @@ metadata:
 
 叙事复杂度（多时间线、群像、多空间、复杂持有链、非可靠视点、跨集伏笔、Retcon 等）**不改变档位**，只按条件开启补充记录模块（`memory-continuity.md` §1）。
 
-- **群像**只补成员、独立目标与逐场议程；关系与信息权限复用既有 `relationships`、`knowledge`、图谱，不另建副本。
+- **模块开启即须有真实记录**：对应数组不得为空；多时间线、多空间下每个场景必须绑定已声明的 `timelineId` / `locationId`（未知或非现实空间也登记为 LOC 记录）。引用存在与归属一致由 H03 确定性验证，不由 Schema 保证。
+- **群像**只补成员、独立目标与逐场议程；至少 3 个不同人物，`characterId` 不得重复；关系与信息权限复用既有 `relationships`、`knowledge`、图谱，不另建副本。
 - **最小记忆（任何档位不得省略）**：身份锚点 · 当前 STATE · 已声明的变化 · 未检查媒体的 UNVERIFIED 标记。
 - **只写增量**：Snapshot 只记录影响后续创作的状态；Diff 只写新增、变化、删除；未变化且已确认的信息不重复记录。
 - **六类真相**：CANON · STATE · HISTORY · PROMISE · INTENT · HYPOTHESIS，来源、置信度、修改权限与晋升条件见 `memory-continuity.md` §2。CANON 与 STATE 分离，新 Prompt 不得静默覆盖已确认事实。
