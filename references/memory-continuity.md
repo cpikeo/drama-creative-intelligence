@@ -35,14 +35,14 @@ SKILL 定义六类真相、档位判据与 DEC 标准；本文件只写怎么存
 
 ## 3｜Snapshot 与 Snapshot Diff
 
-**T2** 每集开头读入上集 Snapshot，结尾写出下集的 Snapshot：`前因 · 状态 · 本集变化 · 后果 · 未决`，并附 **Snapshot Diff**（只列新增、改变、移除的节点、边与 PROMISE 状态）。**T1** 不维护 Snapshot 链，但下一集的“前因”必须逐条引用上一集出去压力的 ID（即 Snapshot 的前因一栏）。**T0** 用 `FS-nn` 当前事实清单代替。无论哪档，**前因逐条引用上集出去压力的 ID**，接不上即断集。
+**T2** 每集开头读入上集 Snapshot，结尾写出下集的 Snapshot：`前因 · 状态 · 本集变化 · 后果 · 未决`，并附 **Snapshot Diff**（schema `Snapshot.diff = {added, changed, removed}`，只列新增、改变、移除的节点、边与 PROMISE 状态）。**T1** 不维护 Snapshot 链，但下一集的“前因”必须逐条引用上一集出去压力的 ID（即 Snapshot 的前因一栏）。**T0** 用 `FS-nn` 当前事实清单代替。无论哪档，**前因逐条引用上集出去压力的 ID**，接不上即断集。
 
 状态表（每集一张，关键帧与视频规格的唯一光态源）：`SC/SH · 故事时间 · 距上场 · LOC · 光态 · 备注`。光态变化即 STATE 变化；规格按行引用，不另写自由文本光态。
 
 ## 4｜Continuity Graph（可追溯关系图）
 
 - **节点**：`CHAR · LOC · PROP · EVENT · REL · PROM · ASSET · SC · SH · MEDIA`；**操作 ID**：`LOCK · GEN · CUT · DEC · CHG · TASK · QA · EDGE · FS · DLG`（不入图谱节点）。ID 指同一实体，润色不换 ID；拆并时记录替代关系。
-- **边**：`causes · changes · limits · enables · knows · believes · holds · owes · promises · fulfills · contradicts`。每边带来源、前后状态、生效范围与观众是否已知：`EDGE-ID: 起点 — 动词 → 终点 | 来源 | 前后状态 | 生效范围 | 观众已知？`
+- **边**：`causes · changes · limits · enables · knows · believes · holds · owes · promises · fulfills · contradicts · precedes · correlates`。`causes` 必须写 `mechanism`；`precedes`（仅时间先后）与 `correlates`（仅相关）不得冒充因果。端点类型受约束（如 `knows` 起点必为 CHAR，`owes` 两端必为 CHAR，`holds` 终点为 PROP/ASSET），由 H17 检查；T2 中每个声明了前因的 EVENT 必须有对应 `causes` 边（H23）。每边带来源、前后状态、生效范围与观众是否已知：`EDGE-ID: 起点 — 动词 → 终点 | 来源 | 前后状态 | 生效范围 | 观众已知？`
 - **可追溯**：角色、场景、道具、资产、事件、镜头、媒体之间的关系必须可由 ID 反查（shot→asset、task→shot、media→task、QA→media）。
 - **剧本定稿同步写图谱增量；写场前反查**：① 角色 knows/believes；② holds/owes；③ 相关 PROMISE；④ LOC/PROP 当前状态。结论写入镜头卡“连续性依据”。镜头依据须覆盖该镜全部对白的依据。
 

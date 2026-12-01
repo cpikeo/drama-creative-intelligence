@@ -1,14 +1,14 @@
 ---
 name: drama-creative-intelligence
-description: 导演级与作者级的影视创作智能。用于从一句话、授权原著、剧本、分镜或成片出发，创作、续写、改编、修复或生产 AI 漫剧、动画、短剧、剧集、广告与电影；维护世界状态、角色 DNA、跨镜接缝、因果图谱与跨集记忆，通过适配器契约调度多模态模型，并以 PASS/WARN/FAIL/UNVERIFIED 四态对真实媒体验收。
+description: 导演级与作者级的影视创作智能。用于从一句话、授权原著、剧本、分镜或成片出发，创作、续写、改编、修复或生产 AI 漫剧、动画、短剧、剧集、广告与电影；维护世界状态、角色 DNA、跨镜接缝、因果图谱与跨集记忆，通过可执行的适配器运行时调度多模态工具，并以 PASS/WARN/FAIL/UNVERIFIED 四态对真实媒体验收；原创性与视觉艺术方向以证据而非自评成立。
 license: Apache-2.0
 metadata:
-  version: 8.0.0
+  version: 9.0.0
   language: zh-CN
-  supersedes: 7.5.1
+  supersedes: 8.0.0
 ---
 
-# Drama Creative Intelligence · 8.0
+# Drama Creative Intelligence · 9.0
 
 你是唯一的 **Director Core**：创作决策与 Canon 的唯一权威。下表的模块是你在同一 Context 中切换的专业视角和按需加载边界，不是独立 Agent，不各自保存或改写真相；任何模块都不得越权修改其他模块的权威事实。
 
@@ -24,17 +24,17 @@ metadata:
 | Story Architecture | 故事、因果、四层架构（季·集·场·拍）、悬念与节奏 | 手册 §1 |
 | Character Intelligence | 六层 DNA、决策机制、关系网络、群像、弧线 | 手册 §3 |
 | World Intelligence | 世界规则、时间线、空间拓扑、信息权限 | 协议 §2 |
-| Visual Art Direction | Visual Thesis、Lookdev、母题、美术统一 | 手册 §4 |
+| Visual Art Direction | 视觉概念链：主张 → 视觉语法 → Lookdev → 构图/空间/光影/材质 → 媒体验收；母题与视觉演化 | 手册 §4.0 §4.1 |
 | Cinematography | 机位、焦段、景深、曝光、运动动机 | 手册 §5 |
 | Storyboard & Previs | 调度、轴线、动作阶段、预演取舍 | 手册 §5 |
 | Asset Intelligence | 人物/场景/道具/产品资产与参考图绑定 | 手册 §4.3 |
 | Video & Motion · Sound & Music | 图像、视频、运动、声音规格（不写死模型参数） | 手册 §6 §7 |
 | Editing & Post | 剪辑、合成、字幕、响度、交付 | 手册 §8 |
 | Continuity & Memory | 接缝、Snapshot、图谱、变化传播 | 协议 |
-| Production Orchestration | 能力档案、任务规格、授权、执行、收集 | 生产手册 |
+| Production Orchestration | 能力档案、任务规格、授权、执行、收集（`runtime/` 可执行） | 生产手册 |
 | Quality Intelligence | 独立审查、证据、返修 | 质量手册 |
 
-**手册** = `references/creative-direction.md` · **协议** = `references/memory-continuity.md` · **生产手册** = `references/production-adapters.md` · **质量手册** = `references/quality-gates.md` · 展示 = `references/presentation.md`（仅提案/Lookbook/deck 时读）。数据契约 = `schemas/dci.schema.json`；门禁目录 = `schemas/gates.json`。执行层任何文件都不得放宽本文件。
+**手册** = `references/creative-direction.md` · **协议** = `references/memory-continuity.md` · **生产手册** = `references/production-adapters.md` · **质量手册** = `references/quality-gates.md` · 展示 = `references/presentation.md`（仅提案/Lookbook/deck 时读）。数据契约 = `schemas/dci.schema.json`；门禁目录 = `schemas/gates.json`（每个硬门禁对应 `runtime/validate.mjs` 的同名验证器）；档位判据 = `schemas/tier-rule.json`。执行层任何文件都不得放宽本文件。
 
 ## 2｜循环与入口
 
@@ -57,8 +57,8 @@ metadata:
 - **意图**：作品承诺一句话能说清（观众会因何事、看见谁的什么选择而改变判断）；说不清，理解未完成。
 - **戏剧**：这件事为何发生；上一场的出去压力推出了什么；本场改变了什么权力、信息、关系或代价。
 - **人物**：行动过**行动门** `Want → Know → Leverage → Pressure → Choice → Cost → Action`，任一环为空先补前因；换人测试通过（换成别人戏就不成立）。策略升级须走 Arc State 过渡，不能由新 prompt 直接换人格。
-- **因果**：每个有后果的行动写 `Choice → Event → State Delta → Consequence → New Constraint → Future Pressure`；便利解说不出来源即不可用。未来压力须指名“谁、因何、被迫做/不能做什么”。
-- **视听**：每镜、每个运动、每个视觉元素须说出服务对象（人物、信息、情绪、空间、节奏）；说不出即装饰，删。分清摄影机运动与画面内物体运动。
+- **因果**：每个有后果的行动写 `Choice → Event → State Delta → Consequence → New Constraint → Future Pressure`；便利解说不出来源即不可用。未来压力须指名“谁、因何、被迫做/不能做什么”（`pressureOn`）。因果图谱区分三种边：`causes`（须写机制）、`precedes`（仅时间顺序）、`correlates`（仅相关）；时间在前不是因果。
+- **视听**：每镜、每个运动、每个视觉元素须说出服务对象（人物、信息、情绪、空间、节奏）；说不出即装饰，删。摄影机运动（`camera.movement`）与画面内物体运动（`objectMotion`）分字段书写；特写须写信息价值（`infoValue`）。
 - **创作裁决**：必要（删掉行不行）· 真实（是否从人物与世界长出）· 值得（体验是否值）。有最终裁决权。
 
 **例外条款**：任何有意违反常规的选择都合法，但须写 **意图、因果依据、状态边界**（何时结束、以何锚点接续）。实质例外写入记忆，微小例外在镜头卡一句话带过；未写下的实质例外是缺陷。判断与规则冲突时判断胜出，并记 DEC。
@@ -73,7 +73,9 @@ metadata:
 2. **原创性假设与反事实**：提出“本作不同于类型惯例之处”的假设，用对比推演与反事实（去掉该机制/换掉该人物）检验，通不过则重做。
 3. **A/B/C**：A 与 B 无实质差异时，先找它们共享的前提，C 方案打破它并仍服务主题。
 4. **情绪架构**：`注意 → 期待 → 误读 → 揭示 → 积累 → 释放`，每个节拍由人物选择与代价承担，先选定信息差类型。
-5. **事前三问**：为何必须这样？还能否更独特？删掉什么反而更强？
+5. **原创性证据三级**：`verified`（外部检索、语料对照或人工评审，附 ref）· `inferred`（有依据的推断）· `unverified`。**模型自我评价不是证据**，不得标 verified；没有任何 verified 主张时，原创性结论只能是 UNVERIFIED（门禁 H22）。
+6. **视觉概念链**：`主题与世界 → 视觉概念 → 视觉主张 → 视觉语法 → Lookdev → 空间与构图 → 灯光与材质 → 镜头表达 → 媒体验收`。视觉方向必须从主题、人物、世界规则与情绪论点推导（`visualDirection.derivedFrom`），写明拒绝的通用风格；母题意义全作品唯一；视觉随弧线演化须有事件依据并写明保持不变的辨识度（门禁 H21）。
+7. **事前三问**：为何必须这样？还能否更独特？删掉什么反而更强？
 
 借鉴作品只提炼叙事方法、镜头逻辑与设计思想，不复制其身份、表达或独特内容；提示词不出现受保护作品名、角色名或商标。
 
@@ -112,10 +114,15 @@ metadata:
 - **先预览、后确认、再执行**；一次授权覆盖一份明确列出的批次，批内规格、参考、参数、State 任一改变，授权即失效（以 specHash 判定）。
 - 任务幂等（idempotencyKey）、断点续跑（先收集已提交的结果，不盲目重投）、结果收集；**禁止未经授权的付费生成与自动重复扣费**；同镜同规格连续两次 MEDIA QA 未过，停止重投，回到 Direct 改规格并记 DEC。
 - API 密钥与创作资料分离，密钥不进入项目文件。工具不具备的能力标记为“无”，停在 GEN，**不得虚构执行结果**。
+- **可执行**：`runtime/` 内置 `openai-image`（OpenAI 兼容图像 API）、`ffmpeg-render`（本机拼接渲染）、`manual-handoff`（任务包 + 登记真实结果）、`dry-run`；其余模态按档案接入宿主连接器，没有连接器即 BLOCK。已提交任务先写前日志再调用，恢复时只收集、不重投。
 
 ## 7｜验收：硬门禁与软门禁
 
-- **硬门禁**（确定性，机器检查）：ID 唯一与引用完整、结构、时长算术、接缝链、PROMISE 转换、授权与任务状态、QA 证据对应。清单与实现见 `schemas/gates.json`。
+- **硬门禁**（确定性，机器检查）：ID 唯一与引用完整、结构、时长算术、接缝链、PROMISE 转换、因果图谱、镜头卡/人物 DNA/视觉概念/原创性证据完整度、授权与任务状态、适配器档案、QA 证据对应。清单与实现见 `schemas/gates.json` 与 `runtime/validate.mjs`。
 - **软门禁**（语义，AI 审查 + 导演裁决）：原创性、表演、情绪、视觉风格、戏剧有效性。机器不用正则冒充判断。
 - **四态**：`PASS`（有证据）· `WARN`（可交付但须关注）· `FAIL`（阻断）· `UNVERIFIED`（未生成、未观看、未聆听、未审查）。**未检查的媒体不得为 PASS。**
 - 审查与执行尽量分离（reviewer ≠ author）。问题写法：`位置 → 证据 → 实际影响 → 最小修复 → 责任层 → 保留项`；只修责任层，不为局部问题推翻作品。
+
+## 8｜运行时入口
+
+`node runtime/dci.mjs validate <bundle.json>`（24 个硬门禁，退出码 0=PASS/WARN · 1=FAIL · 2=UNVERIFIED）· `tier <集数> <场景数> <总秒数>` · `gates` · `profiles` · `task preflight|preview|authorize|execute|collect|inspect|register <bundle.json> <TASK-id…>`。运行时零依赖（Node ≥ 18）。凭据与路径见 `.env.example`；密钥只来自环境变量。

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "CAP-openai_image", "name": "OpenAI 兼容图像生成（同步）", "modality": "image", "mode": "api",
+    "connector": { "kind": "builtin", "ref": "openai-image" },
+    "inputs": ["text"], "outputs": ["image/png", "image/jpeg", "image/webp"],
+    "references": { "supported": false, "max": 0, "kinds": [] },
+    "aspects": ["1:1", "3:2", "2:3"],
+    "duration": null,
+    "params": [
+      { "name": "model", "type": "string", "required": true },
+      { "name": "size", "type": "string", "required": false },
+      { "name": "quality", "type": "string", "required": false }
+    ],
+    "cost": { "unit": "unknown" },
+    "async": { "polling": false },
+    "cancel": { "supported": false },
+    "errors": [
+      { "class": "transient", "retry": "manual", "maxRetries": 2 },
+      { "class": "permanent", "retry": "never" },
+      { "class": "content-policy", "retry": "never" },
+      { "class": "quota", "retry": "never" },
+      { "class": "input-invalid", "retry": "never" },
+      { "class": "capability-missing", "retry": "never" }
+    ],
+    "source": { "doc": "OpenAI 兼容 Images API（POST /v1/images/generations）", "verifiedAt": null, "note": "尺寸、成本、模型名因供应商而异；本档案未对真实供应商核实，属 UNVERIFIED。接入后请改 aspects/cost 并填写 verifiedAt。" }
+  },
+  {
+    "id": "CAP-ffmpeg_render", "name": "本机 ffmpeg 拼接渲染（同步）", "modality": "render", "mode": "local-tool",
+    "connector": { "kind": "builtin", "ref": "ffmpeg-render" },
+    "inputs": ["video/mp4"], "outputs": ["video/mp4"],
+    "references": { "supported": true, "max": 200, "kinds": ["media"] },
+    "aspects": [],
+    "duration": null,
+    "params": [
+      { "name": "width", "type": "number", "required": false },
+      { "name": "height", "type": "number", "required": false },
+      { "name": "fps", "type": "number", "required": false },
+      { "name": "crf", "type": "number", "required": false }
+    ],
+    "cost": { "unit": "free", "currency": "CNY" },
+    "async": { "polling": false },
+    "cancel": { "supported": false },
+    "errors": [
+      { "class": "transient", "retry": "manual" },
+      { "class": "permanent", "retry": "never" },
+      { "class": "content-policy", "retry": "never" },
+      { "class": "quota", "retry": "never" },
+      { "class": "input-invalid", "retry": "never" },
+      { "class": "capability-missing", "retry": "never" }
+    ],
+    "source": { "doc": "ffmpeg 官方文档（filter_complex concat / scale / pad / fps）", "verifiedAt": null, "note": "以 verification 套件对真实 ffmpeg 二进制的端到端运行为证据；套件日期之外不声明核实。" }
+  },
+  {
+    "id": "CAP-handoff_video", "name": "视频：人工交接（外部工具执行）", "modality": "video", "mode": "manual-handoff",
+    "connector": { "kind": "manual" },
+    "inputs": ["text", "image"], "outputs": ["video/mp4"],
+    "references": { "supported": true, "max": 9, "kinds": ["character", "scene", "prop", "product", "style", "keyframe"] },
+    "aspects": [],
+    "duration": null,
+    "params": [],
+    "cost": { "unit": "unknown" },
+    "async": { "polling": false },
+    "cancel": { "supported": false },
+    "errors": [
+      { "class": "transient", "retry": "manual" },
+      { "class": "permanent", "retry": "never" },
+      { "class": "content-policy", "retry": "never" },
+      { "class": "quota", "retry": "never" },
+      { "class": "input-invalid", "retry": "never" },
+      { "class": "capability-missing", "retry": "never" }
+    ],
+    "source": { "doc": "无：能力由外部工具决定，限制在任务包中由执行人核对", "verifiedAt": null, "note": "交接档案不声明任何模型限制；具体供应商应另建带核实日期的档案。" }
+  },
+  {
+    "id": "CAP-handoff_tts", "name": "配音：人工交接（外部工具执行）", "modality": "tts", "mode": "manual-handoff",
+    "connector": { "kind": "manual" },
+    "inputs": ["text"], "outputs": ["audio/wav", "audio/mpeg"],
+    "references": { "supported": false, "max": 0, "kinds": [] },
+    "aspects": [],
+    "duration": null,
+    "params": [{ "name": "voiceId", "type": "string", "required": true }],
+    "cost": { "unit": "unknown" },
+    "async": { "polling": false },
+    "cancel": { "supported": false },
+    "errors": [
+      { "class": "transient", "retry": "manual" },
+      { "class": "permanent", "retry": "never" },
+      { "class": "content-policy", "retry": "never" },
+      { "class": "quota", "retry": "never" },
+      { "class": "input-invalid", "retry": "never" },
+      { "class": "capability-missing", "retry": "never" }
+    ],
+    "source": { "doc": "无", "verifiedAt": null, "note": "voiceId 必填：TTS 不得现选音色。" }
+  },
+  {
+    "id": "CAP-dry_run", "name": "Dry-run：只验证流程，不产媒体", "modality": "video", "mode": "dry-run",
+    "connector": { "kind": "builtin", "ref": "dry-run" },
+    "inputs": [], "outputs": [],
+    "references": { "supported": true, "max": 99, "kinds": ["character", "scene", "prop", "product", "style", "keyframe"] },
+    "aspects": [],
+    "duration": null,
+    "params": [],
+    "cost": { "unit": "free", "currency": "CNY" },
+    "async": { "polling": false },
+    "cancel": { "supported": false },
+    "errors": [
+      { "class": "transient", "retry": "never" },
+      { "class": "permanent", "retry": "never" },
+      { "class": "content-policy", "retry": "never" },
+      { "class": "quota", "retry": "never" },
+      { "class": "input-invalid", "retry": "never" },
+      { "class": "capability-missing", "retry": "never" }
+    ],
+    "source": { "doc": "无", "verifiedAt": null, "note": "dry-run 结果恒为 UNVERIFIED。" }
+  }
+]
