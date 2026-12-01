@@ -1,0 +1,14 @@
+{
+  "$comment": "档位判据的唯一数据源。SKILL.md §5、references/memory-continuity.md §1 与控制台 tier 解析器均引用本文件，不得在别处重述阈值。",
+  "version": "8.0.0",
+  "T0": { "episodes": 1, "scenes": 1, "maxSeconds": 60 },
+  "T1": { "maxEpisodes": 3 },
+  "T2": { "minEpisodes": 4 },
+  "order": ["T0", "T1", "T2"],
+  "addOns": [
+    { "id": "promiseLedger", "trigger": "任一跨集 PROMISE", "adds": "承诺账（仅 PROMISE 行，不建 Snapshot 链）" },
+    { "id": "retconLog", "trigger": "任一 retcon", "adds": "DEC + CHG，并标出受影响下游" },
+    { "id": "multiMedium", "trigger": "多媒介交付", "adds": "能力声明 + 分模态生产追踪" },
+    { "id": "resumeRecord", "trigger": "跨会话恢复", "adds": "恢复点（读追踪表，不重投已提交任务）" }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$comment": "门禁目录的唯一数据源。kind=hard 由控制台验证器机检；kind=soft 需要独立 AI 审查 + 导演裁决，机器只核对 reviews 记录。",
+  "version": "8.0.0",
+  "gates": [
+    { "id": "H01", "kind": "hard", "layer": "数据契约", "title": "结构符合 dci.schema.json" },
+    { "id": "H02", "kind": "hard", "layer": "数据契约", "title": "ID 唯一且前缀与集合一致" },
+    { "id": "H03", "kind": "hard", "layer": "数据契约", "title": "引用完整：无悬空 ID" },
+    { "id": "H04", "kind": "hard", "layer": "意图", "title": "声明档位等于由集数/场景数/总时长解析出的档位" },
+    { "id": "H05", "kind": "hard", "layer": "分镜", "title": "时长算术闭合：镜 → 场 → 集 → 契约" },
+    { "id": "H06", "kind": "hard", "layer": "分镜", "title": "接缝链：入点/出点互指，动作阶段承接，变化有来源" },
+    { "id": "H07", "kind": "hard", "layer": "记忆", "title": "PROMISE 状态转换合法（只前进、跨阶有中间、放弃有理由）" },
+    { "id": "H08", "kind": "hard", "layer": "记忆", "title": "变化与事实有来源（CHG 字段、CANON/STATE 来源、媒体晋升门）" },
+    { "id": "H09", "kind": "hard", "layer": "剧本", "title": "因果链六段与关键行动的行动门七环非空" },
+    { "id": "H10", "kind": "hard", "layer": "声音", "title": "每行对白有 voiceId，镜头依据覆盖对白依据" },
+    { "id": "H11", "kind": "hard", "layer": "资产", "title": "参考资产绑定：role 与资产类型相符、素材形态真实、空间不越界" },
+    { "id": "H12", "kind": "hard", "layer": "生产", "title": "任务授权：授权存在、specHash 一致、成本不超上限、幂等键唯一" },
+    { "id": "H13", "kind": "hard", "layer": "生产", "title": "任务预检：规格落在 Capability Profile 范围内，成本算术正确" },
+    { "id": "H14", "kind": "hard", "layer": "生产", "title": "重试：无未授权自动重投，连续两次 QA 失败后不再同规格重投" },
+    { "id": "H15", "kind": "hard", "layer": "验收", "title": "QA 证据：PASS 须有真实检查与证据，输出规格与契约一致，真实媒体均有 QA" },
+    { "id": "H16", "kind": "hard", "layer": "生产", "title": "能力声明：任务所用模态已声明可执行" },
+    { "id": "H17", "kind": "hard", "layer": "记忆", "title": "图谱完整：边的端点存在、动词合法、有来源与生效范围" },
+    { "id": "H18", "kind": "hard", "layer": "验收", "title": "软门禁评审记录独立（reviewer ≠ author）且附证据" },
+    { "id": "S01", "kind": "soft", "layer": "创意", "title": "原创性：发动机唯一性测试、反事实检验、重复创意识别" },
+    { "id": "S02", "kind": "soft", "layer": "故事", "title": "因果有效：选择真实、代价真实、压力指名" },
+    { "id": "S03", "kind": "soft", "layer": "人物", "title": "人物不可替代：换人测试、行动门质量、群像差异" },
+    { "id": "S04", "kind": "soft", "layer": "视觉", "title": "镜头职责与视觉主张：每镜有理由，运动有动机" },
+    { "id": "S05", "kind": "soft", "layer": "表演", "title": "表演与情绪：触发可指名，节拍由代价承担" },
+    { "id": "S06", "kind": "soft", "layer": "成片", "title": "成片体验：静音/闭眼/正常三遍观看" },
+    { "id": "S07", "kind": "soft", "layer": "创意", "title": "A/B 方案差异：必要时有打破共享前提的 C" },
+    { "id": "S08", "kind": "soft", "layer": "改编", "title": "改编边界：五类事实未越界，借鉴未复制" }
+  ]
+}
