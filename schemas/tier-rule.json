@@ -1,42 +1,20 @@
 {
-  "$comment": "档位判据的唯一数据源。SKILL.md §5、references/memory-continuity.md §1 与 runtime/validate.mjs 的档位解析器均引用本文件，不得在别处重述阈值。",
-  "version": "9.1.0",
-  "T0": {
-    "episodes": 1,
-    "scenes": 1,
-    "maxSeconds": 60
-  },
-  "T1": {
-    "maxEpisodes": 3
-  },
-  "T2": {
-    "minEpisodes": 4
-  },
-  "order": [
-    "T0",
-    "T1",
-    "T2"
-  ],
-  "addOns": [
-    {
-      "id": "promiseLedger",
-      "trigger": "任一跨集 PROMISE",
-      "adds": "承诺账（仅 PROMISE 行，不建 Snapshot 链）"
-    },
-    {
-      "id": "retconLog",
-      "trigger": "任一 retcon",
-      "adds": "DEC + CHG，并标出受影响下游"
-    },
-    {
-      "id": "multiMedium",
-      "trigger": "多媒介交付",
-      "adds": "能力声明 + 分模态生产追踪"
-    },
-    {
-      "id": "resumeRecord",
-      "trigger": "跨会话恢复",
-      "adds": "恢复点（读追踪表，不重投已提交任务）"
-    }
+  "$comment": "档位判据与复杂度触发模块的唯一事实来源。SKILL.md 与 references/memory-continuity.md 引用本文件，不得在别处重述阈值。档位只由规模决定；叙事复杂度不改变档位，只触发 modules 中的补充记录。",
+  "version": "9.2.0",
+  "order": ["T0", "T1", "T2"],
+  "T0": { "episodes": 1, "scenes": 1, "maxSeconds": 60 },
+  "T1": { "maxEpisodes": 3 },
+  "T2": { "minEpisodes": 4 },
+  "resolve": "T0：集数=1 且 场景数=1 且 总时长<=maxSeconds；T1：非 T0 且 集数<=maxEpisodes；T2：集数>=minEpisodes。升档只在越界时发生，只升不降。",
+  "modules": [
+    { "id": "multiTimeline", "trigger": "多条时间线或非线性时序", "adds": "时间线表；场景标注所属时间线", "schemaField": "timelines" },
+    { "id": "ensemble", "trigger": "群像：三个以上各有独立目标的主要人物", "adds": "人物关系与信息权限矩阵，各人独立目标", "schemaField": null },
+    { "id": "multiSpace", "trigger": "两个以上空间且空间关系影响情节", "adds": "空间拓扑、出入口与可见区域", "schemaField": "locations" },
+    { "id": "propChain", "trigger": "关键道具跨人物、跨场景转手", "adds": "持有链", "schemaField": "holdings" },
+    { "id": "unreliablePOV", "trigger": "非可靠视点或叙述者误导", "adds": "视点记录：谁叙述、观众知道什么、何时揭示", "schemaField": "perspectives" },
+    { "id": "crossEpisodePromise", "trigger": "任一跨集 PROMISE", "adds": "承诺账（仅 PROMISE 行，不建 Snapshot 链）", "schemaField": "promises" },
+    { "id": "retcon", "trigger": "任一 retcon", "adds": "DEC + CHG，并标出受影响下游", "schemaField": "changes" },
+    { "id": "multiMedium", "trigger": "多媒介交付", "adds": "能力声明与分模态任务追踪", "schemaField": "capabilities" },
+    { "id": "resumeRecord", "trigger": "跨会话恢复", "adds": "恢复点（读任务追踪，不重投已提交任务）", "schemaField": "resume" }
   ]
 }

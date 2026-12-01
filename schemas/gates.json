@@ -1,228 +1,141 @@
 {
-  "$comment": "门禁目录的唯一数据源（编号、类型、职责、适用条件）。kind=hard：validator 指向 runtime/validate.mjs 同名导出，目录与实现一一对应（由 skillpack-dev 一致性测试断言）；kind=soft：需要独立评审 + 导演裁决，机器只核对 reviews 记录（H18），不冒充语义判断。字段结构由 schemas/dci.schema.json 定义，手册不重复维护机器规则。",
-  "version": "9.1.0",
+  "$comment": "门禁目录的唯一定义。本文件只定义判据，不含可执行验证器。method：schema=标准 JSON Schema 2020-12 验证；deterministic=宿主或开发侧验证器；semantic=独立 AI/人工审查；media=真实观看、聆听、测量。未被真实执行的门禁一律报告 UNVERIFIED。hard 通过只证明记录形态与一致性，不证明作品成立，companion 指向承担语义判断的软门禁。",
+  "version": "9.2.0",
+  "capabilities": ["schema", "deterministic", "semantic", "media"],
+  "states": ["PASS", "WARN", "FAIL", "UNVERIFIED"],
   "gates": [
-    {
-      "id": "H01",
-      "kind": "hard",
-      "layer": "数据契约",
-      "title": "结构符合 dci.schema.json",
-      "validator": "H01"
-    },
-    {
-      "id": "H02",
-      "kind": "hard",
-      "layer": "数据契约",
-      "title": "ID 唯一且前缀与集合一致",
-      "validator": "H02"
-    },
-    {
-      "id": "H03",
-      "kind": "hard",
-      "layer": "数据契约",
-      "title": "引用完整：无悬空 ID",
-      "validator": "H03"
-    },
-    {
-      "id": "H04",
-      "kind": "hard",
-      "layer": "意图",
-      "title": "声明档位等于由集数/场景数/总时长解析出的档位",
-      "validator": "H04"
-    },
-    {
-      "id": "H05",
-      "kind": "hard",
-      "layer": "分镜",
-      "title": "时长算术闭合：镜 → 场 → 集 → 契约",
-      "validator": "H05"
-    },
-    {
-      "id": "H06",
-      "kind": "hard",
-      "layer": "分镜",
-      "title": "接缝链：入点/出点互指；十维逐维比较（缺失=UNVERIFIED）；差异须由 explains 指向且列入 changes 的 EVENT/CHG 解释",
-      "validator": "H06"
-    },
-    {
-      "id": "H07",
-      "kind": "hard",
-      "layer": "记忆",
-      "title": "PROMISE 状态转换合法（只前进、跨阶有中间、放弃有理由）",
-      "validator": "H07"
-    },
-    {
-      "id": "H08",
-      "kind": "hard",
-      "layer": "记忆",
-      "title": "变化与事实有来源（CHG 字段、CANON/STATE 来源、媒体晋升门）",
-      "validator": "H08"
-    },
-    {
-      "id": "H09",
-      "kind": "hard",
-      "layer": "剧本",
-      "title": "因果链六段非空；关键行动七环非空、指名压力对象、有前因；每场有真实变化",
-      "validator": "H09"
-    },
-    {
-      "id": "H10",
-      "kind": "hard",
-      "layer": "声音",
-      "title": "每行对白有 voiceId 且不与角色配音锁冲突，镜头依据覆盖对白依据",
-      "validator": "H10"
-    },
-    {
-      "id": "H11",
-      "kind": "hard",
-      "layer": "资产",
-      "title": "参考资产绑定：role 与资产类型相符、素材形态真实、空间不越界",
-      "validator": "H11"
-    },
-    {
-      "id": "H12",
-      "kind": "hard",
-      "layer": "生产",
-      "title": "任务授权：授权存在、specHash 一致、单任务/批次/授权上限独立成立（有限数）、未知成本与未核实档案须显式接受、幂等键唯一",
-      "validator": "H12"
-    },
-    {
-      "id": "H13",
-      "kind": "hard",
-      "layer": "生产",
-      "title": "任务预检：规格落在 Capability Profile 范围内，成本算术正确",
-      "validator": "H13"
-    },
-    {
-      "id": "H14",
-      "kind": "hard",
-      "layer": "生产",
-      "title": "重试：无未授权重投，错误类型决定重试，连续两次 QA 失败后不再同规格重投",
-      "validator": "H14"
-    },
-    {
-      "id": "H15",
-      "kind": "hard",
-      "layer": "验收",
-      "title": "QA 证据：PASS 须有真实检查与证据，输出规格与契约一致，真实媒体均有 QA",
-      "validator": "H15"
-    },
-    {
-      "id": "H16",
-      "kind": "hard",
-      "layer": "生产",
-      "title": "能力声明：任务所用模态已声明可执行，连接器存在",
-      "validator": "H16"
-    },
-    {
-      "id": "H17",
-      "kind": "hard",
-      "layer": "记忆",
-      "title": "图谱完整：边的端点存在、动词与端点类型合法、有来源与生效范围",
-      "validator": "H17"
-    },
-    {
-      "id": "H18",
-      "kind": "hard",
-      "layer": "验收",
-      "title": "软门禁评审记录独立（reviewer ≠ author）且附证据；必需评审缺失记 UNVERIFIED",
-      "validator": "H18"
-    },
-    {
-      "id": "H19",
-      "kind": "hard",
-      "layer": "分镜",
-      "title": "镜头卡完整度（按档位）：摄影、调度、动作过程、声音；摄影机运动与物体运动分离；特写有信息价值",
-      "validator": "H19"
-    },
-    {
-      "id": "H20",
-      "kind": "hard",
-      "layer": "人物",
-      "title": "人物分级契约：A 级六层 DNA+决策策略+弧线依据；B 级 identity/visual/voice 锚点+一句话 psychology；C 级免档案",
-      "validator": "H20"
-    },
-    {
-      "id": "H21",
-      "kind": "hard",
-      "layer": "视觉",
-      "title": "视觉概念体系：推导链、语法、Lookdev 锚点（结构由 schema）、母题唯一、演化、真实画面验收",
-      "validator": "H21"
-    },
-    {
-      "id": "H22",
-      "kind": "hard",
-      "layer": "创意",
-      "title": "原创性证据：逐维结构比较、反事实、机制落到事件；verified 须外部来源+定位+独立核验者",
-      "validator": "H22"
-    },
-    {
-      "id": "H23",
-      "kind": "hard",
-      "layer": "故事",
-      "title": "完整因果图：fromId/alsoFrom + causes 边的悬空/自环/倒置/声明不一致/环检测；Snapshot 跨集前因可追溯",
-      "validator": "H23"
-    },
-    {
-      "id": "H24",
-      "kind": "hard",
-      "layer": "生产",
-      "title": "适配器档案：连接器、成本、重试上限、核实日期与来源、requiredSpec 契约",
-      "validator": "H24"
-    },
-    {
-      "id": "S01",
-      "kind": "soft",
-      "layer": "创意",
-      "title": "原创性：发动机唯一性测试、反事实检验、重复创意识别"
-    },
-    {
-      "id": "S02",
-      "kind": "soft",
-      "layer": "故事",
-      "title": "因果有效：选择真实、代价真实、压力指名"
-    },
-    {
-      "id": "S03",
-      "kind": "soft",
-      "layer": "人物",
-      "title": "人物不可替代：换人测试、行动门质量、群像差异"
-    },
-    {
-      "id": "S04",
-      "kind": "soft",
-      "layer": "视觉",
-      "title": "镜头职责：每镜有理由，运动有动机"
-    },
-    {
-      "id": "S05",
-      "kind": "soft",
-      "layer": "表演",
-      "title": "表演与情绪：触发可指名，节拍由代价承担"
-    },
-    {
-      "id": "S06",
-      "kind": "soft",
-      "layer": "成片",
-      "title": "成片体验：静音/闭眼/正常三遍观看"
-    },
-    {
-      "id": "S07",
-      "kind": "soft",
-      "layer": "创意",
-      "title": "A/B 方案差异：必要时有打破共享前提的 C"
-    },
-    {
-      "id": "S08",
-      "kind": "soft",
-      "layer": "改编",
-      "title": "改编边界：五类事实未越界，借鉴未复制"
-    },
-    {
-      "id": "S09",
-      "kind": "soft",
-      "layer": "视觉",
-      "title": "视觉概念体系：色彩、构图、空间、材质、光影、运动共同表达主题，而非风格词拼贴"
-    }
+    { "id": "H01", "kind": "hard", "method": "schema", "layer": "数据契约", "title": "结构符合 dci.schema.json",
+      "object": "项目数据文件", "trigger": "交付任何结构化项目数据", "scope": "整个文件",
+      "pass": "通过 Draft 2020-12 验证，无错误", "fail": "存在结构、类型、枚举、必填或条件必填错误", "unverified": "未使用标准 Schema 验证工具实际验证",
+      "evidence": "验证工具名称、版本与输出", "fix": "按报错路径补字段或改类型，不放宽 Schema" },
+    { "id": "H02", "kind": "hard", "method": "deterministic", "layer": "数据契约", "title": "ID 全局唯一，前缀与集合一致",
+      "object": "所有带 id 的实体", "trigger": "数据文件含任何实体", "scope": "全部集合",
+      "pass": "无重复 ID，前缀与所在集合匹配", "fail": "出现重复 ID 或前缀错置", "unverified": "未执行跨集合唯一性检查",
+      "evidence": "验证器输出的 ID 总数与冲突列表", "fix": "重命名重复项并同步更新引用" },
+    { "id": "H03", "kind": "hard", "method": "deterministic", "layer": "数据契约", "title": "引用完整：无悬空 ID",
+      "object": "所有 *Id / *Ids 引用字段", "trigger": "数据文件含引用", "scope": "全部引用字段",
+      "pass": "每个引用都指向存在且类型正确的实体", "fail": "存在悬空引用或指向错误类型的引用", "unverified": "未执行引用解析",
+      "evidence": "引用解析结果与悬空列表", "fix": "补建被引用实体或改正引用，不删除引用掩盖问题" },
+    { "id": "H04", "kind": "hard", "method": "deterministic", "layer": "意图", "title": "声明档位等于由规模解析出的档位",
+      "object": "project.tier 与 project.tierBasis", "trigger": "创作契约建立或规模变化", "scope": "项目契约",
+      "pass": "按 tier-rule.json 解析的档位等于声明档位，且 tierBasis 与实际集数/场景数/总时长一致", "fail": "声明档位与解析结果不符，或 tierBasis 与实际数量不符", "unverified": "未读取 tier-rule.json 或未统计实际规模",
+      "evidence": "tierBasis 数值、实际统计与解析结果", "fix": "升档并补该档必存项，记 DEC；不降档" },
+    { "id": "H05", "kind": "hard", "method": "deterministic", "layer": "分镜", "title": "时长算术闭合：镜 → 场 → 集 → 契约",
+      "object": "各层 durationSeconds", "trigger": "存在镜头时长", "scope": "声明了时长的层级",
+      "pass": "镜头时长之和等于所属场，场之和等于集，集之和等于契约总时长（容差内）", "fail": "任一层级不闭合", "unverified": "缺少时长字段，无法计算",
+      "evidence": "各层求和结果", "fix": "调整最小责任层的时长并同步上层" },
+    { "id": "H06", "kind": "hard", "method": "deterministic", "layer": "分镜", "title": "接缝链：入点出点互指，十维逐维比较",
+      "object": "相邻镜头的 seamOut 与 seamIn", "trigger": "同场相邻镜头", "scope": "十维：身份、位置姿态、视线、方向速度、持物、动作阶段、空间遮挡、景别视高、光态色温、比例透视",
+      "pass": "每维相同，或差异由 explains 指向存在的 EVENT/CHG，或登记为有意断裂并写明意图与叙事功能", "fail": "存在无解释的差异", "unverified": "未声明的维度记 UNVERIFIED，不视为已验证",
+      "evidence": "逐维比较表", "fix": "补解释事件、改镜头状态，或明确声明有意断裂", "companion": "S04" },
+    { "id": "H07", "kind": "hard", "method": "deterministic", "layer": "记忆", "title": "PROMISE 状态转换合法",
+      "object": "promises[].history", "trigger": "存在 PROMISE", "scope": "全部承诺",
+      "pass": "状态只前进；跨阶写中间状态；Abandoned 有理由与受影响承诺", "fail": "回退、跨阶无说明或无理由放弃", "unverified": "未检查历史序列",
+      "evidence": "每个承诺的状态序列", "fix": "补中间状态或理由，不回退状态" },
+    { "id": "H08", "kind": "hard", "method": "deterministic", "layer": "记忆", "title": "变化与事实有来源",
+      "object": "changes[] 与 facts[]", "trigger": "存在变化或由媒体导出的事实", "scope": "全部 CHG 与 CANON/STATE 事实",
+      "pass": "每个 CHG 有触发事件、生效范围、前后状态、受影响对象；CANON/STATE 有来源；媒体导出的事实有 DEC 与 Media QA", "fail": "缺任一项，或触发事件不存在", "unverified": "未解析触发事件与来源",
+      "evidence": "CHG 与来源清单", "fix": "补来源与触发事件；无法补则降为 HYPOTHESIS" },
+    { "id": "H09", "kind": "hard", "method": "schema", "layer": "剧本", "title": "关键事件的六段因果链与七环行动门非空，压力指名",
+      "object": "importance=key 的 event", "trigger": "存在关键事件", "scope": "关键事件",
+      "pass": "chain 六段与 actionGate 七环均非空，futurePressure 五项齐备", "fail": "缺段、缺环或压力未指名", "unverified": "未做 Schema 验证",
+      "evidence": "Schema 验证输出", "fix": "补前因与代价；不凭空填充", "companion": "S02" },
+    { "id": "H10", "kind": "hard", "method": "deterministic", "layer": "声音", "title": "对白有 voiceId 且不与角色配音锁冲突",
+      "object": "dialogues[] 与 locks[kind=voice]", "trigger": "存在对白", "scope": "全部对白",
+      "pass": "每行对白有 voiceId，与说话人的配音锁一致，且有事件依据", "fail": "缺 voiceId、与锁冲突或无依据", "unverified": "未对照配音锁",
+      "evidence": "对白与锁对照表", "fix": "改 voiceId 或通过 CHG 变更配音锁" },
+    { "id": "H11", "kind": "hard", "method": "deterministic", "layer": "资产", "title": "参考资产绑定类型相符、形态真实、空间不越界",
+      "object": "assets[] 与其目标", "trigger": "使用参考资产", "scope": "全部资产绑定",
+      "pass": "资产类型与目标类型相符，文件形态真实存在，不跨越目标所在空间", "fail": "类型错配、文件不存在或空间越界", "unverified": "未核对文件与目标",
+      "evidence": "资产清单与核对结果", "fix": "改绑定目标或补充真实素材" },
+    { "id": "H12", "kind": "hard", "method": "deterministic", "layer": "生产", "title": "任务授权：授权存在、specHash 一致、成本上限成立",
+      "object": "tasks[].authorization", "trigger": "任务进入 authorized 及之后状态", "scope": "全部已授权任务",
+      "pass": "授权人与成本上限存在；specHash 与当前规格一致；单任务、批次、授权上限独立成立；未知成本已显式接受；幂等键唯一", "fail": "授权缺失或失效，或成本越界，或幂等键重复", "unverified": "未重新计算 specHash 与成本",
+      "evidence": "授权记录与 specHash 比对", "fix": "重新预览并授权" },
+    { "id": "H13", "kind": "hard", "method": "deterministic", "layer": "生产", "title": "任务预检：规格在 Capability Profile 范围内，成本算术正确",
+      "object": "tasks[] 与 capabilities[]", "trigger": "任务进入 preflighted", "scope": "全部任务",
+      "pass": "规格落在档案限制内，成本为各项之和", "fail": "规格越界或成本算术错误", "unverified": "档案无限制数据或未核实",
+      "evidence": "规格与档案对照", "fix": "改规格或更新经核实的档案" },
+    { "id": "H14", "kind": "hard", "method": "deterministic", "layer": "生产", "title": "重试：无未授权重投，连续两次 QA 失败后不再同规格重投",
+      "object": "任务历史与 mediaQA", "trigger": "同一目标出现多次任务", "scope": "同镜同规格的任务链",
+      "pass": "重投均有授权；错误类型允许重试；连续两次 QA 未通过后规格已变更并有 DEC", "fail": "未授权重投或同规格第三次重投", "unverified": "缺少任务历史",
+      "evidence": "任务链与 QA 记录", "fix": "停止重投，改规格并记 DEC" },
+    { "id": "H15", "kind": "hard", "method": "media", "layer": "验收", "title": "Media QA 的 PASS 须有真实检查与证据",
+      "object": "media[] 与 mediaQA[]", "trigger": "存在真实生成或采集的媒体", "scope": "全部真实媒体",
+      "pass": "每个真实媒体有 QA；PASS 的方法为 watched/listened/measured 且有证据；输出规格与契约一致", "fail": "PASS 缺证据或方法为 dry-run/设计检查；真实媒体无 QA", "unverified": "媒体未被真实观看、聆听或测量",
+      "evidence": "观看/聆听/测量记录、时间码、测量值", "fix": "补真实检查；不通过则回到规格层" },
+    { "id": "H16", "kind": "hard", "method": "schema", "layer": "生产", "title": "能力声明：执行可用须有连接器，任务所用模态已声明",
+      "object": "capabilities[] 与 tasks[]", "trigger": "存在能力档案或任务", "scope": "全部档案与任务",
+      "pass": "execute=available 时 connector 非空；任务模态在档案中有声明", "fail": "声明可执行但无连接器，或任务模态无声明", "unverified": "档案未核实，按 unavailable 处理",
+      "evidence": "档案与核实来源", "fix": "核实或改为 unavailable，并输出交接规格" },
+    { "id": "H17", "kind": "hard", "method": "deterministic", "layer": "记忆", "title": "图谱完整：端点存在、关系与端点类型合法、有来源与范围",
+      "object": "graph.edges[]", "trigger": "存在图谱", "scope": "全部边",
+      "pass": "端点均存在；关系在允许集合内且端点类型匹配；causes 有机制；有来源与生效范围", "fail": "端点缺失、关系非法或缺机制", "unverified": "未解析端点类型",
+      "evidence": "边清单与校验结果", "fix": "改关系类型或补机制，不删边掩盖" },
+    { "id": "H18", "kind": "hard", "method": "deterministic", "layer": "验收", "title": "评审记录独立（reviewer ≠ author）且附证据",
+      "object": "reviews[]", "trigger": "存在软门禁评审", "scope": "全部评审记录",
+      "pass": "reviewer 不等于 author，有证据；必需评审存在", "fail": "自评冒充评审或无证据", "unverified": "必需评审缺失",
+      "evidence": "评审记录", "fix": "安排独立审查者" },
+    { "id": "H19", "kind": "hard", "method": "deterministic", "layer": "分镜", "title": "镜头卡完整度（按档位）",
+      "object": "shots[]", "trigger": "T1/T2 或需要生产交接的镜头", "scope": "全部镜头",
+      "pass": "含职责、摄影、调度、动作过程；摄影机运动与物体运动分字段；特写有 infoValue", "fail": "缺项、运动混写或特写无信息价值", "unverified": "T0 的最小镜头卡不要求全部字段，其余缺字段记 UNVERIFIED",
+      "evidence": "镜头卡字段清单", "fix": "补写缺项；说不出价值的镜头删除", "companion": "S04" },
+    { "id": "H20", "kind": "hard", "method": "schema", "layer": "人物", "title": "人物分级契约",
+      "object": "characters[]", "trigger": "存在人物", "scope": "按 rank 分级",
+      "pass": "A 级六层 DNA、行动策略与弧线依据齐备；B 级有 identity/visual/voice 与一句话心理；C 级免档案", "fail": "按 rank 缺必需层", "unverified": "未做 Schema 验证",
+      "evidence": "Schema 验证输出", "fix": "补缺层或调整 rank", "companion": "S03" },
+    { "id": "H21", "kind": "hard", "method": "deterministic", "layer": "视觉", "title": "视觉概念体系：推导链、母题唯一、演化有事件依据",
+      "object": "visualDirection", "trigger": "T1/T2 或有视觉交付", "scope": "视觉方向整体",
+      "pass": "有推导依据与拒绝的通用风格；母题意义唯一；演化引用存在的事件并写保持不变的辨识度；设计检查与媒体检查分列", "fail": "缺推导、母题意义重复或演化无事件依据", "unverified": "媒体检查未执行",
+      "evidence": "视觉方向记录与事件引用", "fix": "补推导依据或合并重复母题", "companion": "S09" },
+    { "id": "H22", "kind": "hard", "method": "schema", "layer": "创意", "title": "原创性证据：逐维比较、反事实、机制落到事件；verified 须外部来源+定位+核验者",
+      "object": "originality", "trigger": "T1/T2 或声称原创", "scope": "原创性档案",
+      "pass": "含发动机推导链与机制事件、五项反事实、逐维比较；verified 主张含外部来源、定位与独立核验者", "fail": "缺项，或 verified 缺证据", "unverified": "无任何 verified 主张时，原创性结论只能是 UNVERIFIED",
+      "evidence": "来源 URI、定位、核验者", "fix": "降级为 inferred/unverified，或补外部核验", "companion": "S01" },
+    { "id": "H23", "kind": "hard", "method": "deterministic", "layer": "故事", "title": "因果图：causes 边无悬空、自环、倒置、环",
+      "object": "graph.edges[rel=causes] 与 snapshots 前因", "trigger": "存在 causes 边", "scope": "全部因果边",
+      "pass": "无悬空、自环、时间倒置与环；Snapshot 的跨集前因可追溯", "fail": "出现上述任一问题，或把 precedes/correlates 当 causes", "unverified": "缺少事件时间顺序",
+      "evidence": "拓扑检查结果", "fix": "改关系类型、补中间事件或删除伪因果", "companion": "S02" },
+    { "id": "H24", "kind": "hard", "method": "schema", "layer": "生产", "title": "Capability Profile 声明完整",
+      "object": "capabilities[]", "trigger": "存在能力档案", "scope": "全部档案",
+      "pass": "设计/执行/验证三态、核实日期与来源齐备；限制参数标注核实状态", "fail": "缺三态或无核实来源却标 available", "unverified": "档案未核实",
+      "evidence": "档案与来源", "fix": "核实后更新，或标 unverified" },
+
+    { "id": "S01", "kind": "soft", "method": "semantic", "layer": "创意", "title": "原创性：发动机唯一性、反事实、重复创意识别",
+      "object": "创意发动机与原创性档案", "trigger": "新项目或创意变更", "scope": "发动机五要素与机制事件",
+      "pass": "五要素可互推；机制改变具体事件；反事实检验成立；与同类作品有实质结构差异", "fail": "机制可替换、伪原创，或与已知作品同构", "unverified": "无独立审查或无外部比较资料",
+      "evidence": "推导链、对比与反事实记录", "fix": "重做机制或打破共享前提（C 方案）" },
+    { "id": "S02", "kind": "soft", "method": "semantic", "layer": "故事", "title": "因果有效：选择真实、代价真实、压力指名",
+      "object": "事件链与场", "trigger": "剧本或分镜交付", "scope": "关键事件与相邻场",
+      "pass": "选择来自人物动机；代价改变后续选项；未来压力推动下一场", "fail": "便利事件、无代价选择或压力空泛", "unverified": "无独立审查",
+      "evidence": "事件链与审查记录", "fix": "补前因或改动机，只改责任层" },
+    { "id": "S03", "kind": "soft", "method": "semantic", "layer": "人物", "title": "人物不可替代：换人测试、行动门质量、群像差异",
+      "object": "人物与弧线", "trigger": "新人物或弧线变化", "scope": "主要人物",
+      "pass": "换人则戏不成立；弧线变化有触发与代价；群像各有独立决策逻辑", "fail": "人物可互换，或人格因剧情突变", "unverified": "无独立审查",
+      "evidence": "换人测试记录", "fix": "强化独有欲望、策略与代价" },
+    { "id": "S04", "kind": "soft", "method": "semantic", "layer": "视觉", "title": "镜头职责：每镜有理由，运动有动机",
+      "object": "分镜", "trigger": "分镜交付", "scope": "镜头序列",
+      "pass": "每镜有主要功能与服务对象；运动有对象与动机；有意断裂写明意图", "fail": "重复镜头、无动机运镜或装饰", "unverified": "无独立审查",
+      "evidence": "镜头职责表", "fix": "删除或合并无价值镜头" },
+    { "id": "S05", "kind": "soft", "method": "semantic", "layer": "表演", "title": "表演与情绪：触发可指名，节拍由代价承担",
+      "object": "节拍与表演设计", "trigger": "对白与表演设计交付", "scope": "关键节拍",
+      "pass": "情绪触发可指名；节拍由选择与代价承担", "fail": "情绪无触发或靠旁白说明", "unverified": "无独立审查",
+      "evidence": "节拍表", "fix": "把情绪落到行动与代价" },
+    { "id": "S06", "kind": "soft", "method": "media", "layer": "成片", "title": "成片体验：静音、闭眼、正常三遍观看",
+      "object": "成片", "trigger": "存在真实成片", "scope": "全片",
+      "pass": "静音能看懂叙事，闭眼能听懂信息与情绪，正常观看体验成立，均有记录", "fail": "任一遍无法成立", "unverified": "无成片或未真实观看",
+      "evidence": "三遍观看记录", "fix": "回到剪辑、声音或镜头层修复" },
+    { "id": "S07", "kind": "soft", "method": "semantic", "layer": "创意", "title": "A/B 方案差异：必要时有打破共享前提的 C",
+      "object": "A/B/C 方案", "trigger": "方案比较", "scope": "方案集",
+      "pass": "A/B 在决策、机制、因果、信息差、主题、体验上有实质区别；同前提时有 C 且更贴合主题", "fail": "仅措辞不同，或 C 只增加复杂度", "unverified": "无独立审查",
+      "evidence": "方案对比表", "fix": "写出共同前提并重构 C" },
+    { "id": "S08", "kind": "soft", "method": "semantic", "layer": "改编", "title": "改编边界：五类事实未越界，借鉴未复制",
+      "object": "改编与借鉴", "trigger": "改编或参考作品", "scope": "改编内容与提示词",
+      "pass": "原文事实、改编决定、推断、缺口、禁区分清；未复制受保护作品的身份与独特表达", "fail": "越界或复制", "unverified": "无原文对照",
+      "evidence": "五类事实标注", "fix": "回到方法层重写" },
+    { "id": "S09", "kind": "soft", "method": "semantic", "layer": "视觉", "title": "视觉概念体系：共同表达主题，而非风格词拼贴",
+      "object": "视觉方向与 Lookdev", "trigger": "视觉定调", "scope": "视觉语法各维度",
+      "pass": "色彩、构图、空间、材质、光、运动共同服务视觉主张；锚点有用途与来源", "fail": "风格词拼贴或符号堆叠", "unverified": "无独立审查；真实画面未检查",
+      "evidence": "视觉主张与锚点记录", "fix": "收敛到一个视觉概念，删除无用途的锚点" }
   ]
 }

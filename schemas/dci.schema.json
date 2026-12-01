@@ -1,2123 +1,986 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/dci/9.1/dci.schema.json",
-  "title": "Drama Creative Intelligence Project Bundle 9.0",
-  "$comment": "数据契约的唯一结构源。方言：dci-schema-subset——仅支持 $ref(#/$defs/*)、type、enum、const、properties、required、items、additionalProperties、propertyNames、minLength、maxLength、pattern、minimum、maximum、exclusiveMinimum、exclusiveMaximum、minItems、maxItems、uniqueItems；出现其他关键字时验证器在加载阶段报错，不会静默忽略。不声明、也不实现完整 JSON Schema。跨对象业务规则（引用、算术、状态转换、分档完整度）由 runtime/validate.mjs 中与 gates.json 一一对应的硬门禁实现。",
+  "$id": "https://raw.githubusercontent.com/cpikeo/drama-creative-intelligence/main/schemas/dci.schema.json",
+  "title": "DCI Project Data Model v9.2.0",
+  "$comment": "项目数据模型的唯一事实来源，标准 JSON Schema Draft 2020-12。本 Schema 只表达结构约束与条件必填。跨对象规则（ID 唯一、引用存在、状态转换、因果图无环、时长算术、镜头接缝）由宿主或开发侧验证器执行，见 gates.json；语义质量由独立审查，媒体质量由真实媒体检查。",
   "type": "object",
-  "required": [
-    "schemaVersion",
-    "contract"
-  ],
+  "required": ["dci", "project"],
+  "additionalProperties": false,
   "properties": {
-    "schemaVersion": {
-      "const": "dci/9.1"
-    },
-    "contract": {
-      "$ref": "#/$defs/ProjectContract"
-    },
-    "episodes": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Episode"
-      }
-    },
-    "characters": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/CharacterDNA"
-      }
-    },
-    "locations": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Location"
-      }
-    },
-    "props": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Prop"
-      }
-    },
-    "assets": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Asset"
-      }
-    },
-    "locks": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Lock"
-      }
-    },
-    "facts": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Fact"
-      }
-    },
-    "events": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Event"
-      }
-    },
-    "promises": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Promise"
-      }
-    },
-    "changes": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Change"
-      }
-    },
-    "decisions": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Decision"
-      }
-    },
-    "scenes": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Scene"
-      }
-    },
-    "shots": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Shot"
-      }
-    },
-    "dialogue": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Dialogue"
-      }
-    },
-    "graph": {
-      "$ref": "#/$defs/ContinuityGraph"
-    },
-    "snapshots": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Snapshot"
-      }
-    },
-    "visualDirection": {
-      "$ref": "#/$defs/VisualDirection"
-    },
-    "originality": {
-      "$ref": "#/$defs/OriginalityDossier"
-    },
-    "capabilityProfiles": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/CapabilityProfile"
-      }
-    },
-    "tasks": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/ProductionTask"
-      }
-    },
-    "media": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Media"
-      }
-    },
-    "mediaQA": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/MediaQA"
-      }
-    },
-    "reviews": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Review"
-      }
-    }
+    "dci": { "const": "dci/9.2" },
+    "project": { "$ref": "#/$defs/project" },
+    "characters": { "type": "array", "items": { "$ref": "#/$defs/character" } },
+    "locations": { "type": "array", "items": { "$ref": "#/$defs/location" } },
+    "props": { "type": "array", "items": { "$ref": "#/$defs/prop" } },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" } },
+    "locks": { "type": "array", "items": { "$ref": "#/$defs/lock" } },
+    "episodes": { "type": "array", "items": { "$ref": "#/$defs/episode" } },
+    "scenes": { "type": "array", "items": { "$ref": "#/$defs/scene" } },
+    "beats": { "type": "array", "items": { "$ref": "#/$defs/beat" } },
+    "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+    "shots": { "type": "array", "items": { "$ref": "#/$defs/shot" } },
+    "dialogues": { "type": "array", "items": { "$ref": "#/$defs/dialogue" } },
+    "knowledge": { "type": "array", "items": { "$ref": "#/$defs/knowledgeItem" } },
+    "graph": { "$ref": "#/$defs/graph" },
+    "snapshots": { "type": "array", "items": { "$ref": "#/$defs/snapshot" } },
+    "changes": { "type": "array", "items": { "$ref": "#/$defs/change" } },
+    "promises": { "type": "array", "items": { "$ref": "#/$defs/promise" } },
+    "facts": { "type": "array", "items": { "$ref": "#/$defs/fact" } },
+    "decisions": { "type": "array", "items": { "$ref": "#/$defs/decision" } },
+    "visualDirection": { "$ref": "#/$defs/visualDirection" },
+    "originality": { "$ref": "#/$defs/originality" },
+    "capabilities": { "type": "array", "items": { "$ref": "#/$defs/capability" } },
+    "tasks": { "type": "array", "items": { "$ref": "#/$defs/task" } },
+    "media": { "type": "array", "items": { "$ref": "#/$defs/media" } },
+    "mediaQA": { "type": "array", "items": { "$ref": "#/$defs/mediaQA" } },
+    "reviews": { "type": "array", "items": { "$ref": "#/$defs/review" } },
+    "timelines": { "type": "array", "items": { "$ref": "#/$defs/timeline" } },
+    "holdings": { "type": "array", "items": { "$ref": "#/$defs/holding" } },
+    "perspectives": { "type": "array", "items": { "$ref": "#/$defs/perspective" } },
+    "resume": { "$ref": "#/$defs/resume" }
   },
-  "$defs": {
-    "Id": {
-      "type": "string",
-      "pattern": "^[A-Z]+-[A-Za-z0-9_]+$"
+  "allOf": [
+    {
+      "if": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["tier"], "properties": { "tier": { "enum": ["T1", "T2"] } } } } },
+      "then": { "type": "object", "required": ["episodes", "events", "visualDirection", "originality"] }
     },
-    "IdList": {
-      "type": "array",
-      "items": {
-        "$ref": "#/$defs/Id"
+    {
+      "if": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["tier"], "properties": { "tier": { "const": "T2" } } } } },
+      "then": { "type": "object", "required": ["snapshots", "graph", "facts"] }
+    },
+    { "if": { "$ref": "#/$defs/has_multiTimeline" }, "then": { "type": "object", "required": ["timelines"] } },
+    { "if": { "$ref": "#/$defs/has_multiSpace" }, "then": { "type": "object", "required": ["locations"], "properties": { "locations": { "type": "array", "minItems": 2 } } } },
+    { "if": { "$ref": "#/$defs/has_propChain" }, "then": { "type": "object", "required": ["holdings"] } },
+    { "if": { "$ref": "#/$defs/has_unreliablePOV" }, "then": { "type": "object", "required": ["perspectives"] } },
+    { "if": { "$ref": "#/$defs/has_crossEpisodePromise" }, "then": { "type": "object", "required": ["promises"] } },
+    { "if": { "$ref": "#/$defs/has_retcon" }, "then": { "type": "object", "required": ["changes", "decisions"] } },
+    { "if": { "$ref": "#/$defs/has_multiMedium" }, "then": { "type": "object", "required": ["capabilities"] } },
+    { "if": { "$ref": "#/$defs/has_resumeRecord" }, "then": { "type": "object", "required": ["resume"] } }
+  ],
+  "$defs": {
+    "has_multiTimeline": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "multiTimeline" } } } } } },
+    "has_multiSpace": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "multiSpace" } } } } } },
+    "has_propChain": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "propChain" } } } } } },
+    "has_unreliablePOV": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "unreliablePOV" } } } } } },
+    "has_crossEpisodePromise": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "crossEpisodePromise" } } } } } },
+    "has_retcon": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "retcon" } } } } } },
+    "has_multiMedium": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "multiMedium" } } } } } },
+    "has_resumeRecord": { "type": "object", "required": ["project"], "properties": { "project": { "type": "object", "required": ["complexity"], "properties": { "complexity": { "type": "array", "contains": { "const": "resumeRecord" } } } } } },
+
+    "text": { "type": "string", "minLength": 1 },
+    "textList": { "type": "array", "items": { "$ref": "#/$defs/text" } },
+    "anyId": { "type": "string", "pattern": "^(PRJ|CHAR|LOC|PROP|AST|LOCK|EP|SC|BT|EV|SH|DLG|SNAP|CHG|PROM|FACT|DEC|CAP|TASK|MED|QA|REV|VM|TL)-[A-Za-z0-9_-]+$" },
+    "idList": { "type": "array", "items": { "$ref": "#/$defs/anyId" } },
+    "charId": { "type": "string", "pattern": "^CHAR-[A-Za-z0-9_-]+$" },
+    "locId": { "type": "string", "pattern": "^LOC-[A-Za-z0-9_-]+$" },
+    "propId": { "type": "string", "pattern": "^PROP-[A-Za-z0-9_-]+$" },
+    "epId": { "type": "string", "pattern": "^EP-[A-Za-z0-9_-]+$" },
+    "scId": { "type": "string", "pattern": "^SC-[A-Za-z0-9_-]+$" },
+    "evId": { "type": "string", "pattern": "^EV-[A-Za-z0-9_-]+$" },
+    "evIdList": { "type": "array", "items": { "$ref": "#/$defs/evId" } },
+    "shId": { "type": "string", "pattern": "^SH-[A-Za-z0-9_-]+$" },
+    "promId": { "type": "string", "pattern": "^PROM-[A-Za-z0-9_-]+$" },
+    "chgId": { "type": "string", "pattern": "^CHG-[A-Za-z0-9_-]+$" },
+    "medId": { "type": "string", "pattern": "^MED-[A-Za-z0-9_-]+$" },
+    "capId": { "type": "string", "pattern": "^CAP-[A-Za-z0-9_-]+$" },
+    "taskId": { "type": "string", "pattern": "^TASK-[A-Za-z0-9_-]+$" },
+    "gateId": { "type": "string", "pattern": "^[HS][0-9]{2}$" },
+    "tier": { "enum": ["T0", "T1", "T2"] },
+    "checkState": { "enum": ["PASS", "WARN", "FAIL", "UNVERIFIED"] },
+    "confidence": { "enum": ["Confirmed", "Observed", "Inferred", "Unverified"] },
+    "modality": { "enum": ["text", "image", "video", "audio", "tts", "music", "edit"] },
+    "source": {
+      "type": "object",
+      "required": ["kind", "ref"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["user", "text", "media", "inference", "decision"] },
+        "ref": { "$ref": "#/$defs/text" }
       }
     },
-    "Verdict": {
-      "enum": [
-        "PASS",
-        "WARN",
-        "FAIL",
-        "UNVERIFIED"
-      ]
-    },
-    "Tier": {
-      "enum": [
-        "T0",
-        "T1",
-        "T2"
-      ]
-    },
-    "Modality": {
-      "enum": [
-        "text",
-        "script",
-        "image",
-        "keyframe",
-        "storyboard",
-        "video",
-        "motion",
-        "tts",
-        "music",
-        "sound",
-        "edit",
-        "composite",
-        "subtitle",
-        "render"
-      ]
-    },
-    "ModalityKey": {
-      "enum": [
-        "text",
-        "script",
-        "image",
-        "keyframe",
-        "storyboard",
-        "video",
-        "motion",
-        "tts",
-        "music",
-        "sound",
-        "edit",
-        "composite",
-        "subtitle",
-        "render"
-      ]
-    },
-    "ProjectContract": {
+    "pressure": {
       "type": "object",
+      "required": ["pressureOn", "source", "constraint", "forcedAction"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "title": {
-          "type": "string",
-          "minLength": 1
-        },
-        "author": {
-          "type": "string",
-          "minLength": 1
-        },
-        "tier": {
-          "$ref": "#/$defs/Tier"
-        },
+        "pressureOn": { "$ref": "#/$defs/charId" },
+        "source": { "$ref": "#/$defs/text" },
+        "constraint": { "$ref": "#/$defs/text" },
+        "forcedAction": { "$ref": "#/$defs/text" },
+        "drives": { "$ref": "#/$defs/text" }
+      }
+    },
+
+    "project": {
+      "type": "object",
+      "required": ["id", "title", "tier", "tierBasis", "audiencePromise", "medium"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^PRJ-[A-Za-z0-9_-]+$" },
+        "title": { "$ref": "#/$defs/text" },
+        "tier": { "$ref": "#/$defs/tier" },
         "tierBasis": {
-          "type": "string",
-          "minLength": 1
+          "type": "object",
+          "required": ["episodes", "scenes", "totalSeconds"],
+          "additionalProperties": false,
+          "properties": {
+            "episodes": { "type": "integer", "minimum": 1 },
+            "scenes": { "type": "integer", "minimum": 1 },
+            "totalSeconds": { "type": "number", "exclusiveMinimum": 0 }
+          }
         },
-        "medium": {
-          "enum": [
-            "static-comic",
-            "motion-comic",
-            "image-to-video",
-            "text-to-video",
-            "live-action-sim"
-          ]
-        },
-        "delivery": {
-          "enum": [
-            "short-drama",
-            "series",
-            "ad",
-            "film"
-          ]
-        },
-        "aspect": {
-          "type": "string"
-        },
-        "totalSeconds": {
-          "type": "number",
-          "minimum": 0
-        },
-        "promise": {
-          "type": "string",
-          "description": "作品承诺一句话"
-        },
-        "seasonArc": {
-          "type": "string",
-          "description": "季层：长程主题与弧线"
-        },
-        "requiredReviews": {
+        "complexity": {
           "type": "array",
-          "items": {
-            "type": "string",
-            "pattern": "^S[0-9]{2}$"
-          },
-          "description": "本项目必须有独立评审记录的软门禁"
+          "uniqueItems": true,
+          "items": { "enum": ["multiTimeline", "ensemble", "multiSpace", "propChain", "unreliablePOV", "crossEpisodePromise", "retcon", "multiMedium", "resumeRecord"] }
         },
-        "capability": {
-          "type": "object",
-          "properties": {
-            "design": {
-              "type": "boolean"
-            },
-            "execution": {
-              "type": "object",
-              "propertyNames": {
-                "$ref": "#/$defs/ModalityKey"
-              },
-              "additionalProperties": {
-                "type": "boolean"
-              }
-            },
-            "verification": {
-              "type": "object",
-              "properties": {
-                "see": {
-                  "type": "boolean"
-                },
-                "watch": {
-                  "type": "boolean"
-                },
-                "listen": {
-                  "type": "boolean"
-                }
-              }
-            }
-          },
-          "required": [
-            "execution"
-          ]
-        },
-        "engine": {
-          "type": "object",
-          "properties": {
-            "theme": {
-              "type": "string"
-            },
-            "conflict": {
-              "type": "string"
-            },
-            "premise": {
-              "type": "string"
-            },
-            "mechanism": {
-              "type": "string"
-            },
-            "emotionalThesis": {
-              "type": "string"
-            },
-            "decId": {
-              "$ref": "#/$defs/Id"
-            },
-            "mechanismEffects": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "kind": {
-                    "enum": [
-                      "choice",
-                      "event-course",
-                      "escalation",
-                      "ending"
-                    ]
-                  },
-                  "eventId": {
-                    "$ref": "#/$defs/Id"
-                  },
-                  "note": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "kind",
-                  "eventId"
-                ]
-              },
-              "description": "独特机制实际改变了什么：落到具体 EVENT"
-            }
-          },
-          "required": [
-            "theme",
-            "conflict",
-            "premise",
-            "mechanism",
-            "emotionalThesis"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "title",
-        "author",
-        "tier",
-        "tierBasis",
-        "medium",
-        "delivery",
-        "aspect",
-        "totalSeconds",
-        "capability",
-        "engine"
-      ]
+        "audiencePromise": { "$ref": "#/$defs/text" },
+        "medium": { "$ref": "#/$defs/text" },
+        "aspect": { "$ref": "#/$defs/text" },
+        "deliverable": { "$ref": "#/$defs/text" },
+        "redLines": { "$ref": "#/$defs/textList" }
+      }
     },
-    "Episode": {
+
+    "character": {
       "type": "object",
+      "required": ["id", "name", "rank"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "title": {
-          "type": "string"
-        },
-        "targetSeconds": {
-          "type": "number",
-          "minimum": 0
-        },
-        "exitPressure": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "targetSeconds"
-      ]
-    },
-    "CharacterDNA": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "grade": {
-          "enum": [
-            "A",
-            "B",
-            "C"
-          ]
-        },
-        "name": {
-          "type": "string"
-        },
+        "id": { "$ref": "#/$defs/charId" },
+        "name": { "$ref": "#/$defs/text" },
+        "rank": { "enum": ["A", "B", "C"] },
         "identity": {
-          "type": "string"
+          "type": "object",
+          "required": ["role", "uniqueness"],
+          "additionalProperties": false,
+          "properties": {
+            "role": { "$ref": "#/$defs/text" },
+            "uniqueness": { "$ref": "#/$defs/text" },
+            "abilities": { "$ref": "#/$defs/textList" },
+            "irreplaceableBecause": { "$ref": "#/$defs/text" }
+          }
         },
         "psychology": {
           "type": "object",
+          "required": ["want", "fear", "belief", "secret", "contradiction", "blindSpot"],
+          "additionalProperties": false,
           "properties": {
-            "want": {
-              "type": "string"
-            },
-            "fear": {
-              "type": "string"
-            },
-            "belief": {
-              "type": "string"
-            },
-            "secret": {
-              "type": "string"
-            },
-            "contradiction": {
-              "type": "string"
-            },
-            "bottomLine": {
-              "type": "string"
-            },
-            "blindSpot": {
-              "type": "string"
-            },
-            "defense": {
-              "type": "string"
-            },
-            "decisionMechanism": {
-              "type": "string"
-            },
-            "actionStrategy": {
-              "type": "string"
-            },
-            "strategyChangeCondition": {
-              "type": "string"
-            },
-            "summary": {
-              "type": "string",
-              "maxLength": 120,
-              "description": "B 级一句话 Psychology"
-            }
+            "want": { "$ref": "#/$defs/text" },
+            "fear": { "$ref": "#/$defs/text" },
+            "belief": { "$ref": "#/$defs/text" },
+            "secret": { "$ref": "#/$defs/text" },
+            "contradiction": { "$ref": "#/$defs/text" },
+            "blindSpot": { "$ref": "#/$defs/text" }
           }
         },
+        "psychologyLine": { "$ref": "#/$defs/text" },
         "visual": {
           "type": "object",
+          "required": ["anchors"],
+          "additionalProperties": false,
           "properties": {
-            "anchor": {
-              "type": "string"
-            },
-            "variants": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "label": {
-                    "type": "string"
-                  },
-                  "triggerId": {
-                    "$ref": "#/$defs/Id"
-                  },
-                  "restoreCondition": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
+            "anchors": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+            "face": { "$ref": "#/$defs/text" },
+            "build": { "$ref": "#/$defs/text" },
+            "costume": { "$ref": "#/$defs/text" },
+            "scars": { "$ref": "#/$defs/text" },
+            "props": { "$ref": "#/$defs/textList" }
           }
         },
         "voice": {
           "type": "object",
+          "required": ["voiceId", "timbre"],
+          "additionalProperties": false,
           "properties": {
-            "fingerprint": {
-              "type": "string"
-            },
-            "lockId": {
-              "$ref": "#/$defs/Id"
-            }
+            "voiceId": { "$ref": "#/$defs/text" },
+            "timbre": { "$ref": "#/$defs/text" },
+            "pace": { "$ref": "#/$defs/text" },
+            "diction": { "$ref": "#/$defs/text" },
+            "breath": { "$ref": "#/$defs/text" },
+            "emotionShift": { "$ref": "#/$defs/text" }
           }
         },
         "relationships": {
           "type": "array",
           "items": {
             "type": "object",
+            "required": ["toId", "kind", "note"],
+            "additionalProperties": false,
             "properties": {
-              "targetId": {
-                "$ref": "#/$defs/Id"
-              },
-              "stance": {
-                "type": "string"
-              },
-              "debt": {
-                "type": "string"
-              },
-              "leverage": {
-                "type": "string"
-              },
-              "trust": {
-                "type": "string"
-              },
-              "knows": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "targetId"
-            ]
-          }
-        },
-        "arcState": {
-          "type": "object",
-          "properties": {
-            "stage": {
-              "enum": [
-                "旧策略",
-                "受压",
-                "退缩固化",
-                "选择",
-                "付价",
-                "重组",
-                "新策略"
-              ]
-            },
-            "basisEventId": {
-              "$ref": "#/$defs/Id"
-            },
-            "cost": {
-              "type": "string"
-            },
-            "observableChange": {
-              "type": "string"
-            },
-            "changeKind": {
-              "enum": [
-                "emotion",
-                "strategy",
-                "belief",
-                "identity"
-              ]
+              "toId": { "$ref": "#/$defs/charId" },
+              "kind": { "enum": ["power", "debt", "trust", "interest", "affection", "information"] },
+              "note": { "$ref": "#/$defs/text" },
+              "nextChoiceEffect": { "$ref": "#/$defs/text" }
             }
           }
         },
-        "decisionPolicy": {
+        "strategy": {
+          "type": "object",
+          "required": ["current", "changeCondition"],
+          "additionalProperties": false,
+          "properties": {
+            "current": { "$ref": "#/$defs/text" },
+            "changeCondition": { "$ref": "#/$defs/text" }
+          }
+        },
+        "arcStates": {
           "type": "array",
           "items": {
             "type": "object",
+            "required": ["basisEventId", "changeType", "decisionBasis", "cost", "observableChange", "strategyFrom", "strategyTo", "aftermath"],
+            "additionalProperties": false,
             "properties": {
-              "pressure": {
-                "type": "string"
-              },
-              "judgement": {
-                "type": "string"
-              },
-              "leverage": {
-                "type": "string"
-              },
-              "cost": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "pressure",
-              "judgement"
-            ]
-          },
-          "description": "决策策略：不同压力下如何判断、动用筹码、承担代价"
-        }
-      },
-      "required": [
-        "id",
-        "grade",
-        "name"
-      ],
-      "description": "A 级：完整六层 DNA；B 级：identity + visual.anchor + voice.fingerprint + psychology.summary；C 级：仅 id/grade/name（轻量，不建持久档案）。A/B 的 identity 由 H20 按等级强制。"
-    },
-    "Location": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "rules": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "name"
-      ]
-    },
-    "Prop": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "quantity": {
-          "type": "number"
-        },
-        "holder": {
-          "$ref": "#/$defs/Id"
-        },
-        "location": {
-          "$ref": "#/$defs/Id"
-        }
-      },
-      "required": [
-        "id",
-        "name"
-      ]
-    },
-    "Asset": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "kind": {
-          "enum": [
-            "character",
-            "scene",
-            "prop",
-            "product",
-            "style",
-            "keyframe"
-          ]
-        },
-        "ownerId": {
-          "$ref": "#/$defs/Id"
-        },
-        "form": {
-          "enum": [
-            "image",
-            "video",
-            "audio",
-            "text",
-            "spec"
-          ]
-        },
-        "status": {
-          "enum": [
-            "FACT",
-            "REF",
-            "PLAN",
-            "GEN",
-            "MEDIA"
-          ],
-          "description": "REF/MEDIA 才是真实素材；PLAN/GEN 只是计划或规格"
-        },
-        "usage": {
-          "enum": [
-            "identity",
-            "state",
-            "shot",
-            "style"
-          ]
-        },
-        "license": {
-          "type": "string"
-        },
-        "space": {
-          "type": "object",
-          "properties": {
-            "visible": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "inferred": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            },
-            "unknown": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
+              "basisEventId": { "$ref": "#/$defs/evId" },
+              "changeType": { "enum": ["emotion", "strategy", "belief", "identity"] },
+              "decisionBasis": { "$ref": "#/$defs/text" },
+              "cost": { "$ref": "#/$defs/text" },
+              "observableChange": { "$ref": "#/$defs/text" },
+              "strategyFrom": { "$ref": "#/$defs/text" },
+              "strategyTo": { "$ref": "#/$defs/text" },
+              "aftermath": { "$ref": "#/$defs/text" }
             }
           }
         }
       },
-      "required": [
-        "id",
-        "kind",
-        "form",
-        "status"
+      "allOf": [
+        { "if": { "type": "object", "required": ["rank"], "properties": { "rank": { "const": "A" } } }, "then": { "type": "object", "required": ["identity", "psychology", "visual", "voice", "strategy", "arcStates"] } },
+        { "if": { "type": "object", "required": ["rank"], "properties": { "rank": { "const": "B" } } }, "then": { "type": "object", "required": ["identity", "visual", "voice", "psychologyLine"] } }
       ]
     },
-    "Lock": {
+
+    "location": {
       "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "kind": {
-          "enum": [
-            "identity",
-            "voice",
-            "ambience",
-            "motif",
-            "palette",
-            "negative",
-            "space"
-          ]
-        },
-        "subject": {
-          "$ref": "#/$defs/Id"
-        },
-        "value": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "kind",
-        "subject"
-      ]
-    },
-    "Fact": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "statement": {
-          "type": "string"
-        },
-        "truth": {
-          "enum": [
-            "CANON",
-            "STATE",
-            "HISTORY",
-            "INTENT",
-            "HYPOTHESIS"
-          ]
-        },
-        "confidence": {
-          "enum": [
-            "Confirmed",
-            "Observed",
-            "Inferred",
-            "Unverified"
-          ]
-        },
-        "source": {
-          "type": "object",
-          "properties": {
-            "type": {
-              "enum": [
-                "USER",
-                "CANON",
-                "HISTORY",
-                "MEDIA",
-                "QA",
-                "INFERENCE"
-              ]
-            },
-            "ref": {
-              "type": "string"
+        "id": { "$ref": "#/$defs/locId" },
+        "name": { "$ref": "#/$defs/text" },
+        "entries": { "$ref": "#/$defs/textList" },
+        "exits": { "$ref": "#/$defs/textList" },
+        "adjacentTo": { "type": "array", "items": { "$ref": "#/$defs/locId" } },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "$ref": "#/$defs/text" },
+              "status": { "enum": ["visible", "inferred", "unknown"] },
+              "note": { "$ref": "#/$defs/text" }
             }
           }
-        },
-        "promotedBy": {
-          "$ref": "#/$defs/Id"
-        },
-        "verifyAt": {
-          "type": "string"
         }
-      },
-      "required": [
-        "id",
-        "statement",
-        "truth",
-        "confidence"
-      ]
+      }
     },
-    "Event": {
+
+    "prop": {
       "type": "object",
+      "required": ["id", "name", "anchors"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "fromId": {
-          "$ref": "#/$defs/Id",
-          "description": "该 Choice 所源自的既有 EVENT/FS"
-        },
-        "origin": {
-          "type": "boolean",
-          "description": "true = 因果链起点，无前因"
-        },
-        "sceneId": {
-          "$ref": "#/$defs/Id"
-        },
-        "characters": {
-          "$ref": "#/$defs/IdList"
-        },
-        "choice": {
-          "type": "string"
-        },
-        "event": {
-          "type": "string"
-        },
-        "stateDelta": {
-          "type": "string"
-        },
-        "consequence": {
-          "type": "string"
-        },
-        "newConstraint": {
-          "type": "string"
-        },
-        "futurePressure": {
-          "type": "string"
-        },
-        "pressureOn": {
-          "$ref": "#/$defs/IdList",
-          "description": "未来压力指名：谁（CHAR）"
-        },
-        "keyAction": {
-          "type": "boolean"
-        },
-        "gate": {
+        "id": { "$ref": "#/$defs/propId" },
+        "name": { "$ref": "#/$defs/text" },
+        "anchors": { "$ref": "#/$defs/textList" },
+        "dramaticFunction": { "$ref": "#/$defs/text" }
+      }
+    },
+
+    "asset": {
+      "type": "object",
+      "required": ["id", "kind", "targetId", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^AST-[A-Za-z0-9_-]+$" },
+        "kind": { "enum": ["character", "location", "prop", "product", "audio", "other"] },
+        "targetId": { "$ref": "#/$defs/anyId" },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["uri", "form", "role"],
+            "additionalProperties": false,
+            "properties": {
+              "uri": { "$ref": "#/$defs/text" },
+              "form": { "enum": ["image", "video", "audio", "text"] },
+              "role": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+
+    "lock": {
+      "type": "object",
+      "required": ["id", "kind", "targetId", "value", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^LOCK-[A-Za-z0-9_-]+$" },
+        "kind": { "enum": ["face", "voice", "prop", "costume", "space"] },
+        "targetId": { "$ref": "#/$defs/anyId" },
+        "value": { "$ref": "#/$defs/text" },
+        "source": { "$ref": "#/$defs/source" }
+      }
+    },
+
+    "episode": {
+      "type": "object",
+      "required": ["id", "index", "title", "promise", "coreEventIds", "payoff", "nextPressure"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/epId" },
+        "index": { "type": "integer", "minimum": 1 },
+        "title": { "$ref": "#/$defs/text" },
+        "promise": { "$ref": "#/$defs/text" },
+        "coreEventIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evId" } },
+        "payoff": { "$ref": "#/$defs/text" },
+        "nextPressure": { "$ref": "#/$defs/pressure" },
+        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+
+    "scene": {
+      "type": "object",
+      "required": ["id", "episodeId", "agenda", "tactics", "turn", "exitState"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/scId" },
+        "episodeId": { "$ref": "#/$defs/epId" },
+        "locationId": { "$ref": "#/$defs/locId" },
+        "timelineId": { "type": "string", "pattern": "^TL-[A-Za-z0-9_-]+$" },
+        "agenda": { "$ref": "#/$defs/text" },
+        "tactics": { "$ref": "#/$defs/text" },
+        "turn": { "$ref": "#/$defs/text" },
+        "exitState": { "$ref": "#/$defs/text" },
+        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+
+    "beat": {
+      "type": "object",
+      "required": ["id", "sceneId", "choice", "action", "feedback", "cost"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^BT-[A-Za-z0-9_-]+$" },
+        "sceneId": { "$ref": "#/$defs/scId" },
+        "choice": { "$ref": "#/$defs/text" },
+        "action": { "$ref": "#/$defs/text" },
+        "feedback": { "$ref": "#/$defs/text" },
+        "cost": { "$ref": "#/$defs/text" },
+        "infoDelta": { "$ref": "#/$defs/text" },
+        "eventId": { "$ref": "#/$defs/evId" }
+      }
+    },
+
+    "event": {
+      "type": "object",
+      "required": ["id", "summary", "importance"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/evId" },
+        "sceneId": { "$ref": "#/$defs/scId" },
+        "summary": { "$ref": "#/$defs/text" },
+        "importance": { "enum": ["minor", "key"] },
+        "order": { "type": "integer", "minimum": 0 },
+        "chain": {
           "type": "object",
+          "required": ["choice", "event", "stateDelta", "consequence", "newConstraint", "futurePressure"],
+          "additionalProperties": false,
           "properties": {
-            "want": {
-              "type": "string"
-            },
-            "know": {
-              "type": "string"
-            },
-            "leverage": {
-              "type": "string"
-            },
-            "pressure": {
-              "type": "string"
-            },
             "choice": {
-              "type": "string"
-            },
-            "cost": {
-              "type": "string"
-            },
-            "action": {
-              "type": "string"
-            }
-          }
-        },
-        "alsoFrom": {
-          "$ref": "#/$defs/IdList",
-          "description": "次要前因（EVENT/FS/DEC）；主前因为 fromId"
-        },
-        "pressureDetail": {
-          "type": "object",
-          "properties": {
-            "source": {
-              "type": "string"
-            },
-            "constraint": {
-              "type": "string"
-            },
-            "forcedAction": {
-              "type": "string"
-            }
-          },
-          "description": "未来压力的来源、约束与被迫采取的行动（对象见 pressureOn）"
-        },
-        "reversal": {
-          "type": "object",
-          "properties": {
-            "setupIds": {
-              "$ref": "#/$defs/IdList"
-            },
-            "infoAccess": {
-              "type": "string"
-            },
-            "trigger": {
-              "type": "string"
-            },
-            "hindsight": {
-              "type": "string"
-            }
-          },
-          "description": "反转：前置事实、信息权限、触发机制、回看必然性"
-        }
-      },
-      "required": [
-        "id",
-        "choice",
-        "event",
-        "stateDelta",
-        "consequence",
-        "newConstraint",
-        "futurePressure"
-      ]
-    },
-    "Promise": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "label": {
-          "type": "string"
-        },
-        "plannedPayoff": {
-          "$ref": "#/$defs/Id"
-        },
-        "state": {
-          "enum": [
-            "Seeded",
-            "Activated",
-            "Pressured",
-            "Narrowed",
-            "Redefined",
-            "Fulfilled",
-            "Abandoned"
-          ]
-        },
-        "history": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "state": {
-                "enum": [
-                  "Seeded",
-                  "Activated",
-                  "Pressured",
-                  "Narrowed",
-                  "Redefined",
-                  "Fulfilled",
-                  "Abandoned"
-                ]
-              },
-              "at": {
-                "$ref": "#/$defs/Id"
-              },
-              "middle": {
-                "type": "string"
-              },
-              "reason": {
-                "type": "string"
-              },
-              "affected": {
-                "$ref": "#/$defs/IdList"
+              "type": "object",
+              "required": ["by", "what"],
+              "additionalProperties": false,
+              "properties": {
+                "by": { "$ref": "#/$defs/charId" },
+                "what": { "$ref": "#/$defs/text" }
               }
             },
-            "required": [
-              "state",
-              "at"
-            ]
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "id",
-        "label",
-        "state",
-        "history"
-      ]
-    },
-    "Change": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "subject": {
-          "$ref": "#/$defs/Id"
-        },
-        "before": {
-          "type": "string"
-        },
-        "triggerId": {
-          "$ref": "#/$defs/Id"
-        },
-        "cost": {
-          "type": "string"
-        },
-        "after": {
-          "type": "string"
-        },
-        "scope": {
-          "type": "string"
-        },
-        "downstream": {
-          "$ref": "#/$defs/IdList"
-        }
-      },
-      "required": [
-        "id",
-        "subject",
-        "before",
-        "triggerId",
-        "after",
-        "scope"
-      ]
-    },
-    "Decision": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "decision": {
-          "type": "string"
-        },
-        "basis": {
-          "type": "string"
-        },
-        "alternatives": {
-          "type": "string"
-        },
-        "consequence": {
-          "type": "string"
-        },
-        "futurePressure": {
-          "type": "string"
-        },
-        "verify": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "id",
-        "decision",
-        "basis",
-        "consequence",
-        "futurePressure",
-        "verify"
-      ]
-    },
-    "Scene": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "episodeId": {
-          "$ref": "#/$defs/Id"
-        },
-        "locationId": {
-          "$ref": "#/$defs/Id"
-        },
-        "durationSeconds": {
-          "type": "number",
-          "minimum": 0
-        },
-        "agenda": {
-          "type": "string",
-          "description": "本场议程"
-        },
-        "characterAgendas": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "characterId": {
-                "$ref": "#/$defs/Id"
-              },
-              "agenda": {
-                "type": "string"
-              },
-              "strategy": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "characterId",
-              "agenda"
-            ]
+            "event": { "$ref": "#/$defs/text" },
+            "stateDelta": { "$ref": "#/$defs/text" },
+            "consequence": { "$ref": "#/$defs/text" },
+            "newConstraint": { "$ref": "#/$defs/text" },
+            "futurePressure": { "$ref": "#/$defs/pressure" }
           }
         },
-        "opposition": {
-          "type": "string",
-          "description": "对抗策略"
-        },
-        "turn": {
-          "type": "string",
-          "description": "方向性转折"
-        },
-        "powerShift": {
-          "type": "string"
-        },
-        "infoShift": {
+        "actionGate": {
           "type": "object",
+          "required": ["want", "know", "leverage", "pressure", "choice", "cost", "action"],
+          "additionalProperties": false,
           "properties": {
-            "type": {
-              "enum": [
-                "悬念",
-                "隐瞒",
-                "冲击",
-                "误读"
-              ]
-            },
-            "detail": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "type"
-          ]
-        },
-        "audienceTask": {
-          "type": "object",
-          "properties": {
-            "see": {
-              "type": "string"
-            },
-            "misread": {
-              "type": "string"
-            },
-            "worry": {
-              "type": "string"
-            },
-            "await": {
-              "type": "string"
-            }
-          }
-        },
-        "exitState": {
-          "type": "string",
-          "description": "退出状态"
-        },
-        "exitPressure": {
-          "type": "string"
-        },
-        "storyTime": {
-          "type": "string"
-        },
-        "lightState": {
-          "type": "string"
-        },
-        "beats": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "id": {
-                "$ref": "#/$defs/Id"
-              },
-              "characterId": {
-                "$ref": "#/$defs/Id"
-              },
-              "choice": {
-                "type": "string"
-              },
-              "cost": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "choice",
-              "cost"
-            ]
+            "want": { "$ref": "#/$defs/text" },
+            "know": { "$ref": "#/$defs/text" },
+            "leverage": { "$ref": "#/$defs/text" },
+            "pressure": { "$ref": "#/$defs/text" },
+            "choice": { "$ref": "#/$defs/text" },
+            "cost": { "$ref": "#/$defs/text" },
+            "action": { "$ref": "#/$defs/text" }
           }
         }
       },
-      "required": [
-        "id",
-        "episodeId",
-        "durationSeconds",
-        "agenda",
-        "turn",
-        "exitState"
-      ]
+      "if": { "type": "object", "required": ["importance"], "properties": { "importance": { "const": "key" } } },
+      "then": { "type": "object", "required": ["chain", "actionGate"] }
     },
-    "Seam": {
+
+    "seamDim": {
       "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
       "properties": {
-        "from": {
-          "type": "string",
-          "description": "入点：首镜 | SH-xxx | 断裂"
-        },
-        "to": {
-          "type": "string",
-          "description": "出点：SH-yyy | 剪辑"
-        },
-        "phase": {
-          "enum": [
-            "起始",
-            "触发",
-            "过程",
-            "接触",
-            "结果",
-            "反应",
-            "出口",
-            "无"
-          ]
-        },
-        "state": {
-          "type": "object",
-          "propertyNames": {
-            "enum": [
-              "身份",
-              "位置与姿态",
-              "视线",
-              "方向与速度",
-              "持物与物品状态",
-              "动作阶段",
-              "空间关系与遮挡",
-              "景别与机位视高",
-              "光态与色温",
-              "比例与透视"
-            ]
-          },
-          "additionalProperties": {
-            "type": "string"
-          },
-          "description": "十维接缝：维度 → 值"
-        },
-        "changes": {
-          "$ref": "#/$defs/IdList"
-        },
-        "break": {
-          "type": "object",
-          "properties": {
-            "nature": {
-              "type": "string"
-            },
-            "anchor": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "nature",
-            "anchor"
-          ]
-        },
-        "explains": {
-          "type": "object",
-          "propertyNames": {
-            "enum": [
-              "身份",
-              "位置与姿态",
-              "视线",
-              "方向与速度",
-              "持物与物品状态",
-              "动作阶段",
-              "空间关系与遮挡",
-              "景别与机位视高",
-              "光态与色温",
-              "比例与透视"
-            ]
-          },
-          "additionalProperties": {
-            "$ref": "#/$defs/Id"
-          },
-          "description": "维度 → 解释该维度前后差异的 EVENT/CHG（须同时列入 changes）"
-        }
+        "status": { "enum": ["declared", "changed", "unverified"] },
+        "value": { "$ref": "#/$defs/text" },
+        "explains": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/anyId" } }
       },
-      "required": [
-        "phase"
-      ]
+      "if": { "type": "object", "required": ["status"], "properties": { "status": { "const": "changed" } } },
+      "then": { "type": "object", "required": ["explains"] }
     },
-    "Shot": {
+    "seam": {
       "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "sceneId": {
-          "$ref": "#/$defs/Id"
-        },
-        "eventId": {
-          "$ref": "#/$defs/Id"
-        },
-        "durationSeconds": {
-          "type": "number",
-          "exclusiveMinimum": 0
-        },
-        "function": {
-          "enum": [
-            "建立",
-            "发现",
-            "关系",
-            "权力",
-            "行动",
-            "反应",
-            "信息",
-            "转场",
-            "节奏"
-          ]
-        },
-        "doNotRepeat": {
-          "type": "string"
-        },
-        "audience": {
-          "type": "string",
-          "description": "观众接收"
-        },
-        "infoValue": {
-          "type": "string",
-          "description": "特写必须说明的信息价值"
-        },
-        "characters": {
-          "$ref": "#/$defs/IdList"
-        },
+        "identity": { "$ref": "#/$defs/seamDim" },
+        "posture": { "$ref": "#/$defs/seamDim" },
+        "gaze": { "$ref": "#/$defs/seamDim" },
+        "direction": { "$ref": "#/$defs/seamDim" },
+        "holding": { "$ref": "#/$defs/seamDim" },
+        "actionPhase": { "$ref": "#/$defs/seamDim" },
+        "spatial": { "$ref": "#/$defs/seamDim" },
+        "framing": { "$ref": "#/$defs/seamDim" },
+        "light": { "$ref": "#/$defs/seamDim" },
+        "scale": { "$ref": "#/$defs/seamDim" }
+      }
+    },
+
+    "shot": {
+      "type": "object",
+      "required": ["id", "sceneId", "function", "purpose", "camera"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/shId" },
+        "sceneId": { "$ref": "#/$defs/scId" },
+        "function": { "enum": ["establish", "discover", "relation", "power", "action", "reaction", "info", "transition"] },
+        "purpose": { "$ref": "#/$defs/text" },
+        "durationSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "eventIds": { "$ref": "#/$defs/evIdList" },
         "camera": {
           "type": "object",
+          "required": ["size", "height", "lens", "movement"],
+          "additionalProperties": false,
           "properties": {
-            "size": {
-              "enum": [
-                "大远景",
-                "远景",
-                "全景",
-                "中景",
-                "中近景",
-                "近景",
-                "特写",
-                "大特写"
-              ]
-            },
-            "height": {
-              "type": "string"
-            },
-            "lens": {
-              "type": "string"
-            },
-            "depthOfField": {
-              "enum": [
-                "深",
-                "中",
-                "浅"
-              ]
-            },
-            "exposure": {
-              "type": "string"
-            },
-            "composition": {
-              "type": "object",
-              "properties": {
-                "foreground": {
-                  "type": "string"
-                },
-                "midground": {
-                  "type": "string"
-                },
-                "background": {
-                  "type": "string"
-                },
-                "focus": {
-                  "type": "string"
-                },
-                "negativeSpace": {
-                  "type": "string"
-                },
-                "gazeLine": {
-                  "type": "string"
-                }
-              }
-            },
+            "size": { "enum": ["ECU", "CU", "MCU", "MS", "MLS", "LS", "ELS"] },
+            "height": { "$ref": "#/$defs/text" },
+            "lens": { "$ref": "#/$defs/text" },
+            "dof": { "$ref": "#/$defs/text" },
+            "exposure": { "$ref": "#/$defs/text" },
+            "composition": { "$ref": "#/$defs/text" },
+            "pov": { "$ref": "#/$defs/text" },
             "movement": {
-              "type": "object",
-              "properties": {
-                "type": {
-                  "enum": [
-                    "固定",
-                    "推",
-                    "拉",
-                    "摇",
-                    "移",
-                    "跟",
-                    "升降",
-                    "手持",
-                    "变焦",
-                    "移焦"
-                  ]
-                },
-                "relativeTo": {
-                  "type": "string"
-                },
-                "motivation": {
-                  "type": "string"
-                },
-                "endsAt": {
-                  "type": "string"
+              "oneOf": [
+                { "const": "static" },
+                {
+                  "type": "object",
+                  "required": ["subject", "motive", "start", "path", "end"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "subject": { "$ref": "#/$defs/text" },
+                    "motive": { "$ref": "#/$defs/text" },
+                    "start": { "$ref": "#/$defs/text" },
+                    "path": { "$ref": "#/$defs/text" },
+                    "end": { "$ref": "#/$defs/text" }
+                  }
                 }
-              },
-              "required": [
-                "type"
               ]
             }
-          },
-          "required": [
-            "size",
-            "movement"
-          ]
+          }
         },
-        "objectMotion": {
-          "type": "string",
-          "description": "画面内物体运动，与摄影机运动严格分离；无运动写“无”"
-        },
-        "blocking": {
+        "objectMotion": { "$ref": "#/$defs/text" },
+        "infoValue": { "$ref": "#/$defs/text" },
+        "spatial": {
           "type": "object",
+          "additionalProperties": false,
           "properties": {
-            "axis": {
-              "type": "string"
-            },
-            "positions": {
-              "type": "string"
-            },
-            "distance": {
-              "type": "string"
-            },
-            "crossesAxis": {
-              "type": "object",
-              "properties": {
-                "at": {
-                  "type": "string"
-                },
-                "returnVia": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "at",
-                "returnVia"
-              ]
-            }
+            "axis": { "$ref": "#/$defs/text" },
+            "positions": { "$ref": "#/$defs/text" },
+            "sightlines": { "$ref": "#/$defs/text" },
+            "occlusion": { "$ref": "#/$defs/text" },
+            "path": { "$ref": "#/$defs/text" }
           }
         },
         "action": {
           "type": "object",
+          "required": ["start", "trigger", "process", "result", "exitState"],
+          "additionalProperties": false,
           "properties": {
-            "phases": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "phase": {
-                    "enum": [
-                      "起始",
-                      "触发",
-                      "过程",
-                      "接触",
-                      "结果",
-                      "反应",
-                      "出口"
-                    ]
-                  },
-                  "text": {
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "phase",
-                  "text"
-                ]
-              }
-            }
+            "start": { "$ref": "#/$defs/text" },
+            "trigger": { "$ref": "#/$defs/text" },
+            "process": { "$ref": "#/$defs/text" },
+            "contact": { "$ref": "#/$defs/text" },
+            "result": { "$ref": "#/$defs/text" },
+            "reaction": { "$ref": "#/$defs/text" },
+            "exitState": { "$ref": "#/$defs/text" }
           }
         },
-        "lightState": {
-          "type": "string"
-        },
-        "sound": {
+        "seamIn": { "$ref": "#/$defs/seam" },
+        "seamOut": { "$ref": "#/$defs/seam" },
+        "intentionalBreak": {
           "type": "object",
+          "required": ["intent", "narrativeFunction"],
+          "additionalProperties": false,
           "properties": {
-            "dialogueIds": {
-              "$ref": "#/$defs/IdList"
-            },
-            "ambience": {
-              "type": "string"
-            },
-            "sfx": {
-              "type": "string"
-            },
-            "music": {
-              "type": "string"
-            },
-            "silence": {
-              "type": "string"
-            },
-            "space": {
-              "type": "string"
-            }
+            "intent": { "$ref": "#/$defs/text" },
+            "narrativeFunction": { "$ref": "#/$defs/text" },
+            "endsAt": { "$ref": "#/$defs/text" }
           }
-        },
-        "transition": {
-          "type": "string"
-        },
-        "visual": {
-          "type": "object",
-          "properties": {
-            "lookdevAnchorIds": {
-              "$ref": "#/$defs/IdList"
-            },
-            "lockIds": {
-              "$ref": "#/$defs/IdList"
-            },
-            "motifIds": {
-              "$ref": "#/$defs/IdList"
-            },
-            "palette": {
-              "type": "string"
-            }
-          }
-        },
-        "spec": {
-          "type": "object",
-          "properties": {
-            "identity": {
-              "type": "string"
-            },
-            "state": {
-              "type": "string"
-            },
-            "shot": {
-              "type": "string"
-            }
-          }
-        },
-        "in": {
-          "$ref": "#/$defs/Seam"
-        },
-        "out": {
-          "$ref": "#/$defs/Seam"
-        },
-        "assetRefs": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "assetId": {
-                "$ref": "#/$defs/Id"
-              },
-              "role": {
-                "enum": [
-                  "identity",
-                  "state",
-                  "style",
-                  "space",
-                  "prop",
-                  "product",
-                  "anchor-frame"
-                ]
-              },
-              "preserve": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "minItems": 1
-              },
-              "uses": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              }
-            },
-            "required": [
-              "assetId",
-              "role",
-              "preserve"
-            ]
-          }
-        },
-        "basis": {
-          "$ref": "#/$defs/IdList"
         }
       },
-      "required": [
-        "id",
-        "sceneId",
-        "durationSeconds",
-        "function",
-        "in",
-        "out"
-      ]
+      "if": { "type": "object", "properties": { "camera": { "type": "object", "required": ["size"], "properties": { "size": { "enum": ["ECU", "CU"] } } } }, "required": ["camera"] },
+      "then": { "type": "object", "required": ["infoValue"] }
     },
-    "Dialogue": {
+
+    "dialogue": {
       "type": "object",
+      "required": ["id", "shotId", "speakerId", "voiceId", "text", "basisEventId"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "speakerId": {
-          "$ref": "#/$defs/Id"
-        },
-        "shotId": {
-          "$ref": "#/$defs/Id"
-        },
-        "text": {
-          "type": "string"
-        },
-        "voiceId": {
-          "type": "string"
-        },
-        "ttsInput": {
-          "type": "string"
-        },
-        "basis": {
-          "$ref": "#/$defs/IdList"
-        }
-      },
-      "required": [
-        "id",
-        "speakerId",
-        "shotId",
-        "text",
-        "voiceId",
-        "basis"
-      ]
+        "id": { "type": "string", "pattern": "^DLG-[A-Za-z0-9_-]+$" },
+        "shotId": { "$ref": "#/$defs/shId" },
+        "speakerId": { "$ref": "#/$defs/charId" },
+        "voiceId": { "$ref": "#/$defs/text" },
+        "text": { "$ref": "#/$defs/text" },
+        "basisEventId": { "$ref": "#/$defs/evId" }
+      }
     },
-    "ContinuityGraph": {
+
+    "knowledgeItem": {
       "type": "object",
+      "required": ["characterId", "kind", "statement", "sinceEventId"],
+      "additionalProperties": false,
+      "properties": {
+        "characterId": { "$ref": "#/$defs/charId" },
+        "kind": { "enum": ["knows", "believes"] },
+        "statement": { "$ref": "#/$defs/text" },
+        "sinceEventId": { "$ref": "#/$defs/evId" },
+        "isTrue": { "enum": ["true", "false", "unknown"] }
+      }
+    },
+
+    "graph": {
+      "type": "object",
+      "required": ["edges"],
+      "additionalProperties": false,
       "properties": {
         "edges": {
           "type": "array",
           "items": {
             "type": "object",
+            "required": ["from", "to", "rel", "source", "scope"],
+            "additionalProperties": false,
             "properties": {
-              "id": {
-                "$ref": "#/$defs/Id"
-              },
-              "from": {
-                "$ref": "#/$defs/Id"
-              },
-              "to": {
-                "$ref": "#/$defs/Id"
-              },
-              "verb": {
-                "enum": [
-                  "causes",
-                  "changes",
-                  "limits",
-                  "enables",
-                  "knows",
-                  "believes",
-                  "holds",
-                  "owes",
-                  "promises",
-                  "fulfills",
-                  "contradicts",
-                  "precedes",
-                  "correlates"
-                ]
-              },
-              "mechanism": {
-                "type": "string",
-                "description": "causes 边必填：因果机制（区别于 precedes 时间顺序与 correlates 相关）"
-              },
-              "source": {
-                "type": "string"
-              },
-              "before": {
-                "type": "string"
-              },
-              "after": {
-                "type": "string"
-              },
-              "scope": {
-                "type": "string"
-              },
-              "audienceKnows": {
-                "type": "boolean"
-              }
+              "from": { "$ref": "#/$defs/anyId" },
+              "to": { "$ref": "#/$defs/anyId" },
+              "rel": { "enum": ["causes", "precedes", "correlates", "changes", "limits", "enables", "knows", "believes", "holds", "owes", "promises", "fulfills", "contradicts", "locatedIn", "appearsIn", "shownIn", "dependsOn", "foreshadows"] },
+              "mechanism": { "$ref": "#/$defs/text" },
+              "source": { "$ref": "#/$defs/source" },
+              "scope": { "$ref": "#/$defs/text" }
             },
-            "required": [
-              "id",
-              "from",
-              "verb",
-              "to",
-              "source",
-              "scope"
-            ]
+            "if": { "type": "object", "required": ["rel"], "properties": { "rel": { "const": "causes" } } },
+            "then": { "type": "object", "required": ["mechanism"] }
           }
         }
       }
     },
-    "Snapshot": {
+
+    "snapshot": {
       "type": "object",
+      "required": ["id", "episodeId", "state", "diff"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "episodeId": {
-          "$ref": "#/$defs/Id"
-        },
-        "causes": {
-          "$ref": "#/$defs/IdList",
-          "description": "逐条引用上集出去压力的 ID"
-        },
+        "id": { "type": "string", "pattern": "^SNAP-[A-Za-z0-9_-]+$" },
+        "episodeId": { "$ref": "#/$defs/epId" },
+        "previousId": { "type": "string", "pattern": "^SNAP-[A-Za-z0-9_-]+$" },
         "state": {
-          "type": "object"
-        },
-        "changes": {
-          "$ref": "#/$defs/IdList"
-        },
-        "consequences": {
-          "$ref": "#/$defs/IdList"
-        },
-        "unresolved": {
-          "$ref": "#/$defs/IdList"
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["targetId", "key", "value"],
+            "additionalProperties": false,
+            "properties": {
+              "targetId": { "$ref": "#/$defs/anyId" },
+              "key": { "$ref": "#/$defs/text" },
+              "value": { "$ref": "#/$defs/text" }
+            }
+          }
         },
         "diff": {
           "type": "object",
+          "required": ["added", "changed", "removed"],
+          "additionalProperties": false,
           "properties": {
-            "added": {
-              "$ref": "#/$defs/IdList"
-            },
+            "added": { "type": "array", "items": { "$ref": "#/$defs/diffEntry" } },
             "changed": {
-              "$ref": "#/$defs/IdList"
-            },
-            "removed": {
-              "$ref": "#/$defs/IdList"
-            }
-          },
-          "required": [
-            "added",
-            "changed",
-            "removed"
-          ]
-        }
-      },
-      "required": [
-        "id",
-        "episodeId",
-        "causes",
-        "state",
-        "changes",
-        "consequences",
-        "unresolved"
-      ]
-    },
-    "VisualDirection": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "thesis": {
-          "type": "string",
-          "description": "视觉主张：一句话，从主题与世界推出"
-        },
-        "derivedFrom": {
-          "type": "object",
-          "properties": {
-            "theme": {
-              "type": "string"
-            },
-            "world": {
-              "type": "string"
-            },
-            "character": {
-              "type": "string"
-            },
-            "era": {
-              "type": "string"
-            },
-            "rule": {
-              "type": "string"
-            },
-            "emotionalThesis": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "theme",
-            "world",
-            "character",
-            "emotionalThesis"
-          ]
-        },
-        "concept": {
-          "type": "string"
-        },
-        "rejects": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "明确拒绝的通用风格与陈词滥调",
-          "minItems": 1
-        },
-        "grammar": {
-          "type": "object",
-          "properties": {
-            "color": {
-              "type": "string"
-            },
-            "form": {
-              "type": "string"
-            },
-            "scale": {
-              "type": "string"
-            },
-            "material": {
-              "type": "string"
-            },
-            "light": {
-              "type": "string"
-            },
-            "space": {
-              "type": "string"
-            },
-            "composition": {
-              "type": "string"
-            },
-            "cameraMovement": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "color",
-            "form",
-            "material",
-            "light",
-            "space",
-            "composition"
-          ],
-          "description": "scale 与 cameraMovement 可选；含摄影机运动的动态媒介由 H21 要求 cameraMovement"
-        },
-        "lookdev": {
-          "type": "object",
-          "properties": {
-            "version": {
-              "type": "string",
-              "minLength": 1
-            },
-            "anchors": {
               "type": "array",
               "items": {
                 "type": "object",
+                "required": ["targetId", "key", "from", "to", "causeEventId"],
+                "additionalProperties": false,
                 "properties": {
-                  "assetId": {
-                    "$ref": "#/$defs/Id"
-                  },
-                  "dimensions": {
-                    "type": "array",
-                    "items": {
-                      "enum": [
-                        "调色",
-                        "质感",
-                        "光逻辑",
-                        "构图",
-                        "媒介质感"
-                      ]
-                    },
-                    "minItems": 1
-                  },
-                  "purpose": {
-                    "type": "string",
-                    "minLength": 1
-                  },
-                  "preserve": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "minItems": 1
-                  }
-                },
-                "required": [
-                  "assetId",
-                  "dimensions",
-                  "purpose",
-                  "preserve"
-                ]
-              },
-              "minItems": 3,
-              "maxItems": 6
+                  "targetId": { "$ref": "#/$defs/anyId" },
+                  "key": { "$ref": "#/$defs/text" },
+                  "from": { "$ref": "#/$defs/text" },
+                  "to": { "$ref": "#/$defs/text" },
+                  "causeEventId": { "$ref": "#/$defs/evId" }
+                }
+              }
+            },
+            "removed": { "type": "array", "items": { "$ref": "#/$defs/diffEntry" } }
+          }
+        }
+      }
+    },
+    "diffEntry": {
+      "type": "object",
+      "required": ["targetId", "key"],
+      "additionalProperties": false,
+      "properties": {
+        "targetId": { "$ref": "#/$defs/anyId" },
+        "key": { "$ref": "#/$defs/text" },
+        "value": { "$ref": "#/$defs/text" },
+        "causeEventId": { "$ref": "#/$defs/evId" }
+      }
+    },
+
+    "change": {
+      "type": "object",
+      "required": ["id", "kind", "targetId", "before", "after", "triggerEventId", "scope", "affectedIds"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/chgId" },
+        "kind": { "enum": ["state", "canon", "retcon", "visual", "promise"] },
+        "targetId": { "$ref": "#/$defs/anyId" },
+        "before": { "$ref": "#/$defs/text" },
+        "after": { "$ref": "#/$defs/text" },
+        "triggerEventId": { "$ref": "#/$defs/evId" },
+        "scope": { "$ref": "#/$defs/text" },
+        "affectedIds": { "$ref": "#/$defs/idList" },
+        "decisionId": { "type": "string", "pattern": "^DEC-[A-Za-z0-9_-]+$" }
+      },
+      "if": { "type": "object", "required": ["kind"], "properties": { "kind": { "const": "retcon" } } },
+      "then": { "type": "object", "required": ["decisionId"] }
+    },
+
+    "promise": {
+      "type": "object",
+      "required": ["id", "statement", "state", "history"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/promId" },
+        "statement": { "$ref": "#/$defs/text" },
+        "state": { "enum": ["Seeded", "Activated", "Pressured", "Narrowed", "Redefined", "Fulfilled", "Abandoned"] },
+        "history": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["state", "eventId"],
+            "additionalProperties": false,
+            "properties": {
+              "state": { "enum": ["Seeded", "Activated", "Pressured", "Narrowed", "Redefined", "Fulfilled", "Abandoned"] },
+              "eventId": { "$ref": "#/$defs/evId" },
+              "intermediate": { "$ref": "#/$defs/text" }
             }
-          },
-          "required": [
-            "version",
-            "anchors"
-          ]
+          }
+        },
+        "abandonedReason": { "$ref": "#/$defs/text" },
+        "affectedPromiseIds": { "type": "array", "items": { "$ref": "#/$defs/promId" } }
+      },
+      "if": { "type": "object", "required": ["state"], "properties": { "state": { "const": "Abandoned" } } },
+      "then": { "type": "object", "required": ["abandonedReason", "affectedPromiseIds"] }
+    },
+
+    "fact": {
+      "type": "object",
+      "required": ["id", "truth", "statement", "source", "confidence"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^FACT-[A-Za-z0-9_-]+$" },
+        "truth": { "enum": ["CANON", "STATE", "HISTORY", "INTENT", "HYPOTHESIS"] },
+        "statement": { "$ref": "#/$defs/text" },
+        "source": { "$ref": "#/$defs/source" },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "promotedByDecisionId": { "type": "string", "pattern": "^DEC-[A-Za-z0-9_-]+$" },
+        "verifyAt": { "$ref": "#/$defs/text" },
+        "expires": { "$ref": "#/$defs/text" }
+      },
+      "if": { "type": "object", "required": ["truth"], "properties": { "truth": { "const": "HYPOTHESIS" } } },
+      "then": { "type": "object", "required": ["verifyAt"] }
+    },
+
+    "decision": {
+      "type": "object",
+      "required": ["id", "decision", "basis", "alternatives", "consequence", "futurePressure", "verifyAt"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^DEC-[A-Za-z0-9_-]+$" },
+        "decision": { "$ref": "#/$defs/text" },
+        "basis": { "$ref": "#/$defs/text" },
+        "alternatives": { "$ref": "#/$defs/textList" },
+        "consequence": { "$ref": "#/$defs/text" },
+        "futurePressure": { "$ref": "#/$defs/text" },
+        "verifyAt": { "$ref": "#/$defs/text" }
+      }
+    },
+
+    "timeline": {
+      "type": "object",
+      "required": ["id", "label", "order"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^TL-[A-Za-z0-9_-]+$" },
+        "label": { "$ref": "#/$defs/text" },
+        "order": { "type": "integer", "minimum": 0 },
+        "anchor": { "$ref": "#/$defs/text" }
+      }
+    },
+    "holding": {
+      "type": "object",
+      "required": ["propId", "holderId", "sinceEventId"],
+      "additionalProperties": false,
+      "properties": {
+        "propId": { "$ref": "#/$defs/propId" },
+        "holderId": { "$ref": "#/$defs/charId" },
+        "sinceEventId": { "$ref": "#/$defs/evId" },
+        "untilEventId": { "$ref": "#/$defs/evId" }
+      }
+    },
+    "perspective": {
+      "type": "object",
+      "required": ["sceneId", "narratorId", "audienceKnows", "reveal"],
+      "additionalProperties": false,
+      "properties": {
+        "sceneId": { "$ref": "#/$defs/scId" },
+        "narratorId": { "$ref": "#/$defs/charId" },
+        "audienceKnows": { "$ref": "#/$defs/text" },
+        "reveal": {
+          "type": "object",
+          "required": ["eventId", "what"],
+          "additionalProperties": false,
+          "properties": {
+            "eventId": { "$ref": "#/$defs/evId" },
+            "what": { "$ref": "#/$defs/text" }
+          }
+        }
+      }
+    },
+    "resume": {
+      "type": "object",
+      "required": ["checkpointAt", "lastCompletedStep", "pendingTaskIds"],
+      "additionalProperties": false,
+      "properties": {
+        "checkpointAt": { "type": "string", "format": "date-time" },
+        "lastCompletedStep": { "$ref": "#/$defs/text" },
+        "pendingTaskIds": { "type": "array", "items": { "$ref": "#/$defs/taskId" } }
+      }
+    },
+
+    "visualDirection": {
+      "type": "object",
+      "required": ["derivedFrom", "concept", "claim", "rejected", "grammar", "lookdev", "motifs", "checks"],
+      "additionalProperties": false,
+      "properties": {
+        "derivedFrom": {
+          "type": "object",
+          "required": ["theme", "world", "emotionThesis"],
+          "additionalProperties": false,
+          "properties": {
+            "theme": { "$ref": "#/$defs/text" },
+            "world": { "$ref": "#/$defs/text" },
+            "character": { "$ref": "#/$defs/text" },
+            "emotionThesis": { "$ref": "#/$defs/text" }
+          }
+        },
+        "concept": { "$ref": "#/$defs/text" },
+        "claim": { "$ref": "#/$defs/text" },
+        "rejected": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+        "grammar": {
+          "type": "object",
+          "required": ["color", "form", "scale", "material", "light", "space", "composition", "movement"],
+          "additionalProperties": false,
+          "properties": {
+            "color": { "$ref": "#/$defs/text" },
+            "form": { "$ref": "#/$defs/text" },
+            "scale": { "$ref": "#/$defs/text" },
+            "material": { "$ref": "#/$defs/text" },
+            "light": { "$ref": "#/$defs/text" },
+            "space": { "$ref": "#/$defs/text" },
+            "composition": { "$ref": "#/$defs/text" },
+            "movement": { "$ref": "#/$defs/text" }
+          }
+        },
+        "lookdev": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["anchor", "purpose", "source", "scope"],
+            "additionalProperties": false,
+            "properties": {
+              "anchor": { "$ref": "#/$defs/text" },
+              "purpose": { "$ref": "#/$defs/text" },
+              "source": { "$ref": "#/$defs/source" },
+              "scope": { "$ref": "#/$defs/text" }
+            }
+          }
         },
         "motifs": {
           "type": "array",
           "items": {
             "type": "object",
+            "required": ["id", "meaning", "dramaticFunction"],
+            "additionalProperties": false,
             "properties": {
-              "id": {
-                "$ref": "#/$defs/Id"
-              },
-              "object": {
-                "type": "string"
-              },
-              "meaning": {
-                "type": "string",
-                "minLength": 1
-              },
-              "dramaticFunction": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "id",
-              "object",
-              "meaning"
-            ]
-          }
-        },
-        "evolution": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "stage": {
-                "type": "string"
-              },
-              "triggerId": {
-                "$ref": "#/$defs/Id"
-              },
-              "changes": {
-                "type": "string"
-              },
-              "keeps": {
-                "type": "string",
-                "minLength": 1
-              }
-            },
-            "required": [
-              "stage",
-              "triggerId",
-              "changes",
-              "keeps"
-            ]
-          }
-        },
-        "acceptance": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "criterion": {
-                "type": "string"
-              },
-              "method": {
-                "enum": [
-                  "real-media",
-                  "human",
-                  "measurement"
-                ]
-              }
-            },
-            "required": [
-              "criterion",
-              "method"
-            ]
-          },
-          "minItems": 1
-        }
-      },
-      "required": [
-        "id",
-        "thesis",
-        "derivedFrom",
-        "concept",
-        "rejects",
-        "grammar",
-        "lookdev",
-        "acceptance"
-      ]
-    },
-    "OriginalityDossier": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "hypothesis": {
-          "type": "string"
-        },
-        "genreConventions": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "choice": {
-                "type": "string"
-              },
-              "adopted": {
-                "type": "boolean"
-              },
-              "note": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "choice",
-              "adopted"
-            ]
-          }
-        },
-        "isomorphismChecks": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "against": {
-                "type": "string"
-              },
-              "verdict": {
-                "enum": [
-                  "distinct",
-                  "isomorphic-with-new-causality",
-                  "isomorphic"
-                ]
-              },
-              "dimensions": {
-                "type": "object",
-                "propertyNames": {
-                  "enum": [
-                    "mechanism",
-                    "relationship",
-                    "conflictDynamics",
-                    "infoGap",
-                    "revealPath",
-                    "causalStructure"
-                  ]
-                },
-                "additionalProperties": {
-                  "enum": [
-                    "same",
-                    "different"
-                  ]
-                }
-              },
-              "newCausality": {
-                "type": "string"
-              },
-              "reference": {
-                "type": "object",
-                "properties": {
-                  "title": {
-                    "type": "string"
-                  },
-                  "ref": {
-                    "type": "string"
-                  },
-                  "locator": {
-                    "type": "string"
+              "id": { "type": "string", "pattern": "^VM-[A-Za-z0-9_-]+$" },
+              "meaning": { "$ref": "#/$defs/text" },
+              "dramaticFunction": { "$ref": "#/$defs/text" },
+              "evolution": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["eventId", "change", "keeps"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "eventId": { "$ref": "#/$defs/evId" },
+                    "change": { "$ref": "#/$defs/text" },
+                    "keeps": { "$ref": "#/$defs/text" }
                   }
                 }
               }
+            }
+          }
+        },
+        "checks": {
+          "type": "object",
+          "required": ["design", "media"],
+          "additionalProperties": false,
+          "properties": {
+            "design": { "$ref": "#/$defs/checkState" },
+            "media": { "$ref": "#/$defs/checkState" }
+          }
+        }
+      }
+    },
+
+    "originality": {
+      "type": "object",
+      "required": ["engine", "conventions", "comparisons", "counterfactuals", "claims"],
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "type": "object",
+          "required": ["theme", "conflict", "premise", "mechanism", "thesis", "derivations", "mechanismEventIds"],
+          "additionalProperties": false,
+          "properties": {
+            "theme": { "$ref": "#/$defs/text" },
+            "conflict": { "$ref": "#/$defs/text" },
+            "premise": { "$ref": "#/$defs/text" },
+            "mechanism": { "$ref": "#/$defs/text" },
+            "thesis": { "$ref": "#/$defs/text" },
+            "derivations": {
+              "type": "object",
+              "required": ["themeToConflict", "conflictToPremise", "mechanismEffect", "thesisByCost", "endingEvent"],
+              "additionalProperties": false,
+              "properties": {
+                "themeToConflict": { "$ref": "#/$defs/text" },
+                "conflictToPremise": { "$ref": "#/$defs/text" },
+                "mechanismEffect": { "$ref": "#/$defs/text" },
+                "thesisByCost": { "$ref": "#/$defs/text" },
+                "endingEvent": { "$ref": "#/$defs/text" }
+              }
             },
-            "required": [
-              "against",
-              "verdict"
-            ]
+            "mechanismEventIds": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evId" } }
+          }
+        },
+        "conventions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "element", "class", "decision"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["genre", "relationship", "conflict", "twist", "reveal", "visual"] },
+              "element": { "$ref": "#/$defs/text" },
+              "class": { "enum": ["required", "keep", "cliche", "reinterpret", "break"] },
+              "decision": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["workRef", "dimensions", "verdict", "similarities", "differences", "addedCausality", "dramaticImpact"],
+            "additionalProperties": false,
+            "properties": {
+              "workRef": { "$ref": "#/$defs/text" },
+              "dimensions": {
+                "type": "object",
+                "required": ["mechanism", "relationship", "conflictDynamics", "infoAccess", "revealPath", "causality", "emotion"],
+                "additionalProperties": false,
+                "properties": {
+                  "mechanism": { "$ref": "#/$defs/text" },
+                  "relationship": { "$ref": "#/$defs/text" },
+                  "conflictDynamics": { "$ref": "#/$defs/text" },
+                  "infoAccess": { "$ref": "#/$defs/text" },
+                  "revealPath": { "$ref": "#/$defs/text" },
+                  "causality": { "$ref": "#/$defs/text" },
+                  "emotion": { "$ref": "#/$defs/text" }
+                }
+              },
+              "verdict": { "enum": ["surface", "genre", "mechanismSimilar", "isomorphic"] },
+              "similarities": { "$ref": "#/$defs/text" },
+              "differences": { "$ref": "#/$defs/text" },
+              "addedCausality": { "$ref": "#/$defs/text" },
+              "dramaticImpact": { "$ref": "#/$defs/text" }
+            }
           }
         },
         "counterfactuals": {
           "type": "array",
+          "allOf": [
+            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "removeMechanism" } } } },
+            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "replaceProtagonist" } } } },
+            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "changeWorldRule" } } } },
+            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "removeKeyRelation" } } } },
+            { "contains": { "type": "object", "required": ["test"], "properties": { "test": { "const": "removeChoiceAndCost" } } } }
+          ],
           "items": {
             "type": "object",
+            "required": ["test", "result", "storyStillHolds"],
+            "additionalProperties": false,
             "properties": {
-              "removed": {
-                "type": "string"
-              },
-              "storyStillWorks": {
-                "type": "boolean"
-              },
-              "note": {
-                "type": "string"
-              },
-              "kind": {
-                "enum": [
-                  "remove-mechanism",
-                  "replace-protagonist",
-                  "replace-choice",
-                  "change-condition"
-                ]
-              }
-            },
-            "required": [
-              "removed",
-              "storyStillWorks"
-            ]
+              "test": { "enum": ["removeMechanism", "replaceProtagonist", "changeWorldRule", "removeKeyRelation", "removeChoiceAndCost"] },
+              "result": { "$ref": "#/$defs/text" },
+              "storyStillHolds": { "type": "boolean" }
+            }
           }
         },
-        "alternatives": {
-          "type": "object",
-          "properties": {
-            "aDiffersFromB": {
-              "type": "boolean"
-            },
-            "sharedPremise": {
-              "type": "string"
-            },
-            "A": {
-              "type": "string"
-            },
-            "B": {
-              "type": "string"
-            },
-            "C": {
-              "type": "string"
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "summary", "decisionBasis", "mechanism", "causality", "infoGap", "thesisExpression", "audienceExperience"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "enum": ["A", "B", "C"] },
+              "summary": { "$ref": "#/$defs/text" },
+              "decisionBasis": { "$ref": "#/$defs/text" },
+              "mechanism": { "$ref": "#/$defs/text" },
+              "causality": { "$ref": "#/$defs/text" },
+              "infoGap": { "$ref": "#/$defs/text" },
+              "thesisExpression": { "$ref": "#/$defs/text" },
+              "audienceExperience": { "$ref": "#/$defs/text" },
+              "sharedPremiseBroken": { "$ref": "#/$defs/text" }
             }
           }
         },
@@ -2125,734 +988,162 @@
           "type": "array",
           "items": {
             "type": "object",
+            "required": ["statement", "level"],
+            "additionalProperties": false,
             "properties": {
-              "statement": {
-                "type": "string"
-              },
-              "level": {
-                "enum": [
-                  "verified",
-                  "inferred",
-                  "unverified"
-                ]
-              },
+              "statement": { "$ref": "#/$defs/text" },
+              "level": { "enum": ["verified", "inferred", "unverified"] },
+              "basis": { "$ref": "#/$defs/text" },
               "evidence": {
                 "type": "object",
+                "required": ["sourceUri", "locator", "verifiedBy"],
+                "additionalProperties": false,
                 "properties": {
-                  "type": {
-                    "enum": [
-                      "external-search",
-                      "corpus-compare",
-                      "human-review",
-                      "self-assessment"
-                    ]
-                  },
-                  "ref": {
-                    "type": "string"
-                  },
-                  "locator": {
-                    "type": "string",
-                    "description": "准确定位：章节/页码/时间码/URL 锚点"
-                  },
-                  "retrievedAt": {
-                    "type": "string",
-                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}"
-                  },
-                  "verifiedBy": {
-                    "type": "string",
-                    "description": "独立核验者（须不同于作者）"
-                  }
-                },
-                "required": [
-                  "type"
-                ]
+                  "sourceUri": { "type": "string", "format": "uri" },
+                  "locator": { "$ref": "#/$defs/text" },
+                  "verifiedBy": { "$ref": "#/$defs/text" },
+                  "searchedScope": { "$ref": "#/$defs/text" }
+                }
               }
             },
-            "required": [
-              "statement",
-              "level"
+            "allOf": [
+              { "if": { "type": "object", "required": ["level"], "properties": { "level": { "const": "verified" } } }, "then": { "type": "object", "required": ["evidence"] } },
+              { "if": { "type": "object", "required": ["level"], "properties": { "level": { "const": "inferred" } } }, "then": { "type": "object", "required": ["basis"] } }
             ]
           }
         }
-      },
-      "required": [
-        "id",
-        "hypothesis",
-        "genreConventions",
-        "counterfactuals",
-        "claims"
-      ]
+      }
     },
-    "CapabilityProfile": {
+
+    "capability": {
       "type": "object",
+      "required": ["id", "modality", "design", "execute", "verify", "verifiedAt", "source"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "name": {
-          "type": "string"
-        },
-        "modality": {
-          "$ref": "#/$defs/Modality"
-        },
-        "mode": {
-          "enum": [
-            "api",
-            "local-tool",
-            "manual-handoff",
-            "dry-run"
-          ]
-        },
-        "connector": {
-          "type": "object",
-          "properties": {
-            "kind": {
-              "enum": [
-                "builtin",
-                "mcp",
-                "host-tool",
-                "http",
-                "manual",
-                "none"
-              ]
-            },
-            "ref": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "kind"
-          ]
-        },
-        "inputs": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "outputs": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "references": {
-          "type": "object",
-          "properties": {
-            "supported": {
-              "type": "boolean"
-            },
-            "max": {
-              "type": "number"
-            },
-            "kinds": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "required": [
-            "supported",
-            "max",
-            "kinds"
-          ]
-        },
-        "aspects": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "duration": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "properties": {
-            "min": {
-              "type": "number"
-            },
-            "max": {
-              "type": "number"
-            },
-            "allowed": {
-              "type": "array",
-              "items": {
-                "type": "number"
-              }
-            }
-          }
-        },
-        "params": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "type": "string"
-              },
-              "type": {
-                "type": "string"
-              },
-              "required": {
-                "type": "boolean"
-              },
-              "values": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "env": {
-                "type": "string",
-                "description": "参数缺省时的环境变量名（预检按同一规则解析）"
-              }
-            },
-            "required": [
-              "name",
-              "type",
-              "required"
-            ]
-          }
-        },
+        "id": { "$ref": "#/$defs/capId" },
+        "modality": { "$ref": "#/$defs/modality" },
+        "design": { "enum": ["available", "unavailable", "unverified"] },
+        "execute": { "enum": ["available", "unavailable", "unverified"] },
+        "verify": { "enum": ["available", "unavailable", "unverified"] },
+        "connector": { "$ref": "#/$defs/text" },
+        "verifiedAt": { "type": "string", "format": "date" },
+        "source": { "$ref": "#/$defs/text" },
+        "limits": { "type": "object" }
+      },
+      "if": { "type": "object", "required": ["execute"], "properties": { "execute": { "const": "available" } } },
+      "then": { "type": "object", "required": ["connector"] }
+    },
+
+    "task": {
+      "type": "object",
+      "required": ["id", "modality", "status", "spec", "idempotencyKey"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/taskId" },
+        "modality": { "$ref": "#/$defs/modality" },
+        "capabilityId": { "$ref": "#/$defs/capId" },
+        "status": { "enum": ["draft", "preflighted", "previewed", "authorized", "submitted", "collected", "inspected", "blocked", "failed"] },
+        "spec": { "type": "object" },
+        "specHash": { "$ref": "#/$defs/text" },
+        "idempotencyKey": { "$ref": "#/$defs/text" },
+        "targetIds": { "$ref": "#/$defs/idList" },
+        "acceptance": { "$ref": "#/$defs/textList" },
         "cost": {
           "type": "object",
+          "required": ["known"],
+          "additionalProperties": false,
           "properties": {
-            "unit": {
-              "enum": [
-                "per-second",
-                "per-item",
-                "free",
-                "unknown"
-              ]
-            },
-            "rate": {
-              "type": "number",
-              "minimum": 0
-            },
-            "currency": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "unit"
-          ]
-        },
-        "async": {
-          "type": "object",
-          "properties": {
-            "polling": {
-              "type": "boolean"
-            },
-            "taskIdField": {
-              "type": "string"
-            },
-            "states": {
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
-          },
-          "required": [
-            "polling"
-          ]
-        },
-        "cancel": {
-          "type": "object",
-          "properties": {
-            "supported": {
-              "type": "boolean"
-            }
-          },
-          "required": [
-            "supported"
-          ]
-        },
-        "errors": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "class": {
-                "enum": [
-                  "transient",
-                  "permanent",
-                  "content-policy",
-                  "quota",
-                  "input-invalid",
-                  "capability-missing"
-                ]
-              },
-              "retry": {
-                "enum": [
-                  "auto",
-                  "manual",
-                  "never"
-                ]
-              },
-              "maxRetries": {
-                "type": "integer",
-                "minimum": 1
-              }
-            },
-            "required": [
-              "class",
-              "retry"
-            ]
+            "known": { "type": "boolean" },
+            "estimate": { "type": "number", "minimum": 0 },
+            "currency": { "$ref": "#/$defs/text" }
           }
-        },
-        "source": {
-          "type": "object",
-          "properties": {
-            "doc": {
-              "type": "string",
-              "minLength": 1
-            },
-            "verifiedAt": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "note": {
-              "type": "string"
-            }
-          }
-        },
-        "requiredSpec": {
-          "type": "array",
-          "items": {
-            "enum": [
-              "prompt",
-              "aspect",
-              "durationSeconds",
-              "refs"
-            ]
-          },
-          "description": "任务 spec 必填字段（预检阶段强制）"
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "modality",
-        "mode",
-        "connector",
-        "references",
-        "aspects",
-        "cost",
-        "async",
-        "cancel",
-        "errors",
-        "source"
-      ]
-    },
-    "ProductionTask": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "modality": {
-          "$ref": "#/$defs/Modality"
-        },
-        "adapterId": {
-          "$ref": "#/$defs/Id"
-        },
-        "shotId": {
-          "$ref": "#/$defs/Id"
-        },
-        "spec": {
-          "type": "object",
-          "properties": {
-            "durationSeconds": {
-              "type": "number"
-            },
-            "aspect": {
-              "type": "string"
-            },
-            "refs": {
-              "$ref": "#/$defs/IdList"
-            },
-            "params": {
-              "type": "object"
-            },
-            "quantity": {
-              "type": "number",
-              "minimum": 1
-            },
-            "prompt": {
-              "type": "string"
-            }
-          }
-        },
-        "specHash": {
-          "type": "string"
-        },
-        "status": {
-          "enum": [
-            "draft",
-            "preflighted",
-            "previewed",
-            "authorized",
-            "submitted",
-            "running",
-            "collected",
-            "inspected",
-            "failed",
-            "cancelled"
-          ]
         },
         "authorization": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "properties": {
-            "by": {
-              "type": "string"
-            },
-            "at": {
-              "type": "string"
-            },
-            "batchId": {
-              "type": "string"
-            },
-            "specHash": {
-              "type": "string"
-            },
-            "costCeiling": {
-              "type": "number",
-              "minimum": 0
-            },
-            "batchCap": {
-              "type": "number",
-              "minimum": 0
-            },
-            "currency": {
-              "type": "string"
-            },
-            "acceptedUnknownCost": {
-              "type": "boolean"
-            },
-            "acceptedUnverifiedProfile": {
-              "type": "boolean"
-            }
-          }
-        },
-        "idempotencyKey": {
-          "type": "string"
-        },
-        "externalTaskId": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "submittedAt": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "providerRequestId": {
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "cost": {
           "type": "object",
+          "required": ["by", "costCap", "specHash"],
+          "additionalProperties": false,
           "properties": {
-            "estimate": {
-              "type": "number",
-              "minimum": 0
-            },
-            "actual": {
-              "type": [
-                "number",
-                "null"
-              ]
-            },
-            "currency": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "estimate",
-            "currency"
-          ]
-        },
-        "attempt": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "retryOf": {
-          "$ref": "#/$defs/Id"
-        },
-        "retryAuthorization": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "properties": {
-            "by": {
-              "type": "string"
-            },
-            "at": {
-              "type": "string"
-            }
+            "by": { "$ref": "#/$defs/text" },
+            "costCap": { "type": "number", "minimum": 0 },
+            "acceptUnknownCost": { "type": "boolean" },
+            "specHash": { "$ref": "#/$defs/text" }
           }
         },
-        "error": {
-          "type": [
-            "object",
-            "null"
-          ],
-          "properties": {
-            "class": {
-              "enum": [
-                "transient",
-                "permanent",
-                "content-policy",
-                "quota",
-                "input-invalid",
-                "capability-missing"
-              ]
-            },
-            "message": {
-              "type": "string"
-            }
-          }
-        },
-        "outputMediaIds": {
-          "$ref": "#/$defs/IdList"
-        }
+        "externalTaskId": { "$ref": "#/$defs/text" },
+        "reason": { "$ref": "#/$defs/text" },
+        "handoffSpec": { "type": "object" }
       },
-      "required": [
-        "id",
-        "modality",
-        "adapterId",
-        "spec",
-        "specHash",
-        "status",
-        "idempotencyKey",
-        "cost",
-        "attempt"
+      "allOf": [
+        { "if": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["authorized", "submitted", "collected", "inspected"] } } }, "then": { "type": "object", "required": ["authorization", "specHash"] } },
+        { "if": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["submitted", "collected", "inspected"] } } }, "then": { "type": "object", "required": ["externalTaskId"] } },
+        { "if": { "type": "object", "required": ["status"], "properties": { "status": { "enum": ["blocked", "failed"] } } }, "then": { "type": "object", "required": ["reason"] } }
       ]
     },
-    "Media": {
+
+    "media": {
       "type": "object",
+      "required": ["id", "kind", "uri", "origin"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "taskId": {
-          "$ref": "#/$defs/Id"
-        },
-        "assetId": {
-          "$ref": "#/$defs/Id"
-        },
-        "path": {
-          "type": "string",
-          "minLength": 1
-        },
-        "sha256": {
-          "type": "string",
-          "minLength": 1
-        },
-        "bytes": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "format": {
-          "type": "object",
-          "properties": {
-            "aspect": {
-              "type": "string"
-            },
-            "width": {
-              "type": "number"
-            },
-            "height": {
-              "type": "number"
-            },
-            "durationSeconds": {
-              "type": "number"
-            },
-            "fps": {
-              "type": "number"
-            },
-            "mime": {
-              "type": "string"
-            }
-          }
-        },
-        "provenance": {
-          "type": "object",
-          "properties": {
-            "adapterId": {
-              "type": "string"
-            },
-            "specHash": {
-              "type": "string"
-            },
-            "providerRequestId": {
-              "type": [
-                "string",
-                "null"
-              ]
-            },
-            "collectedAt": {
-              "type": "string"
-            }
-          }
-        }
+        "id": { "$ref": "#/$defs/medId" },
+        "taskId": { "$ref": "#/$defs/taskId" },
+        "kind": { "enum": ["image", "video", "audio", "text"] },
+        "uri": { "$ref": "#/$defs/text" },
+        "origin": { "enum": ["generated", "captured", "supplied"] },
+        "targetIds": { "$ref": "#/$defs/idList" },
+        "createdAt": { "type": "string", "format": "date-time" }
       },
-      "required": [
-        "id",
-        "taskId",
-        "format",
-        "path",
-        "sha256"
-      ]
+      "if": { "type": "object", "required": ["origin"], "properties": { "origin": { "const": "generated" } } },
+      "then": { "type": "object", "required": ["taskId"] }
     },
-    "MediaQA": {
+
+    "mediaQA": {
       "type": "object",
+      "required": ["id", "mediaId", "result", "method", "inspector"],
+      "additionalProperties": false,
       "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "targetId": {
-          "$ref": "#/$defs/Id"
-        },
-        "verdict": {
-          "$ref": "#/$defs/Verdict"
-        },
-        "stage": {
-          "enum": [
-            "creative",
-            "story",
-            "character",
-            "visual",
-            "storyboard",
-            "asset",
-            "production",
-            "media",
-            "continuity",
-            "cut"
-          ]
-        },
-        "method": {
-          "enum": [
-            "design-check",
-            "simulation",
-            "real-media",
-            "human"
-          ]
-        },
-        "inspected": {
-          "type": "object",
-          "properties": {
-            "viewed": {
-              "type": "boolean"
-            },
-            "listened": {
-              "type": "boolean"
-            },
-            "measured": {
-              "type": "boolean"
-            }
-          }
-        },
-        "evidence": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
+        "id": { "type": "string", "pattern": "^QA-[A-Za-z0-9_-]+$" },
+        "mediaId": { "$ref": "#/$defs/medId" },
+        "result": { "$ref": "#/$defs/checkState" },
+        "method": { "enum": ["watched", "listened", "measured", "designCheck", "dryRun", "none"] },
+        "inspector": { "$ref": "#/$defs/text" },
+        "evidence": { "$ref": "#/$defs/text" },
+        "checks": { "$ref": "#/$defs/textList" }
+      },
+      "if": { "type": "object", "required": ["result"], "properties": { "result": { "const": "PASS" } } },
+      "then": { "type": "object", "required": ["evidence"], "properties": { "method": { "enum": ["watched", "listened", "measured"] } } }
+    },
+
+    "review": {
+      "type": "object",
+      "required": ["id", "gateId", "author", "reviewer", "result"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^REV-[A-Za-z0-9_-]+$" },
+        "gateId": { "$ref": "#/$defs/gateId" },
+        "author": { "$ref": "#/$defs/text" },
+        "reviewer": { "$ref": "#/$defs/text" },
+        "result": { "$ref": "#/$defs/checkState" },
+        "evidence": { "$ref": "#/$defs/text" },
         "issues": {
           "type": "array",
           "items": {
             "type": "object",
+            "required": ["location", "evidence", "impact", "minimalFix", "layer"],
+            "additionalProperties": false,
             "properties": {
-              "location": {
-                "type": "string"
-              },
-              "evidence": {
-                "type": "string"
-              },
-              "impact": {
-                "type": "string"
-              },
-              "minFix": {
-                "type": "string"
-              },
-              "layer": {
-                "type": "string"
-              },
-              "keep": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "location",
-              "evidence",
-              "impact",
-              "minFix",
-              "layer",
-              "keep"
-            ]
+              "location": { "$ref": "#/$defs/text" },
+              "evidence": { "$ref": "#/$defs/text" },
+              "impact": { "$ref": "#/$defs/text" },
+              "minimalFix": { "$ref": "#/$defs/text" },
+              "layer": { "$ref": "#/$defs/text" },
+              "keep": { "$ref": "#/$defs/text" }
+            }
           }
         }
       },
-      "required": [
-        "id",
-        "targetId",
-        "verdict",
-        "method",
-        "inspected",
-        "evidence"
-      ]
-    },
-    "Review": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "$ref": "#/$defs/Id"
-        },
-        "gateId": {
-          "type": "string"
-        },
-        "verdict": {
-          "$ref": "#/$defs/Verdict"
-        },
-        "reviewer": {
-          "type": "string",
-          "minLength": 1
-        },
-        "author": {
-          "type": "string",
-          "minLength": 1
-        },
-        "targetIds": {
-          "$ref": "#/$defs/IdList"
-        },
-        "evidence": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      },
-      "required": [
-        "gateId",
-        "verdict",
-        "reviewer",
-        "author"
-      ]
+      "if": { "type": "object", "required": ["result"], "properties": { "result": { "const": "PASS" } } },
+      "then": { "type": "object", "required": ["evidence"] }
     }
   }
 }
