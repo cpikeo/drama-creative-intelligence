@@ -1,10 +1,18 @@
 {
   "name": "drama-creative-intelligence",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "description": "Director-grade creative intelligence skill: schemas, deterministic gate validators and a production adapter runtime.",
   "license": "Apache-2.0",
   "type": "module",
-  "bin": { "dci": "runtime/dci.mjs" },
-  "scripts": { "validate": "node runtime/dci.mjs validate", "gates": "node runtime/dci.mjs gates" },
-  "engines": { "node": ">=18" }
+  "bin": {
+    "dci": "runtime/dci.mjs"
+  },
+  "scripts": {
+    "validate": "node runtime/dci.mjs validate",
+    "gates": "node runtime/dci.mjs gates",
+    "capabilities": "node runtime/dci.mjs capabilities"
+  },
+  "engines": {
+    "node": ">=18"
+  }
 }

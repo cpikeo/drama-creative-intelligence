@@ -9,6 +9,19 @@ export class AdapterError extends Error {
   }
 }
 
+/** 结果下载的安全检查：仅 https、禁止内网/回环/链路本地字面地址（不覆盖 DNS 重绑定，见 references/production-adapters.md）。 */
+export function assertSafeDownloadUrl(raw) {
+  let u;
+  try { u = new URL(raw); } catch { throw new AdapterError("input-invalid", "结果 URL 无效"); }
+  const h = u.hostname.replace(/^\[|\]$/g, "").toLowerCase();
+  const priv = /^(localhost|.*\.localhost|.*\.internal|.*\.local)$/.test(h) || /^(127|10|0)\./.test(h) || /^192\.168\./.test(h) || /^169\.254\./.test(h)
+    || /^172\.(1[6-9]|2\d|3[01])\./.test(h) || h === "::1" || /^(fc|fd|fe80)/.test(h) || h === "::";
+  if (u.protocol !== "https:" || priv) throw new AdapterError("input-invalid", `拒绝下载：仅允许公网 https 地址（${u.protocol}//${h}）`);
+  return u;
+}
+
+export const MAX_DOWNLOAD_BYTES = 100 * 1024 * 1024;
+
 export function sniff(buf) {
   if (buf.length > 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) return { ext: "png", mime: "image/png" };
   if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8) return { ext: "jpg", mime: "image/jpeg" };

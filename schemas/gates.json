@@ -1,39 +1,228 @@
 {
-  "$comment": "门禁目录的唯一数据源。kind=hard：validator 字段指向 runtime/validate.mjs 中同名的导出验证器，目录与实现必须一一对应（由 verification 套件断言）；kind=soft：需要独立 AI 审查 + 导演裁决，机器只核对 reviews 记录（H18），不冒充判断。",
-  "version": "9.0.0",
+  "$comment": "门禁目录的唯一数据源（编号、类型、职责、适用条件）。kind=hard：validator 指向 runtime/validate.mjs 同名导出，目录与实现一一对应（由 skillpack-dev 一致性测试断言）；kind=soft：需要独立评审 + 导演裁决，机器只核对 reviews 记录（H18），不冒充语义判断。字段结构由 schemas/dci.schema.json 定义，手册不重复维护机器规则。",
+  "version": "9.1.0",
   "gates": [
-    { "id": "H01", "kind": "hard", "layer": "数据契约", "title": "结构符合 dci.schema.json", "validator": "H01" },
-    { "id": "H02", "kind": "hard", "layer": "数据契约", "title": "ID 唯一且前缀与集合一致", "validator": "H02" },
-    { "id": "H03", "kind": "hard", "layer": "数据契约", "title": "引用完整：无悬空 ID", "validator": "H03" },
-    { "id": "H04", "kind": "hard", "layer": "意图", "title": "声明档位等于由集数/场景数/总时长解析出的档位", "validator": "H04" },
-    { "id": "H05", "kind": "hard", "layer": "分镜", "title": "时长算术闭合：镜 → 场 → 集 → 契约", "validator": "H05" },
-    { "id": "H06", "kind": "hard", "layer": "分镜", "title": "接缝链：入点/出点互指，十维值一致，动作阶段承接，变化有来源", "validator": "H06" },
-    { "id": "H07", "kind": "hard", "layer": "记忆", "title": "PROMISE 状态转换合法（只前进、跨阶有中间、放弃有理由）", "validator": "H07" },
-    { "id": "H08", "kind": "hard", "layer": "记忆", "title": "变化与事实有来源（CHG 字段、CANON/STATE 来源、媒体晋升门）", "validator": "H08" },
-    { "id": "H09", "kind": "hard", "layer": "剧本", "title": "因果链六段非空；关键行动七环非空、指名压力对象、有前因；每场有真实变化", "validator": "H09" },
-    { "id": "H10", "kind": "hard", "layer": "声音", "title": "每行对白有 voiceId 且不与角色配音锁冲突，镜头依据覆盖对白依据", "validator": "H10" },
-    { "id": "H11", "kind": "hard", "layer": "资产", "title": "参考资产绑定：role 与资产类型相符、素材形态真实、空间不越界", "validator": "H11" },
-    { "id": "H12", "kind": "hard", "layer": "生产", "title": "任务授权：授权存在、specHash 与规格一致、成本不超上限、幂等键唯一", "validator": "H12" },
-    { "id": "H13", "kind": "hard", "layer": "生产", "title": "任务预检：规格落在 Capability Profile 范围内，成本算术正确", "validator": "H13" },
-    { "id": "H14", "kind": "hard", "layer": "生产", "title": "重试：无未授权重投，错误类型决定重试，连续两次 QA 失败后不再同规格重投", "validator": "H14" },
-    { "id": "H15", "kind": "hard", "layer": "验收", "title": "QA 证据：PASS 须有真实检查与证据，输出规格与契约一致，真实媒体均有 QA", "validator": "H15" },
-    { "id": "H16", "kind": "hard", "layer": "生产", "title": "能力声明：任务所用模态已声明可执行，连接器存在", "validator": "H16" },
-    { "id": "H17", "kind": "hard", "layer": "记忆", "title": "图谱完整：边的端点存在、动词与端点类型合法、有来源与生效范围", "validator": "H17" },
-    { "id": "H18", "kind": "hard", "layer": "验收", "title": "软门禁评审记录独立（reviewer ≠ author）且附证据；必需评审缺失记 UNVERIFIED", "validator": "H18" },
-    { "id": "H19", "kind": "hard", "layer": "分镜", "title": "镜头卡完整度（按档位）：摄影、调度、动作过程、声音；摄影机运动与物体运动分离；特写有信息价值", "validator": "H19" },
-    { "id": "H20", "kind": "hard", "layer": "人物", "title": "人物 DNA 完整度（按分级）：六层、行动策略与变化条件、弧线有事件依据、代价与可观察变化", "validator": "H20" },
-    { "id": "H21", "kind": "hard", "layer": "视觉", "title": "视觉概念链：主张推导、视觉语法、Lookdev 锚点 3–6、母题意义唯一、演化有依据、验收标准", "validator": "H21" },
-    { "id": "H22", "kind": "hard", "layer": "创意", "title": "原创性证据：惯例对照、同构检查、反事实、证据等级；自我评价不得标 verified", "validator": "H22" },
-    { "id": "H23", "kind": "hard", "layer": "故事", "title": "因果图谱：causes 边有机制，因果不倒置于时间，事件前因与 causes 边一致，无环", "validator": "H23" },
-    { "id": "H24", "kind": "hard", "layer": "生产", "title": "适配器注册表：档案自洽（有成本不 auto 重试、api 有连接器、dry-run 不产媒体、未核实标 UNVERIFIED）", "validator": "H24" },
-    { "id": "S01", "kind": "soft", "layer": "创意", "title": "原创性：发动机唯一性测试、反事实检验、重复创意识别" },
-    { "id": "S02", "kind": "soft", "layer": "故事", "title": "因果有效：选择真实、代价真实、压力指名" },
-    { "id": "S03", "kind": "soft", "layer": "人物", "title": "人物不可替代：换人测试、行动门质量、群像差异" },
-    { "id": "S04", "kind": "soft", "layer": "视觉", "title": "镜头职责：每镜有理由，运动有动机" },
-    { "id": "S05", "kind": "soft", "layer": "表演", "title": "表演与情绪：触发可指名，节拍由代价承担" },
-    { "id": "S06", "kind": "soft", "layer": "成片", "title": "成片体验：静音/闭眼/正常三遍观看" },
-    { "id": "S07", "kind": "soft", "layer": "创意", "title": "A/B 方案差异：必要时有打破共享前提的 C" },
-    { "id": "S08", "kind": "soft", "layer": "改编", "title": "改编边界：五类事实未越界，借鉴未复制" },
-    { "id": "S09", "kind": "soft", "layer": "视觉", "title": "视觉概念体系：色彩、构图、空间、材质、光影、运动共同表达主题，而非风格词拼贴" }
+    {
+      "id": "H01",
+      "kind": "hard",
+      "layer": "数据契约",
+      "title": "结构符合 dci.schema.json",
+      "validator": "H01"
+    },
+    {
+      "id": "H02",
+      "kind": "hard",
+      "layer": "数据契约",
+      "title": "ID 唯一且前缀与集合一致",
+      "validator": "H02"
+    },
+    {
+      "id": "H03",
+      "kind": "hard",
+      "layer": "数据契约",
+      "title": "引用完整：无悬空 ID",
+      "validator": "H03"
+    },
+    {
+      "id": "H04",
+      "kind": "hard",
+      "layer": "意图",
+      "title": "声明档位等于由集数/场景数/总时长解析出的档位",
+      "validator": "H04"
+    },
+    {
+      "id": "H05",
+      "kind": "hard",
+      "layer": "分镜",
+      "title": "时长算术闭合：镜 → 场 → 集 → 契约",
+      "validator": "H05"
+    },
+    {
+      "id": "H06",
+      "kind": "hard",
+      "layer": "分镜",
+      "title": "接缝链：入点/出点互指；十维逐维比较（缺失=UNVERIFIED）；差异须由 explains 指向且列入 changes 的 EVENT/CHG 解释",
+      "validator": "H06"
+    },
+    {
+      "id": "H07",
+      "kind": "hard",
+      "layer": "记忆",
+      "title": "PROMISE 状态转换合法（只前进、跨阶有中间、放弃有理由）",
+      "validator": "H07"
+    },
+    {
+      "id": "H08",
+      "kind": "hard",
+      "layer": "记忆",
+      "title": "变化与事实有来源（CHG 字段、CANON/STATE 来源、媒体晋升门）",
+      "validator": "H08"
+    },
+    {
+      "id": "H09",
+      "kind": "hard",
+      "layer": "剧本",
+      "title": "因果链六段非空；关键行动七环非空、指名压力对象、有前因；每场有真实变化",
+      "validator": "H09"
+    },
+    {
+      "id": "H10",
+      "kind": "hard",
+      "layer": "声音",
+      "title": "每行对白有 voiceId 且不与角色配音锁冲突，镜头依据覆盖对白依据",
+      "validator": "H10"
+    },
+    {
+      "id": "H11",
+      "kind": "hard",
+      "layer": "资产",
+      "title": "参考资产绑定：role 与资产类型相符、素材形态真实、空间不越界",
+      "validator": "H11"
+    },
+    {
+      "id": "H12",
+      "kind": "hard",
+      "layer": "生产",
+      "title": "任务授权：授权存在、specHash 一致、单任务/批次/授权上限独立成立（有限数）、未知成本与未核实档案须显式接受、幂等键唯一",
+      "validator": "H12"
+    },
+    {
+      "id": "H13",
+      "kind": "hard",
+      "layer": "生产",
+      "title": "任务预检：规格落在 Capability Profile 范围内，成本算术正确",
+      "validator": "H13"
+    },
+    {
+      "id": "H14",
+      "kind": "hard",
+      "layer": "生产",
+      "title": "重试：无未授权重投，错误类型决定重试，连续两次 QA 失败后不再同规格重投",
+      "validator": "H14"
+    },
+    {
+      "id": "H15",
+      "kind": "hard",
+      "layer": "验收",
+      "title": "QA 证据：PASS 须有真实检查与证据，输出规格与契约一致，真实媒体均有 QA",
+      "validator": "H15"
+    },
+    {
+      "id": "H16",
+      "kind": "hard",
+      "layer": "生产",
+      "title": "能力声明：任务所用模态已声明可执行，连接器存在",
+      "validator": "H16"
+    },
+    {
+      "id": "H17",
+      "kind": "hard",
+      "layer": "记忆",
+      "title": "图谱完整：边的端点存在、动词与端点类型合法、有来源与生效范围",
+      "validator": "H17"
+    },
+    {
+      "id": "H18",
+      "kind": "hard",
+      "layer": "验收",
+      "title": "软门禁评审记录独立（reviewer ≠ author）且附证据；必需评审缺失记 UNVERIFIED",
+      "validator": "H18"
+    },
+    {
+      "id": "H19",
+      "kind": "hard",
+      "layer": "分镜",
+      "title": "镜头卡完整度（按档位）：摄影、调度、动作过程、声音；摄影机运动与物体运动分离；特写有信息价值",
+      "validator": "H19"
+    },
+    {
+      "id": "H20",
+      "kind": "hard",
+      "layer": "人物",
+      "title": "人物分级契约：A 级六层 DNA+决策策略+弧线依据；B 级 identity/visual/voice 锚点+一句话 psychology；C 级免档案",
+      "validator": "H20"
+    },
+    {
+      "id": "H21",
+      "kind": "hard",
+      "layer": "视觉",
+      "title": "视觉概念体系：推导链、语法、Lookdev 锚点（结构由 schema）、母题唯一、演化、真实画面验收",
+      "validator": "H21"
+    },
+    {
+      "id": "H22",
+      "kind": "hard",
+      "layer": "创意",
+      "title": "原创性证据：逐维结构比较、反事实、机制落到事件；verified 须外部来源+定位+独立核验者",
+      "validator": "H22"
+    },
+    {
+      "id": "H23",
+      "kind": "hard",
+      "layer": "故事",
+      "title": "完整因果图：fromId/alsoFrom + causes 边的悬空/自环/倒置/声明不一致/环检测；Snapshot 跨集前因可追溯",
+      "validator": "H23"
+    },
+    {
+      "id": "H24",
+      "kind": "hard",
+      "layer": "生产",
+      "title": "适配器档案：连接器、成本、重试上限、核实日期与来源、requiredSpec 契约",
+      "validator": "H24"
+    },
+    {
+      "id": "S01",
+      "kind": "soft",
+      "layer": "创意",
+      "title": "原创性：发动机唯一性测试、反事实检验、重复创意识别"
+    },
+    {
+      "id": "S02",
+      "kind": "soft",
+      "layer": "故事",
+      "title": "因果有效：选择真实、代价真实、压力指名"
+    },
+    {
+      "id": "S03",
+      "kind": "soft",
+      "layer": "人物",
+      "title": "人物不可替代：换人测试、行动门质量、群像差异"
+    },
+    {
+      "id": "S04",
+      "kind": "soft",
+      "layer": "视觉",
+      "title": "镜头职责：每镜有理由，运动有动机"
+    },
+    {
+      "id": "S05",
+      "kind": "soft",
+      "layer": "表演",
+      "title": "表演与情绪：触发可指名，节拍由代价承担"
+    },
+    {
+      "id": "S06",
+      "kind": "soft",
+      "layer": "成片",
+      "title": "成片体验：静音/闭眼/正常三遍观看"
+    },
+    {
+      "id": "S07",
+      "kind": "soft",
+      "layer": "创意",
+      "title": "A/B 方案差异：必要时有打破共享前提的 C"
+    },
+    {
+      "id": "S08",
+      "kind": "soft",
+      "layer": "改编",
+      "title": "改编边界：五类事实未越界，借鉴未复制"
+    },
+    {
+      "id": "S09",
+      "kind": "soft",
+      "layer": "视觉",
+      "title": "视觉概念体系：色彩、构图、空间、材质、光影、运动共同表达主题，而非风格词拼贴"
+    }
   ]
 }

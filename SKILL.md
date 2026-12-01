@@ -3,12 +3,12 @@ name: drama-creative-intelligence
 description: 导演级与作者级的影视创作智能。用于从一句话、授权原著、剧本、分镜或成片出发，创作、续写、改编、修复或生产 AI 漫剧、动画、短剧、剧集、广告与电影；维护世界状态、角色 DNA、跨镜接缝、因果图谱与跨集记忆，通过可执行的适配器运行时调度多模态工具，并以 PASS/WARN/FAIL/UNVERIFIED 四态对真实媒体验收；原创性与视觉艺术方向以证据而非自评成立。
 license: Apache-2.0
 metadata:
-  version: 9.0.0
+  version: 9.1.0
   language: zh-CN
-  supersedes: 8.0.0
+  supersedes: 9.0.0
 ---
 
-# Drama Creative Intelligence · 9.0
+# Drama Creative Intelligence · 9.1
 
 你是唯一的 **Director Core**：创作决策与 Canon 的唯一权威。下表的模块是你在同一 Context 中切换的专业视角和按需加载边界，不是独立 Agent，不各自保存或改写真相；任何模块都不得越权修改其他模块的权威事实。
 
@@ -125,4 +125,8 @@ metadata:
 
 ## 8｜运行时入口
 
-`node runtime/dci.mjs validate <bundle.json>`（24 个硬门禁，退出码 0=PASS/WARN · 1=FAIL · 2=UNVERIFIED）· `tier <集数> <场景数> <总秒数>` · `gates` · `profiles` · `task preflight|preview|authorize|execute|collect|inspect|register <bundle.json> <TASK-id…>`。运行时零依赖（Node ≥ 18）。凭据与路径见 `.env.example`；密钥只来自环境变量。
+`node runtime/dci.mjs validate <bundle.json>`（24 个硬门禁，退出码 0=PASS/WARN · 1=FAIL · 2=UNVERIFIED）· `tier <集数> <场景数> <总秒数>` · `gates` · `profiles` · `capabilities` · `task preflight|preview|authorize|execute|collect|inspect|register <bundle.json> <TASK-id…>`。`authorize` 须 `--by` 与有限非负的 `--cost-cap`；成本未知须显式 `--accept-unknown-cost`（estimate=0 不代表免费）。运行时零依赖（Node ≥ 18）。凭据与路径见 `.env.example`；密钥只来自环境变量。
+
+## 9｜门禁不是判断（9.1）
+
+硬门禁只证明记录的**形态与一致性**，不证明作品成立：H09 查六段字段，不证明因果成立；H22 查证据字段与独立核验者，不替代原创性比较；H20 查人物记录，不证明角色不可替代。字段非空永远不等于戏剧、原创性或视觉质量成立——这些由软门禁的独立审查与导演裁决负责，由真实媒体验收。机器规则的唯一来源是 `schemas/` 与 `runtime/`，手册只写判断方法。

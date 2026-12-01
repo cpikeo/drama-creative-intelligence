@@ -1,4 +1,4 @@
-# drama-creative-intelligence v9.0.0
+# drama-creative-intelligence v9.1.0
 
 导演级与作者级的影视创作智能。从一句话、授权原著、剧本、分镜或成片出发，创作、续写、改编、修复或生产 AI 漫剧、动画、短剧、剧集、广告与电影；以统一数据契约、24 个确定性硬门禁和可执行的适配器运行时，把导演决策完整传递、执行并验收。
 
@@ -14,11 +14,11 @@
 | `references/production-adapters.md` | 能力档案、八步生命周期、内置适配器与恢复规则（按需） |
 | `references/quality-gates.md` | 软硬门禁、四态、质量链与独立审查（按需） |
 | `references/presentation.md` | 派生展示：提案、Lookbook、deck（按需） |
-| `schemas/dci.schema.json` | 数据契约（dci/9.0）：Project → … → Snapshot 全实体 |
+| `schemas/dci.schema.json` | 数据契约（dci/9.1，契约方言 dci-schema-subset）：Project → … → Snapshot 全实体 |
 | `schemas/gates.json` | 门禁目录：每个硬门禁指向同名验证器 |
 | `schemas/tier-rule.json` | 档位判据（T0/T1/T2）与按需模块 |
 | `runtime/dci.mjs` | 命令行：validate · tier · gates · profiles · task |
-| `runtime/validate.mjs` | 24 个硬门禁验证器与迷你 Schema 校验 |
+| `runtime/validate.mjs` | 24 个硬门禁验证器与迷你 Schema 校验（仅支持方言内关键字，其余在加载阶段报错） |
 | `runtime/production.mjs` | 生产生命周期：预检、预览、授权、执行、收集、检查 |
 | `runtime/profiles.json` | 内置 Capability Profile（Adapter Registry 的数据入口） |
 | `runtime/adapters/registry.mjs` | 适配器注册表与档案合并 |
@@ -40,9 +40,10 @@
 
 ```
 node runtime/dci.mjs validate project.json
+node runtime/dci.mjs capabilities        # 各模态的设计/执行/验证真实状态
 node runtime/dci.mjs task preflight project.json TASK-1
 node runtime/dci.mjs task preview project.json TASK-1
-node runtime/dci.mjs task authorize project.json TASK-1 --by 导演 --cost-cap 0.04
+node runtime/dci.mjs task authorize project.json TASK-1 --by 导演 --cost-cap 0.04   # 成本未知另加 --accept-unknown-cost
 node runtime/dci.mjs task execute project.json TASK-1
 node runtime/dci.mjs task inspect project.json TASK-1
 ```

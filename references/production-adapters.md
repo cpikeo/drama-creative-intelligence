@@ -46,7 +46,7 @@
 
 ## 6｜密钥与授权边界
 
-API 密钥只存在于宿主/服务端环境变量，不写入项目文件、版本或日志。生产授权记录属于项目，密钥不属于。未经授权的付费任务一律阻断；授权中的成本上限小于预估成本时阻断。
+API 密钥只存在于宿主/服务端环境变量，不写入项目文件、版本或日志。生产授权记录属于项目，密钥不属于。未经授权的付费任务一律阻断；`costCap` 必须是有限非负数（NaN / Infinity / 缺失均拒绝）；批次总成本、单任务成本（`--task-cap`）、授权上限各自独立检查；成本未知（档案无法推算）时 estimate=0 不代表免费，须显式 `--accept-unknown-cost`；`execute` 前重新核对规格哈希、批次成员与总额、预检与幂等键，任何一项不符即阻断。结果下载只允许公网 https，档案之外的 spec 字段与参数被预检拒绝。
 
 ## 7｜内置运行时与适配器（`runtime/`）
 
@@ -58,6 +58,6 @@ API 密钥只存在于宿主/服务端环境变量，不写入项目文件、版
 | `dry-run` | 任意 | dry-run | 只验证流程，不产媒体，恒为 UNVERIFIED | 流程已验证 |
 
 - **没有内置视频/TTS/音乐 API 适配器**：这些模态用 `manual-handoff`，或由宿主提供 mcp / host-tool / http 连接器并附带带核实日期的档案；没有连接器即 `capability-missing`（BLOCK）。不为凑数量制造空壳。
-- **生命周期命令**：`task preflight → preview → authorize --by --cost-cap → execute → collect → inspect`；`register` 用于交接结果。授权按 `specHash` 绑定，规格任一字段变化即回到 draft 并清除授权；成本上限低于批次预估即阻断；成本未知或档案未核实且有费用的任务，须 `--accept-unverified-profile` 显式接受。
+- **生命周期命令**：`task preflight → preview → authorize --by --cost-cap [--task-cap] [--accept-unknown-cost] → execute → collect → inspect`；`register` 用于交接结果。授权按 `specHash` 绑定，规格任一字段变化即回到 draft 并清除授权；成本上限低于批次预估即阻断；成本未知或档案未核实且有费用的任务，须 `--accept-unverified-profile` 显式接受。
 - **断点恢复**：`execute` 先把状态落盘为 `submitted` 再调用外部服务；崩溃后 `collect` 只收集结果，同步任务无结果则返回 `needs-manual-resolution`，不自动重投；重投必须新建 `retryOf` 任务并重新授权。
 - **Inspect 的边界**：运行时只记录**测得**的事实（字节、哈希、像素/时长/画幅、响度）。测量不等于观看：未观看/未聆听的 MEDIA QA 恒为 UNVERIFIED，画幅与契约不符则 FAIL；PASS 只能由真实观看/聆听（`viewed/listened`）与证据产生。

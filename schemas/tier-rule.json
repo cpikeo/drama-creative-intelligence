@@ -1,6 +1,6 @@
 {
   "$comment": "档位判据的唯一数据源。SKILL.md §5、references/memory-continuity.md §1 与 runtime/validate.mjs 的档位解析器均引用本文件，不得在别处重述阈值。",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "T0": {
     "episodes": 1,
     "scenes": 1,

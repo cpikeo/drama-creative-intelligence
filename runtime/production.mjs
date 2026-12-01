@@ -2,7 +2,7 @@
 // 状态写回 bundle（单一事实）。写前日志：提交前先落盘 submitted，崩溃后只收集、不盲目重投。
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import { basename, dirname, extname, isAbsolute, join, resolve } from "node:path";
+import { basename, dirname, extname, join, resolve, sep } from "node:path";
 import { AdapterError, imageSize, measureLoudness, probeMedia, ratioString, sniff } from "./adapters/common.mjs";
 import { adapterFor, allProfiles } from "./adapters/registry.mjs";
 
@@ -24,13 +24,15 @@ export function aspectMatches(a, b, tol = 0.02) {
   return x !== null && y !== null && Math.abs(x - y) / y <= tol;
 }
 
-/** 成本算术：返回 number，未知返回 null。 */
+/** 成本算术：返回有限 number；未知（含任何非有限输入）返回 null。 */
 export function costOf(profile, task) {
   const q = task.spec?.quantity ?? 1;
-  switch (profile.cost.unit) {
+  const rate = profile?.cost?.rate;
+  if (!Number.isFinite(q)) return null;
+  switch (profile?.cost?.unit) {
     case "free": return 0;
-    case "per-item": return profile.cost.rate === undefined ? null : profile.cost.rate * q;
-    case "per-second": return profile.cost.rate === undefined || task.spec?.durationSeconds === undefined ? null : profile.cost.rate * task.spec.durationSeconds * q;
+    case "per-item": return Number.isFinite(rate) ? rate * q : null;
+    case "per-second": return Number.isFinite(rate) && Number.isFinite(task.spec?.durationSeconds) ? rate * task.spec.durationSeconds * q : null;
     default: return null;
   }
 }
@@ -41,13 +43,22 @@ function refInfo(bundle, id) {
   return a ? { kind: a.kind, real: a.status === "REF" || a.status === "MEDIA" } : null;
 }
 
-/** 对照 Profile 逐项预检。返回 [{sev:'fail'|'unverified'|'warn', msg}]。 */
-export function preflightTask(bundle, task, profile) {
+/**
+ * 对照 Profile 逐项预检。返回 [{sev:'fail'|'unverified'|'warn', msg}]。
+ * opts.env：执行环境；提供时按 profile.params[].env 解析环境变量回退，缺失即 fail；未提供（静态检查）则记 unverified。
+ */
+export function preflightTask(bundle, task, profile, { env } = {}) {
   const out = [];
   const add = (sev, msg) => out.push({ sev, msg });
   if (!profile) { add("fail", `适配器档案 ${task.adapterId} 不存在`); return out; }
   if (profile.modality !== task.modality) add("fail", `模态 ${task.modality} 与档案 ${profile.modality} 不符`);
   const s = task.spec ?? {};
+  for (const k of profile.requiredSpec ?? []) {
+    const v = s[k];
+    const ok = k === "prompt" ? typeof v === "string" && v.trim().length > 0 : k === "refs" ? Array.isArray(v) && v.length > 0 : v !== undefined && v !== null && v !== "";
+    if (!ok) add("fail", `缺少必填 spec.${k}`);
+  }
+  if (s.quantity !== undefined && !(Number.isInteger(s.quantity) && s.quantity >= 1)) add("fail", "spec.quantity 须为 ≥1 的整数");
   if (profile.aspects.length) {
     if (!s.aspect) add("fail", "缺少 spec.aspect");
     else if (!profile.aspects.includes(s.aspect)) add("fail", `画幅 ${s.aspect} 不在档案支持范围 [${profile.aspects}]`);
@@ -56,6 +67,7 @@ export function preflightTask(bundle, task, profile) {
   if (profile.duration) {
     const d = s.durationSeconds;
     if (d === undefined) add("fail", "缺少 spec.durationSeconds");
+    else if (!Number.isFinite(d) || d <= 0) add("fail", `时长 ${d} 非法`);
     else if (profile.duration.allowed && !profile.duration.allowed.includes(d)) add("fail", `时长 ${d}s 不在允许值 [${profile.duration.allowed}]`);
     else if ((profile.duration.min !== undefined && d < profile.duration.min) || (profile.duration.max !== undefined && d > profile.duration.max)) add("fail", `时长 ${d}s 超出 [${profile.duration.min ?? "-"}, ${profile.duration.max ?? "-"}]`);
   }
@@ -70,15 +82,29 @@ export function preflightTask(bundle, task, profile) {
       if (profile.references.kinds.length && !profile.references.kinds.includes(info.kind)) add("fail", `参考 ${id} 类型 ${info.kind} 不在 [${profile.references.kinds}]`);
     }
   }
+  const declared = new Set((profile.params ?? []).map((p) => p.name));
+  for (const k of Object.keys(s.params ?? {})) if (!declared.has(k)) add("fail", `参数 ${k} 未在档案 params 中声明（适配器不会使用它）`);
   for (const p of profile.params ?? []) {
-    const v = s.params?.[p.name];
-    if (p.required && (v === undefined || v === "")) add("fail", `缺少必填参数 ${p.name}`);
-    if (v !== undefined && p.values && !p.values.includes(String(v))) add("fail", `参数 ${p.name}=${v} 不在 [${p.values}]`);
+    let v = s.params?.[p.name];
+    if ((v === undefined || v === "") && p.env) {
+      if (env) v = env[p.env] || undefined;
+      else if (p.required) { add("unverified", `参数 ${p.name} 须由环境变量 ${p.env} 在执行时提供，静态检查无法验证`); continue; }
+    }
+    if (p.required && (v === undefined || v === "")) add("fail", `缺少必填参数 ${p.name}${p.env ? `（或设置环境变量 ${p.env}）` : ""}`);
+    if (v !== undefined && v !== "") {
+      if (p.type === "number" && !(typeof v === "number" && Number.isFinite(v))) add("fail", `参数 ${p.name} 须为有限数字`);
+      if (p.type === "string" && typeof v !== "string") add("fail", `参数 ${p.name} 须为字符串`);
+      if (p.values && !p.values.includes(String(v))) add("fail", `参数 ${p.name}=${v} 不在 [${p.values}]`);
+    }
   }
-  const c = costOf(profile, task);
-  if (c === null) add("unverified", "成本未知：无法校验成本上限");
-  else if (Math.abs(c - task.cost.estimate) > 1e-6) add("fail", `成本算术不符：档案推算 ${c}，任务写 ${task.cost.estimate}`);
-  if (profile.cost.currency && task.cost.currency !== profile.cost.currency) add("fail", `币种 ${task.cost.currency} ≠ 档案 ${profile.cost.currency}`);
+  const est = task.cost?.estimate;
+  if (!Number.isFinite(est) || est < 0) add("fail", "cost.estimate 须为有限的非负数");
+  else {
+    const c = costOf(profile, task);
+    if (c === null) add("unverified", "成本未知：无法校验成本上限；授权须显式 acceptUnknownCost（estimate=0 不代表免费）");
+    else if (Math.abs(c - est) > 1e-6) add("fail", `成本算术不符：档案推算 ${c}，任务写 ${est}`);
+  }
+  if (profile.cost.currency && task.cost?.currency !== profile.cost.currency) add("fail", `币种 ${task.cost?.currency} ≠ 档案 ${profile.cost.currency}`);
   if (!profile.source?.verifiedAt) add("unverified", `档案 ${profile.id} 未核实（verifiedAt 为空）`);
   return out;
 }
@@ -98,10 +124,12 @@ export function makeCtx(bundle, bundlePath, opts = {}) {
     timeoutMs: opts.timeoutMs,
     rootDir,
     now: opts.now ?? (() => new Date().toISOString()),
+    /** 只解析项目根目录内的文件；越界路径（.. / 绝对路径指向根外）视为不存在。 */
     mediaPath(id) {
       const m = bundle.media?.find((x) => x.id === id);
-      if (!m) return null;
-      const p = isAbsolute(m.path) ? m.path : join(rootDir, m.path);
+      if (!m || typeof m.path !== "string") return null;
+      const p = resolve(rootDir, m.path);
+      if (p !== rootDir && !p.startsWith(rootDir + sep)) return null;
       return existsSync(p) ? p : null;
     },
   };
@@ -124,11 +152,11 @@ export function refreshHash(task) {
   return task;
 }
 
-export function preflight(bundle, ids) {
+export function preflight(bundle, ids, { env } = {}) {
   const profiles = allProfiles(bundle);
   return ids.map((id) => {
     const t = refreshHash(getTask(bundle, id));
-    const findings = preflightTask(bundle, t, profiles.get(t.adapterId));
+    const findings = preflightTask(bundle, t, profiles.get(t.adapterId), { env });
     const blocked = findings.some((f) => f.sev === "fail");
     if (!blocked && t.status === "draft") t.status = "preflighted";
     return { id, ok: !blocked, findings, status: t.status };
@@ -140,41 +168,77 @@ export function batchIdOf(tasks) {
 }
 
 /** 预览：展示给创作者的内容 = 将执行的内容。 */
-export function preview(bundle, ids) {
+export function preview(bundle, ids, { env } = {}) {
   const profiles = allProfiles(bundle);
   const tasks = ids.map((id) => refreshHash(getTask(bundle, id)));
   const rows = tasks.map((t) => {
     const p = profiles.get(t.adapterId);
-    const f = preflightTask(bundle, t, p);
+    const f = preflightTask(bundle, t, p, { env });
     if (f.some((x) => x.sev === "fail")) throw new Error(`${t.id} 预检未通过：${f.filter((x) => x.sev === "fail").map((x) => x.msg).join("；")}`);
     if (rank(t.status) < rank("preflighted")) t.status = "preflighted";
     if (t.status === "preflighted") t.status = "previewed";
-    return { id: t.id, modality: t.modality, adapter: t.adapterId, mode: p.mode, specHash: t.specHash, estimate: t.cost.estimate, currency: t.cost.currency, caveats: f.filter((x) => x.sev !== "warn").map((x) => x.msg) };
+    return { id: t.id, modality: t.modality, adapter: t.adapterId, mode: p.mode, specHash: t.specHash, estimate: t.cost.estimate, currency: t.cost.currency, costKnown: costOf(p, t) !== null, caveats: f.filter((x) => x.sev !== "warn").map((x) => x.msg) };
   });
   const total = rows.reduce((a, r) => a + r.estimate, 0);
-  return { batchId: batchIdOf(tasks), tasks: rows, total, currency: rows[0]?.currency ?? "CNY" };
+  return { batchId: batchIdOf(tasks), tasks: rows, total, currency: rows[0]?.currency ?? "CNY", unknownCost: rows.filter((r) => !r.costKnown).map((r) => r.id) };
 }
 
-/** 授权：只覆盖明确列出的批次；成本上限小于预估即阻断；未核实档案的付费任务须显式接受。 */
-export function authorize(bundle, ids, { by, costCap, acceptUnverifiedProfile = false, now = () => new Date().toISOString() }) {
-  if (!by) throw new Error("授权人 by 必填");
-  if (typeof costCap !== "number") throw new Error("costCap 必填（批次成本上限）");
+const EPS = 1e-9;
+const finiteNonNeg = (x) => typeof x === "number" && Number.isFinite(x) && x >= 0;
+
+/** 授权：批次总成本、单任务成本、授权上限各自独立检查；NaN/Infinity/负数一律拒绝；成本未知或档案未核实须显式接受。 */
+export function authorize(bundle, ids, { by, costCap, taskCap, acceptUnverifiedProfile = false, acceptUnknownCost = false, env, now = () => new Date().toISOString() }) {
+  if (typeof by !== "string" || !by.trim()) throw new Error("授权人 by 必填");
+  if (!finiteNonNeg(costCap)) throw new Error("costCap 必须是有限的非负数（NaN / Infinity / 缺失均拒绝）");
+  if (taskCap !== undefined && !finiteNonNeg(taskCap)) throw new Error("taskCap 必须是有限的非负数");
+  if (!Array.isArray(ids) || ids.length === 0) throw new Error("须明确列出待授权任务");
+  if (new Set(ids).size !== ids.length) throw new Error("待授权任务列表含重复项");
   const profiles = allProfiles(bundle);
   const tasks = ids.map((id) => refreshHash(getTask(bundle, id)));
   for (const t of tasks) if (t.status !== "previewed") throw new Error(`${t.id} 状态为 ${t.status}，必须先完成 Preview（规格变更会使其回到 draft）`);
-  const total = tasks.reduce((a, t) => a + t.cost.estimate, 0);
-  if (costCap < total - 1e-9) throw new Error(`成本上限 ${costCap} 小于批次预估 ${total}，阻断`);
   for (const t of tasks) {
     const p = profiles.get(t.adapterId);
-    if (t.cost.estimate > 0 && !p.source?.verifiedAt && !acceptUnverifiedProfile) throw new Error(`${t.id} 使用未核实档案 ${p.id} 且产生费用；须显式 acceptUnverifiedProfile`);
-    if (preflightTask(bundle, t, p).some((f) => f.sev === "fail")) throw new Error(`${t.id} 预检未通过`);
+    const bad = preflightTask(bundle, t, p, { env }).filter((f) => f.sev === "fail");
+    if (bad.length) throw new Error(`${t.id} 预检未通过：${bad.map((f) => f.msg).join("；")}`);
+    const est = t.cost.estimate;
+    if (!finiteNonNeg(est)) throw new Error(`${t.id} cost.estimate 非法`);
+    if (costOf(p, t) === null && !acceptUnknownCost) throw new Error(`${t.id} 成本未知（档案无法推算）：须显式 acceptUnknownCost；estimate=0 不代表免费`);
+    if (est > 0 && !p.source?.verifiedAt && !acceptUnverifiedProfile) throw new Error(`${t.id} 使用未核实档案 ${p.id} 且产生费用；须显式 acceptUnverifiedProfile`);
+    if (taskCap !== undefined && est > taskCap + EPS) throw new Error(`${t.id} 预估 ${est} 超过单任务上限 ${taskCap}，阻断`);
   }
+  const total = tasks.reduce((a, t) => a + t.cost.estimate, 0);
+  if (!Number.isFinite(total)) throw new Error("批次总成本不是有限数，阻断");
+  if (total > costCap + EPS) throw new Error(`成本上限 ${costCap} 小于批次预估 ${total}，阻断`);
   const batchId = batchIdOf(tasks);
   for (const t of tasks) {
-    t.authorization = { by, at: now(), batchId, specHash: t.specHash, costCeiling: t.cost.estimate, batchCap: costCap };
+    const p = profiles.get(t.adapterId);
+    t.authorization = {
+      by: by.trim(), at: now(), batchId, specHash: t.specHash, costCeiling: taskCap ?? t.cost.estimate, batchCap: costCap, currency: t.cost.currency,
+      acceptedUnknownCost: costOf(p, t) === null, acceptedUnverifiedProfile: t.cost.estimate > 0 && !p.source?.verifiedAt,
+    };
     t.status = "authorized";
   }
   return { batchId, total, costCap, tasks: ids };
+}
+
+/** 执行前重新核对授权：规格哈希、单任务上限、批次成员与总额、未知成本与未核实档案的显式接受。返回错误列表。 */
+export function verifyAuthorization(bundle, task, profile) {
+  const a = task.authorization, errs = [];
+  if (!a) return ["没有授权记录"];
+  if (a.specHash !== specHashOf(task) || task.specHash !== a.specHash) errs.push("授权 specHash 与当前规格不一致");
+  if (!finiteNonNeg(a.costCeiling)) errs.push("授权缺少有效的 costCeiling");
+  if (!finiteNonNeg(a.batchCap)) errs.push("授权缺少有效的 batchCap");
+  const est = task.cost?.estimate;
+  if (!finiteNonNeg(est)) errs.push("cost.estimate 非法");
+  else if (finiteNonNeg(a.costCeiling) && est > a.costCeiling + EPS) errs.push("预估成本超过单任务授权上限");
+  const members = (bundle.tasks ?? []).filter((t) => t.authorization?.batchId === a.batchId);
+  if (batchIdOf(members) !== a.batchId) errs.push("批次成员或规格已变化，授权批次不再匹配，须重新授权");
+  const total = members.reduce((x, t) => x + (finiteNonNeg(t.cost?.estimate) ? t.cost.estimate : NaN), 0);
+  if (!Number.isFinite(total)) errs.push("批次总成本不是有限数");
+  else if (finiteNonNeg(a.batchCap) && total > a.batchCap + EPS) errs.push(`批次总成本 ${total} 超过批次上限 ${a.batchCap}`);
+  if (costOf(profile, task) === null && a.acceptedUnknownCost !== true) errs.push("成本未知且授权未显式接受");
+  if (finiteNonNeg(est) && est > 0 && !profile.source?.verifiedAt && a.acceptedUnverifiedProfile !== true) errs.push("付费任务使用未核实档案且授权未显式接受");
+  return errs;
 }
 
 async function measureOutput(abs, o, ctx) {
@@ -218,11 +282,17 @@ export async function execute(bundle, id, ctx, save = () => {}) {
   const task = getTask(bundle, id);
   if (rank(task.status) >= rank("submitted")) return { action: "already-submitted", status: task.status, hint: "使用 collect；重投须新建 retryOf 任务并重新授权" };
   if (task.status !== "authorized") throw new Error(`${id} 状态 ${task.status}，未授权不得执行`);
-  const a = task.authorization;
-  if (!a || a.specHash !== specHashOf(task) || task.specHash !== a.specHash) { task.authorization = null; task.status = "draft"; throw new Error(`${id} 授权已失效（规格与授权的 specHash 不一致），回到 draft`); }
-  if (task.cost.estimate > a.costCeiling + 1e-9) throw new Error(`${id} 预估成本超过授权上限`);
-  if (bundle.contract.capability.execution[task.modality] !== true) throw new Error(`${id} BLOCK：契约未声明 ${task.modality} 可执行`);
   const profile = allProfiles(bundle).get(task.adapterId);
+  if (!profile) throw new Error(`${id} 适配器档案 ${task.adapterId} 不存在`);
+  const stale = !task.authorization || task.authorization.specHash !== specHashOf(task) || task.specHash !== task.authorization.specHash;
+  if (stale) { task.authorization = null; task.status = "draft"; save(); throw new Error(`${id} 授权已失效（规格与授权的 specHash 不一致），回到 draft`); }
+  const authErrs = verifyAuthorization(bundle, task, profile);
+  if (authErrs.length) throw new Error(`${id} 授权核对失败：${authErrs.join("；")}`);
+  const pre = preflightTask(bundle, task, profile, { env: ctx.env }).filter((f) => f.sev === "fail");
+  if (pre.length) throw new Error(`${id} 执行前预检未通过：${pre.map((f) => f.msg).join("；")}`);
+  const dupKey = (bundle.tasks ?? []).find((t) => t.id !== task.id && t.idempotencyKey === task.idempotencyKey && rank(t.status) >= rank("submitted"));
+  if (dupKey) throw new Error(`${id} 幂等键已被已提交任务 ${dupKey.id} 使用，拒绝重复提交`);
+  if (bundle.contract.capability.execution[task.modality] !== true) throw new Error(`${id} BLOCK：契约未声明 ${task.modality} 可执行`);
   const adapter = adapterFor(profile);
   if (!adapter) {
     task.error = { class: "capability-missing", message: `档案 ${profile?.id} 的连接器 ${profile?.connector?.kind} 在本宿主不可用` };
