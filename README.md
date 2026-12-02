@@ -1,4 +1,4 @@
-# Drama Creative Intelligence · v9.4.0
+# Drama Creative Intelligence · v9.4.1
 
 导演级与作者级的影视创作智能 Skill：强化原创机制、戏剧因果、人物弧线、电影语言、视觉艺术指导、世界连续性与跨集记忆。
 
@@ -37,15 +37,29 @@ drama-creative-intelligence/
 npx ajv-cli validate --spec=draft2020 -c ajv-formats -s schemas/dci.schema.json -d project.json
 ```
 
-Schema 的 `$id` 指向 Git tag `v9.4.0` 下的版本化路径：`https://raw.githubusercontent.com/cpikeo/drama-creative-intelligence/v9.4.0/schemas/dci.schema.json`。**该 tag 推送之前，此 Raw 地址不可访问，请使用本地文件路径**；tag 推送后（`git ls-remote --tags origin` 可见，Raw 地址返回 200），方可用该 URL 引用。不得用旧版本（如 `v9.3.0`）的地址承载本版 Schema。Schema 只验证字段、格式、条件必填与数量下限，不证明引用存在、来源真实、因果成立或原创性。
+Schema 的 `$id` 指向 Git tag `v9.4.1` 下的版本化路径：`https://raw.githubusercontent.com/cpikeo/drama-creative-intelligence/v9.4.1/schemas/dci.schema.json`。**该 tag 推送之前，此 Raw 地址不可访问，请使用本地文件路径**；tag 推送后（`git ls-remote --tags origin` 可见，Raw 地址返回 200），方可用该 URL 引用。不得用旧版本（如 `v9.3.0`）的地址承载本版 Schema。Schema 只验证字段、格式、条件必填与数量下限，不证明引用存在、来源真实、因果成立或原创性。
 
 复杂度模块开启后，对应记录数组不得为空，场景须写 `timelineId` / `locationId`（由 Schema 强制）；但这些 ID **是否指向已声明记录**、时间线与地点是否有场景归属、群像成员 `characterId` 是否重复，JSON Schema 无法验证，由 H03 的确定性验证执行。
+
+**多空间验证边界**：Schema 只验证 `locations` / `scenes` 的存在、最低数量与场景 `locationId` 条件必填（以及 `adjacentTo` 无重复、`inferred` 区域须写 `note`）；LOC ID 唯一归 H02；`locationId` 引用、至少两个地点被场景引用、`adjacentTo` 引用/自指/双向一致、镜头 `sceneId` 可追溯、SC/SH `locatedIn` 与场景地点一致归 H03；图谱边端点与类型归 H17；空间是否服务戏剧、路径与视线是否成立归 S04 语义审查，**包内没有任何可执行验证器**。多空间不要求 `graph`，也不要求 SC/SH 的 `locatedIn` 边。
 
 跨对象规则（ID 唯一、引用完整、状态转换、因果图、镜头接缝、验证者独立）由宿主验证器或独立开发侧验证器执行；语义质量须独立审查；媒体须真实观看、聆听或测量。**任何未实际执行的检查都应报告 UNVERIFIED，而不是 PASS。** 详见 `references/quality-gates.md`。
 
 ## 生产能力
 
 宿主是否具备图像、视频、声音、剪辑能力，由宿主决定。没有连接器时，技能包输出可交接的任务规格并报告 BLOCK，不虚构任务 ID 或生成结果。详见 `references/production-orchestration.md`。
+
+## 9.4.1 兼容性
+
+数据版本仍为 `dci/9.3`（**字段形态未变，不新增字段**），只收紧条件并统一契约表述，属补丁升级。
+
+- `locations[].adjacentTo` 含重复项的数据不再通过 Schema（`uniqueItems`）。
+- `locations[].regions[]` 中 `status: "inferred"` 的区域必须写 `note`（推断依据）；`visible` / `unknown` 不要求。
+- H03 的 `adjacentTo` 校验（引用存在、无自指、无重复、双向一致）与 `locationId` 引用校验，在数据存在时即适用，不再只在 multiSpace 开启后适用；仍**不要求**未开启 multiSpace 的项目填写任何空间字段。
+- 不变：multiSpace 开启不要求 `graph`，SC/SH 的 `locatedIn` 边仍是合法的可选写法，不存在不判失败；已存在时必须与 `scenes[].locationId`（SH 经 `sceneId`）一致。
+- 门禁 ID 与数量不变（24 硬 + 9 软）：H03 边界改正（空间语义归 S04，不归 S03）；H02 明确承担 LOC ID 唯一；H11 明确位置类资产的空间判据；H17 明确无图谱或空图谱时不适用，并不重复 H03 的 SC/SH 一致性；S04 扩展为镜头职责与空间语义（语义审查，非硬门禁）。
+
+迁移：9.4.0 数据只需去除 `adjacentTo` 重复项，并为 `inferred` 区域补写依据；其余无需改动。
 
 ## 9.4.0 兼容性
 

@@ -1,6 +1,6 @@
 {
-  "$comment": "档位判据与复杂度触发模块的唯一事实来源，版本 9.4.0。SKILL.md 与 references/memory-continuity.md 引用本文件，不得在别处重述阈值。档位只由规模决定；叙事复杂度不改变档位，只触发 modules 中的补充记录。schemaFields 列出每个模块在 dci.schema.json 中的字段映射，触发后这些字段为必填且不得为空数组，数量下限与场景绑定字段（scenes[].timelineId / scenes[].locationId）由 schema 根级 allOf 的 has_* 条件强制；跨数组引用存在与归属一致由 H03 确定性验证，不由 Schema 保证。模块关闭时对应字段可省略。reuses 指出模块复用的既有权威数据，模块内不得复制。",
-  "version": "9.4.0",
+  "$comment": "档位判据与复杂度触发模块的唯一事实来源，版本 9.4.1。SKILL.md 与 references/memory-continuity.md 引用本文件，不得在别处重述阈值。档位只由规模决定；叙事复杂度不改变档位，只触发 modules 中的补充记录。schemaFields 列出每个模块在 dci.schema.json 中的字段映射，触发后这些字段为必填且不得为空数组，数量下限与场景绑定字段（scenes[].timelineId / scenes[].locationId）由 schema 根级 allOf 的 has_* 条件强制；跨数组引用存在与归属一致由 H03 确定性验证，不由 Schema 保证。模块关闭时对应字段可省略。reuses 指出模块复用的既有权威数据，模块内不得复制。multiSpace 的空间权威：locations[] 是地点实体与拓扑的唯一来源，scenes[].locationId 是场景地点的唯一权威，镜头经 shots[].sceneId 继承；multiSpace 不要求 graph，graph 的最低要求只来自档位（T2）。",
+  "version": "9.4.1",
   "order": ["T0","T1","T2"],
   "T0": {"episodes":1,"scenes":1,"maxSeconds":60},
   "T1": {"maxEpisodes":3},
@@ -9,7 +9,7 @@
   "modules": [
     {"id":"multiTimeline","trigger":"多条时间线或非线性时序","adds":"时间线表（至少两条）；每个场景标注所属时间线，且每条时间线有场景归属","schemaFields":["timelines","scenes[].timelineId"]},
     {"id":"ensemble","trigger":"群像：三个以上各有独立目标的主要人物","adds":"群像成员、各自独立目标与逐场议程（ensemble.members，至少 3 人）；关系与信息权限不新建，复用既有数据","schemaFields":["ensemble","characters","knowledge","scenes"],"reuses":["characters[].relationships","knowledge[]","graph.edges[]","scenes[]"]},
-    {"id":"multiSpace","trigger":"两个以上空间且空间关系影响情节","adds":"空间拓扑、出入口与可见区域；每个场景标注所属地点（未知或非现实空间也用已声明的 LOC 记录表达）","schemaFields":["locations","scenes[].locationId"]},
+    {"id":"multiSpace","trigger":"两个以上空间且空间关系影响情节","adds":"地点表（至少两个地点，且至少两个被场景引用）；每个场景标注唯一所属地点（未知或非现实空间也用已声明的 LOC 记录表达）；邻接、出入口、区域只在影响剧情时记录，不要求每个地点填写","schemaFields":["locations","scenes[].locationId"]},
     {"id":"propChain","trigger":"关键道具跨人物、跨场景转手","adds":"持有链","schemaFields":["holdings"]},
     {"id":"unreliablePOV","trigger":"非可靠视点或叙述者误导","adds":"视点记录：谁叙述、观众知道什么、何时揭示","schemaFields":["perspectives"]},
     {"id":"crossEpisodePromise","trigger":"任一跨集 PROMISE","adds":"承诺账（仅 PROMISE 行，不建 Snapshot 链）","schemaFields":["promises"]},
