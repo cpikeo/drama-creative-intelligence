@@ -1,4 +1,4 @@
-# Drama Creative Intelligence · v9.4.1
+# Drama Creative Intelligence · v9.4.2
 
 导演级与作者级的影视创作智能 Skill：强化原创机制、戏剧因果、人物弧线、电影语言、视觉艺术指导、世界连续性与跨集记忆。
 
@@ -37,17 +37,29 @@ drama-creative-intelligence/
 npx ajv-cli validate --spec=draft2020 -c ajv-formats -s schemas/dci.schema.json -d project.json
 ```
 
-Schema 的 `$id` 指向 Git tag `v9.4.1` 下的版本化路径：`https://raw.githubusercontent.com/cpikeo/drama-creative-intelligence/v9.4.1/schemas/dci.schema.json`。**该 tag 推送之前，此 Raw 地址不可访问，请使用本地文件路径**；tag 推送后（`git ls-remote --tags origin` 可见，Raw 地址返回 200），方可用该 URL 引用。不得用旧版本（如 `v9.3.0`）的地址承载本版 Schema。Schema 只验证字段、格式、条件必填与数量下限，不证明引用存在、来源真实、因果成立或原创性。
+Schema 的 `$id` 指向 Git tag `v9.4.2` 下的版本化路径：`https://raw.githubusercontent.com/cpikeo/drama-creative-intelligence/v9.4.2/schemas/dci.schema.json`。**该 tag 推送之前，此 Raw 地址不可访问，请使用本地文件路径**；tag 推送后（`git ls-remote --tags origin` 可见，Raw 地址返回 200），方可用该 URL 引用。不得用旧版本（如 `v9.3.0`）的地址承载本版 Schema。Schema 只验证字段、格式、条件必填与数量下限，不证明引用存在、来源真实、因果成立或原创性。
 
-复杂度模块开启后，对应记录数组不得为空，场景须写 `timelineId` / `locationId`（由 Schema 强制）；但这些 ID **是否指向已声明记录**、时间线与地点是否有场景归属、群像成员 `characterId` 是否重复，JSON Schema 无法验证，由 H03 的确定性验证执行。
+复杂度模块开启后，对应记录数组不得为空，场景须写 `timelineId` / `locationId`（由 Schema 强制）；但这些 ID **是否指向已声明记录**、时间线是否有场景归属、群像成员 `characterId` 是否重复，JSON Schema 无法验证，由 H03 的确定性验证执行。
 
-**多空间验证边界**：Schema 只验证 `locations` / `scenes` 的存在、最低数量与场景 `locationId` 条件必填（以及 `adjacentTo` 无重复、`inferred` 区域须写 `note`）；LOC ID 唯一归 H02；`locationId` 引用、至少两个地点被场景引用、`adjacentTo` 引用/自指/双向一致、镜头 `sceneId` 可追溯、SC/SH `locatedIn` 与场景地点一致归 H03；图谱边端点与类型归 H17；空间是否服务戏剧、路径与视线是否成立归 S04 语义审查，**包内没有任何可执行验证器**。多空间不要求 `graph`，也不要求 SC/SH 的 `locatedIn` 边。
+**多空间验证边界**（定义只在 `references/memory-continuity.md` §4–§5，此处不重述）：Schema 管字段与数量；H02 管 LOC ID 唯一；H03 管空间归属与拓扑的跨对象一致；H17 管图谱边自身合法；S04 管空间叙事与镜头调度语义。**包内没有任何可执行验证器**。多空间不要求 `graph`，也不要求 SC/SH 的 `locatedIn` 边。
 
 跨对象规则（ID 唯一、引用完整、状态转换、因果图、镜头接缝、验证者独立）由宿主验证器或独立开发侧验证器执行；语义质量须独立审查；媒体须真实观看、聆听或测量。**任何未实际执行的检查都应报告 UNVERIFIED，而不是 PASS。** 详见 `references/quality-gates.md`。
 
 ## 生产能力
 
 宿主是否具备图像、视频、声音、剪辑能力，由宿主决定。没有连接器时，技能包输出可交接的任务规格并报告 BLOCK，不虚构任务 ID 或生成结果。详见 `references/production-orchestration.md`。
+
+## 9.4.2 兼容性
+
+数据版本仍为 `dci/9.3`：`dci.schema.json` 的字段、枚举、结构与条件**均未改变**（只补说明性 `description`），属补丁升级。
+
+- **撤销一项自相矛盾的约束**：9.4.1 的 H03 要求“每个已声明地点均有场景归属”，会阻断按 `memory-continuity.md` §4 登记的未呈现/未知空间，以及仅作拓扑邻接的地点。现仅要求至少两个不同 LOC 被场景引用，已声明但暂无场景的 LOC 合法。**只放宽：9.4.1 已通过的数据不会因此失败。**
+- 明示（非新规则）：SC/SH 的 `locatedIn` 边，`scope` 不豁免与 `scenes[].locationId` 的一致；实体（CHAR/PROP/AST）的 `locatedIn` 按各自 scope 与事件判断。
+- 明示：`entries` / `exits` 无信息时省略字段，不写空数组（Schema 的 `minItems: 1` 未变）。
+- `tier-rule.json` 的 `schemaFields` 补齐与 Schema 条件一致的 `scenes`；multiSpace 说明补写“至少两个场景”。
+- 门禁 ID 与数量不变（24 硬 + 9 软）。
+
+迁移：无需改动任何数据。
 
 ## 9.4.1 兼容性
 
@@ -69,7 +81,7 @@ Schema 的 `$id` 指向 Git tag `v9.4.1` 下的版本化路径：`https://raw.gi
 - 开启多时间线 / 多空间，但场景缺 `timelineId` / `locationId`，或场景数 < 2。
 - 开启群像，但没有 `scenes`。
 - T1/T2 的 `episodes`、`events` 为空数组；T2 的 `snapshots`、`facts`、`graph.edges` 为空数组。
-- H03：引用不存在的时间线或地点、时间线或地点无场景归属、`adjacentTo` 单向、群像成员 `characterId` 重复或议程重复。
+- H03：引用不存在的时间线或地点、时间线无场景归属（9.4.2 起，“地点无场景归属”不再是失败条件）、`adjacentTo` 单向、群像成员 `characterId` 重复或议程重复。
 - H22 的 `addOns` 不再含 `semantic`；来源真实性与独立核验归 S01（门禁 ID 与数量不变，仍为 24 硬 + 9 软）。
 
 模块关闭的项目不受上述模块约束影响。v9.3 已修复的 A 级人物关系、`pressure.drives` 五项、原创性 `comparisons` 与反事实结构保持不变。
